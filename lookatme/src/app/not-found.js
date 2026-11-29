@@ -12,8 +12,8 @@ export default function NotFound() {
         <h1 className="al-hd">Lost?</h1>
         <p>That page doesn’t exist — or the project you’re after isn’t published yet.</p>
         <nav className="rp-links" aria-label="Where to go next">
-          <Link href="/" className="al-chip">Home</Link>
-          <Link href="/projects" className="al-chip">All projects</Link>
+          <Link href="/" className="al-cta">Home</Link>
+          <Link href="/projects" className="al-cta">All projects</Link>
         </nav>
       </main>
       <div className="rp">

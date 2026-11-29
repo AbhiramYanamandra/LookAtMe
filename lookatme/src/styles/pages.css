@@ -3,9 +3,9 @@
 .rp {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 0 72px;
+  padding-inline: 72px;
 }
-.al-chip {
+.al-cta {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -16,8 +16,8 @@
   white-space: nowrap;
   transition: border-color var(--motion-hover) var(--ease-out);
 }
-a.al-chip:hover,
-.al-footer a:hover .al-chip {
+a.al-cta:hover,
+.al-footer a:hover .al-cta {
   border-color: var(--acc);
 }
 
@@ -32,7 +32,7 @@ a.al-chip:hover,
   flex-direction: column;
   gap: 20px;
   align-self: start;
-  padding: 72px 0;
+  padding: 48px 0;
 }
 .rp-kicker {
   font-size: 14px;
@@ -117,11 +117,13 @@ a.al-chip:hover,
   height: 2px;
   background: var(--accl);
 }
-/* Stays beside the write-up only where the whole column fits. */
-@media (min-width: 901px) and (min-height: 700px) {
+/* Stays beside the write-up, and scrolls by itself on a short screen. */
+@media (min-width: 901px) {
   .rp-side {
     position: sticky;
     top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
   }
 }
 
@@ -163,7 +165,8 @@ a.al-chip:hover,
 }
 .al-footer li a {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto;
+  /* A fixed last column keeps the values aligned across rows. */
+  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) 112px;
   gap: 8px 24px;
   align-items: center;
   padding: 20px 0;
@@ -179,6 +182,9 @@ a.al-chip:hover,
 }
 .al-footer a:hover .al-footer-value {
   color: var(--accl);
+}
+.al-footer .al-cta {
+  justify-self: end;
 }
 .al-footer-base {
   display: flex;
@@ -211,10 +217,10 @@ a.al-chip:hover,
 }
 @media (max-width: 700px) {
   .rp {
-    padding: 0 22px;
+    padding-inline: 22px;
   }
   .al-footer li a {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) 112px;
   }
   .al-footer-label {
     grid-column: 1 / -1;

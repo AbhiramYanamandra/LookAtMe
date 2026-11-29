@@ -18,7 +18,7 @@ export function SiteFooter() {
             <a {...row.link}>
               <span className="al-footer-label">{row.label}</span>
               <span className="al-footer-value">{row.value}</span>
-              <span className="al-chip">{row.cta}</span>
+              <span className="al-cta">{row.cta}</span>
             </a>
           </li>
         ))}
