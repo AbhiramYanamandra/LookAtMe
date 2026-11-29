@@ -7,10 +7,10 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { profile } from "@/content/profile";
 
 /**
- * Compact navigation: ay. logo, Work, About, Resume, Let's talk.
+ * Pill navigation: the ay. mark and the page links sit in one centered pill.
  *
- * `overlay` places it over the hero (homepage). Elsewhere it sits in normal
- * flow. About is a standalone route; the homepage also keeps its introduction.
+ * `overlay` floats it over the hero. Elsewhere the pill stays at the top of
+ * the page in normal flow.
  *
  * On phones the links fold into a Menu button that opens a full-screen menu.
  * There the bar stays pinned to the top, slides away while you scroll down
@@ -99,35 +99,32 @@ export function SiteHeader({ overlay = false }) {
         data-hidden={hidden && !open ? "" : undefined}
         data-scrolled={scrolled ? "" : undefined}
       >
-        <Link href="/" className="al-logo" aria-label={`${profile.name} — home`}>
-          {profile.logo}
-        </Link>
-        <nav className="al-nav" aria-label="Main navigation">
+        <nav className="al-pill" aria-label="Main navigation">
+          <Link href="/" className="al-pill-logo" aria-label={`${profile.name} — home`}>
+            ay<span>.</span>
+          </Link>
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className={link.href === "/background" ? "al-nav-about" : undefined} aria-current={link.current ? "page" : undefined}>
+            <Link key={link.href} href={link.href} aria-current={link.current ? "page" : undefined}>
               {link.label}
             </Link>
           ))}
           <a href={profile.resume} target="_blank" rel="noopener noreferrer">
             Resume
           </a>
-          <a href={`mailto:${profile.email}`} className="al-nav-contact">
-            Let’s talk
-            <ArrowUpRight aria-hidden="true" />
-          </a>
+          <a href={`mailto:${profile.email}`}>Let’s talk</a>
+          <button ref={button} type="button" className="al-menu-button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(true)}>
+            Menu
+            <Menu aria-hidden="true" />
+          </button>
         </nav>
-        <button ref={button} type="button" className="al-menu-button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(true)}>
-          Menu
-          <Menu aria-hidden="true" />
-        </button>
       </header>
 
       {/* Outside the header: the header moves when it hides, and a fixed
           element inside a moved one would move with it. */}
       <div ref={menu} id="site-menu" className="al-menu" role="dialog" aria-modal="true" aria-label="Menu" data-open={open ? "" : undefined} inert={!open}>
         <div className="al-menu-top">
-          <Link href="/" className="al-logo" aria-label={`${profile.name} — home`} onClick={() => setOpen(false)}>
-            {profile.logo}
+          <Link href="/" className="al-pill-logo" aria-label={`${profile.name} — home`} onClick={() => setOpen(false)}>
+            ay<span>.</span>
           </Link>
           <button type="button" className="al-menu-button" onClick={close}>
             Close
