@@ -31,7 +31,7 @@ The processor runs a small custom instruction set. Each incoming record is proce
 
 **CAND** and **DIST** read totals back out. In the board build a record is 12 bits (an 8-bit vote count, a 2-bit district and a 2-bit candidate) plus a 4-bit tag. All of these widths are generics, so the same design scales to larger elections.
 
-Step through it below. These traces are not an illustration. I re-ran the submitted VHDL in a simulator and sampled every pipeline register on each clock, so every stage, tag and flush value is what the hardware does.
+Step through it below. Each clock, the wires every instruction is using light up in that instruction's colour, and you can tap any block to see what it does. These traces are not an illustration. I re-ran the submitted VHDL in a simulator and sampled every pipeline register on each clock, so every stage, tag and flush value is what the hardware does.
 
 <PipelineTrace />
 

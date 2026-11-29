@@ -1115,60 +1115,215 @@
   color: var(--al-text-card);
   background: radial-gradient(ellipse at 50% 80%, #2c1d11, #120d09 80%);
 }
-.pt-stage-wrap {
-  padding: 8px 16px 4px;
-  background: radial-gradient(ellipse at 50% 80%, #2c1d11, #120d09 80%);
+/* The datapath itself (PipelineTrace.jsx). Each instruction has its colour;
+   wires it uses light in that colour with a dash flowing along them. */
+.pt {
+  --dp-SEC: #f0a64b;
+  --dp-BNE: #5fc4d6;
+  --dp-WRITE: #f2e3c6;
+  --dp-bad: #e5546f;
+  --dp-ok: #7fd18b;
 }
-.pt-svg {
+.dp-scroll {
+  overflow-x: auto;
+  padding: 10px 12px 6px;
+  background: radial-gradient(ellipse at 50% 80%, #2c1d11, #120d09 80%);
+  scrollbar-width: thin;
+}
+.dp-svg {
   display: block;
   width: 100%;
+  min-width: 620px;
   height: auto;
   font-family: var(--font-mono);
-  font-size: 8px;
 }
-.pt-svg text {
-  fill: var(--al-text-card);
-}
-.pt-occupied {
-  fill: transparent;
-  stroke: transparent;
-  stroke-width: 0.8;
+.dp-band {
+  fill: #ffffff05;
+  stroke: #ffffff10;
+  stroke-width: 1;
   transition: fill 0.35s ease, stroke 0.35s ease;
 }
-.pt-occupied[data-on] {
-  fill: #f0a64b12;
-  stroke: #f0a64b55;
+.dp-band[data-op] {
+  fill: #ffffff09;
 }
-.pt-tok {
-  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.3s ease;
+.dp-band[data-op="SEC"] { stroke: color-mix(in srgb, var(--dp-SEC) 35%, transparent); }
+.dp-band[data-op="BNE"] { stroke: color-mix(in srgb, var(--dp-BNE) 35%, transparent); }
+.dp-band[data-op="WRITE"] { stroke: color-mix(in srgb, var(--dp-WRITE) 35%, transparent); }
+.dp-stage {
+  fill: var(--al-text-faint);
+  font-size: 17px;
+  letter-spacing: 0.1em;
 }
-.pt-flash {
-  fill: var(--al-blue);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+.dp-chip rect,
+.dp-callout rect {
+  fill: var(--dp-SEC);
 }
-.pt-flash[data-on] {
-  opacity: 0.28;
+.dp-chip text,
+.dp-callout text {
+  fill: #1a1008;
+  font-size: 14px;
+  font-weight: 700;
 }
-.pt-cmp {
-  fill: transparent;
-  stroke: transparent;
-  stroke-width: 1.2;
+:is(.dp-chip, .dp-callout)[data-op="BNE"] rect { fill: var(--dp-BNE); }
+:is(.dp-chip, .dp-callout)[data-op="WRITE"] rect { fill: var(--dp-WRITE); }
+.dp-callout[data-op="ok"] rect { fill: var(--dp-ok); }
+.dp-callout[data-op="bad"] rect { fill: var(--dp-bad); }
+.dp-callout[data-op="bad"] text { fill: #fff; }
+.dp-callout {
+  animation: dp-pop 0.3s ease-out;
 }
-.pt-cmp[data-state="ok"] {
-  fill: #f0a64b30;
-  stroke: var(--al-blue);
+@keyframes dp-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
-.pt-cmp[data-state="bad"] {
-  fill: #d4486b40;
-  stroke: #d4486b;
+.dp-wire {
+  fill: none;
+  stroke: #4a3624;
+  stroke-width: 4;
+  stroke-linejoin: round;
 }
-.pt-flush rect {
-  fill: #d4486b;
+.dp-wire[data-reg] {
+  stroke: #33261a;
+  stroke-dasharray: 6 6;
 }
-.pt-svg .pt-flush text {
-  fill: #e57a93;
-  font-size: 6px;
+.dp-wire-flush {
+  stroke: #3a2420;
+}
+.dp-lit {
+  fill: none;
+  stroke: var(--dp-SEC);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-dasharray: 14 9;
+  filter: url(#dp-glow);
+  animation: dp-flow 0.9s linear infinite;
+}
+.dp-lit[data-op="BNE"] { stroke: var(--dp-BNE); }
+.dp-lit[data-op="WRITE"] { stroke: var(--dp-WRITE); }
+.dp-lit[data-op="bad"] { stroke: var(--dp-bad); }
+@keyframes dp-flow {
+  to {
+    stroke-dashoffset: -23;
+  }
+}
+.dp-reg {
+  fill: #6b4a2c;
+  transition: fill 0.4s ease;
+}
+.dp-reg[data-latch] {
+  fill: #a8784a;
+}
+.dp-reg-label {
+  fill: var(--al-text-faint);
+  font-size: 12px;
+}
+.dp-block {
+  cursor: pointer;
+  outline: none;
+}
+.dp-block > :is(rect, ellipse, polygon, circle) {
+  fill: #1d140d;
+  stroke: #5a4430;
+  stroke-width: 2;
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+.dp-block[data-on] > :is(rect, ellipse, polygon, circle) {
+  fill: #2b1d12;
+  stroke: var(--al-blue-soft);
+}
+.dp-block:hover > :is(rect, ellipse, polygon, circle),
+.dp-block:focus-visible > :is(rect, ellipse, polygon, circle),
+.dp-block[data-selected] > :is(rect, ellipse, polygon, circle) {
+  stroke: var(--al-cream);
+  stroke-width: 3;
+}
+.dp-label {
+  fill: var(--al-text-card);
+  font-size: 15.5px;
+  pointer-events: none;
+}
+.dp-block[data-on] .dp-label {
+  fill: var(--al-cream);
+}
+.dp-mux {
+  fill: #1d140d;
+  stroke: #5a4430;
+  stroke-width: 2;
+}
+.dp-block > .dp-cmp[data-state="ok"] {
+  fill: color-mix(in srgb, var(--dp-ok) 25%, #1d140d);
+  stroke: var(--dp-ok);
+}
+.dp-block > .dp-cmp[data-state="bad"] {
+  fill: color-mix(in srgb, var(--dp-bad) 30%, #1d140d);
+  stroke: var(--dp-bad);
+}
+.dp-block > .dp-tally[data-flash] {
+  fill: color-mix(in srgb, var(--dp-WRITE) 18%, #1d140d);
+  stroke: var(--dp-WRITE);
+}
+.dp-block > .dp-gate {
+  stroke: var(--dp-ok);
+  stroke-dasharray: 4 3;
+}
+.dp-block > .dp-gate[data-shut] {
+  fill: color-mix(in srgb, var(--dp-bad) 30%, #1d140d);
+  stroke: var(--dp-bad);
+  stroke-dasharray: none;
+}
+.dp-value {
+  fill: var(--al-cream);
+  font-size: 16px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.dp-value-sm {
+  fill: var(--al-text-card);
+  font-size: 13.5px;
+  font-weight: 400;
+}
+.dp-count {
+  fill: var(--al-cream);
+  font-size: 30px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.cs-body .dp-hint {
+  display: none;
+  margin: 0;
+  padding: 0 16px 8px;
+  font: 10px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--al-text-faint);
+  background: radial-gradient(ellipse at 50% 80%, #2c1d11, #120d09 80%);
+}
+@media (max-width: 700px) {
+  .cs-body .dp-hint {
+    display: block;
+  }
+}
+.cs-body .dp-info {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--al-text-muted);
+}
+.dp-info b {
+  color: var(--al-cream);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp-lit,
+  .dp-callout {
+    animation: none;
+  }
+  .dp-band,
+  .dp-reg,
+  .dp-block > * {
+    transition: none;
+  }
 }
 .pt-controls {
   display: flex;
@@ -1276,13 +1431,6 @@
   .cs-body .pt-dots {
     margin-left: 0;
     width: 100%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pt-tok,
-  .pt-occupied,
-  .pt-flash {
-    transition: none;
   }
 }
 
