@@ -30,11 +30,11 @@
   display: flex;
   align-items: stretch;
   max-width: 100%;
-  border-radius: 999px;
+  border-radius: var(--nav-radius);
   overflow: hidden;
-  background: rgba(20, 22, 24, 0.9);
-  border: 1px solid #24282b;
-  color: #e6e4df;
+  background: var(--nav-bg);
+  border: 1px solid var(--nav-line);
+  color: var(--fg);
   backdrop-filter: blur(8px);
 }
 .al-pill-logo {
@@ -44,25 +44,25 @@
   font-family: var(--font-script);
   font-size: 22px;
   line-height: 1;
-  color: #e6e4df;
+  color: var(--fg);
 }
 .al-pill-logo span {
-  color: #f0a64b;
+  color: var(--acc);
 }
 .al-pill a {
   display: flex;
   align-items: center;
   padding: 10px 16px;
-  border-left: 1px solid #24282b;
+  border-left: 1px solid var(--nav-line);
   font-size: 14px;
-  color: #e6e4df;
+  color: var(--fg);
 }
 .al-pill a:hover {
-  color: #f0a64b;
+  color: var(--accl);
 }
 .al-pill a[aria-current="page"] {
-  background: #f0a64b;
-  color: #15120e;
+  background: var(--acc);
+  color: var(--on);
 }
 
 /* --- Hero ---------------------------------------------------------- */
@@ -1064,7 +1064,7 @@
     background: none;
   }
   .al-header[data-scrolled] .al-pill {
-    background: #0c0a09f0;
+    background: var(--bg);
   }
   /* Away while scrolling down; back on the first scroll up. */
   .al-header[data-hidden] {
@@ -1078,10 +1078,11 @@
     min-height: 44px;
     padding: 0 16px;
     border: 0;
-    border-left: 1px solid #24282b;
+    border-left: 1px solid var(--nav-line);
+    margin-left: auto;
     border-radius: 0;
     background: transparent;
-    color: #e6e4df;
+    color: var(--fg);
     font: 500 14px var(--font-sans);
     cursor: pointer;
     touch-action: manipulation;
@@ -1091,7 +1092,7 @@
     height: 18px;
   }
   .al-menu-button:active {
-    background: #2a1d12;
+    background: var(--panel);
   }
   .al-menu-button:focus-visible {
     outline: 2px solid var(--al-blue);
@@ -1131,7 +1132,7 @@
   .al-menu .al-menu-button {
     border: 1px solid var(--al-border);
     border-radius: 999px;
-    background: #120d09cc;
+    background: var(--panel);
   }
   .al-menu-links {
     display: grid;

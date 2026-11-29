@@ -2,7 +2,7 @@ import { profile } from "@/content/profile";
 
 export function SiteFooter() {
   return (
-    <footer className="al-contact" data-reveal="draw">
+    <footer id="contact" className="al-contact" data-reveal="draw">
       <a href={`mailto:${profile.email}`}>
         {profile.footer.invitation} &nbsp; {profile.email} ↗
       </a>

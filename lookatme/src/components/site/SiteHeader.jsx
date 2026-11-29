@@ -5,18 +5,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { profile } from "@/content/profile";
+import { SideSwitch } from "@/components/site/SideSwitch";
+
+export const SECTORS = [
+  { id: "praxis", code: "S1", label: "Praxis" },
+  { id: "background", code: "S2", label: "Background" },
+  { id: "contact", code: "S3", label: "Contact" },
+];
 
 /**
- * Pill navigation: the ay. mark and the page links sit in one centered pill.
+ * Pill navigation: the ay. mark, the side switch and the links sit in one
+ * centered pill.
  *
- * `overlay` floats it over the hero. Elsewhere the pill stays at the top of
- * the page in normal flow.
+ * `landing` fixes it to the window and links the three sectors of the landing
+ * page, each with a lap time (`times`, keyed by sector id) and the `active`
+ * one marked. Elsewhere it links the pages, untimed, in normal flow.
  *
  * On phones the links fold into a Menu button that opens a full-screen menu.
  * There the bar stays pinned to the top, slides away while you scroll down
  * and comes back as soon as you scroll up.
  */
-export function SiteHeader({ overlay = false }) {
+export function SiteHeader({ landing = false, times = {}, active = null }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -25,7 +34,7 @@ export function SiteHeader({ overlay = false }) {
   const menu = useRef(null);
 
   const links = [
-    { href: "/projects", label: "Work", current: pathname.startsWith("/projects") },
+    { href: "/projects", label: "Projects", current: pathname.startsWith("/projects") },
     { href: "/background", label: "Background", current: pathname === "/background" || pathname.startsWith("/experience") },
   ];
 
@@ -95,7 +104,7 @@ export function SiteHeader({ overlay = false }) {
   return (
     <>
       <header
-        className={`al-header${overlay ? "" : " al-header--static"}`}
+        className={`al-header${landing ? " al-header--landing" : " al-header--static"}`}
         data-hidden={hidden && !open ? "" : undefined}
         data-scrolled={scrolled ? "" : undefined}
       >
@@ -103,15 +112,30 @@ export function SiteHeader({ overlay = false }) {
           <Link href="/" className="al-pill-logo" aria-label={`${profile.name} — home`}>
             ay<span>.</span>
           </Link>
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={link.current ? "page" : undefined}>
-              {link.label}
-            </Link>
-          ))}
-          <a href={profile.resume} target="_blank" rel="noopener noreferrer">
-            Resume
-          </a>
-          <a href={`mailto:${profile.email}`}>Let’s talk</a>
+          <SideSwitch />
+          {landing ? (
+            SECTORS.map((sector) => (
+              <a key={sector.id} href={`#${sector.id}`} className="al-sector" aria-current={active === sector.id ? "true" : undefined}>
+                <span className="al-sector-label">
+                  <span>{sector.code}</span>
+                  <span>{sector.label}</span>
+                </span>
+                <span className="al-sector-time">{times[sector.id] ?? "–:––.–"}</span>
+              </a>
+            ))
+          ) : (
+            <>
+              {links.map((link) => (
+                <Link key={link.href} href={link.href} aria-current={link.current ? "page" : undefined}>
+                  {link.label}
+                </Link>
+              ))}
+              <a href={profile.resume} target="_blank" rel="noopener noreferrer">
+                Résumé
+              </a>
+              <a href="#contact">Contact</a>
+            </>
+          )}
           <button ref={button} type="button" className="al-menu-button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(true)}>
             Menu
             <Menu aria-hidden="true" />
@@ -138,11 +162,11 @@ export function SiteHeader({ overlay = false }) {
             </Link>
           ))}
           <a href={profile.resume} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-            Resume
+            Résumé
             <ArrowUpRight aria-hidden="true" />
           </a>
-          <a href={`mailto:${profile.email}`} onClick={() => setOpen(false)}>
-            Let’s talk
+          <a href="#contact" onClick={() => setOpen(false)}>
+            Contact
             <ArrowUpRight aria-hidden="true" />
           </a>
         </nav>
