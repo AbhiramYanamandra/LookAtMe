@@ -12,6 +12,7 @@ import "@/styles/skills.css";
 import "@/styles/story.css";
 import "@/styles/work.css";
 import "@/styles/wya.css";
+import "@/styles/pages.css";
 import "@/styles/theme.css";
 import { ENTRANCE_STORAGE_KEY } from "@/lib/motion";
 import { SIDE_BG, SIDE_KEY, resolveSide } from "@/lib/side";

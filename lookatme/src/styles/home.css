@@ -244,21 +244,6 @@
 .al-work-heading span {
   color: #aa9986;
 }
-.al-contact {
-  padding: 26px 0 28px;
-  border-top: 1px solid #32261d;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  font-size: 12px;
-}
-.al-contact span {
-  color: #99846a;
-}
-.al-contact-links {
-  display: flex;
-  gap: 18px;
-}
 
 /* --- Reference breakpoints (first pass) --------------------------- */
 @media (max-width: 700px) {
@@ -324,10 +309,6 @@
     align-items: start;
     flex-direction: column;
     gap: 5px;
-  }
-  .al-contact {
-    flex-direction: column;
-    gap: 10px;
   }
 }
 

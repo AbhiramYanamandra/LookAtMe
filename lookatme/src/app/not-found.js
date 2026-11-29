@@ -8,15 +8,15 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main className="nf-page">
-        <h1>Lost?</h1>
+      <main className="rp nf-page">
+        <h1 className="al-hd">Lost?</h1>
         <p>That page doesn’t exist — or the project you’re after isn’t published yet.</p>
-        <nav className="al-field-actions" aria-label="Where to go next" style={{ justifyContent: "center" }}>
-          <Link href="/">Home ↗</Link>
-          <Link href="/projects">All projects ↗</Link>
+        <nav className="rp-links" aria-label="Where to go next">
+          <Link href="/" className="al-chip">Home</Link>
+          <Link href="/projects" className="al-chip">All projects</Link>
         </nav>
       </main>
-      <div className="pl-page">
+      <div className="rp">
         <SiteFooter />
       </div>
     </>

@@ -7,7 +7,7 @@ import { getNavigationType, setNavigationType } from "@/lib/navigation-state";
 
 /**
  * One-time entrances for elements marked `data-reveal` (optionally with a
- * kind: "mask-up", "lines", "tilt", "sequence", "draw"; default fade-up).
+ * kind: "mask-up", "lines", "tilt", "sequence"; default fade-up).
  *
  * CSS hides these elements only while `html.js` is set and motion is
  * allowed (see motion.css), with a CSS safety timer that shows them anyway
