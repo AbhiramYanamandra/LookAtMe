@@ -1,4 +1,4 @@
-# KAREN OS CI for LookAtMe: content validation, lint, tests and a production build.
+# Content validation, lint, tests and a production build.
 name: checks
 
 on:
