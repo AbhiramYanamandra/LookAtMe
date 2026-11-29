@@ -156,6 +156,11 @@ export function SiteHeader({ landing = false, times = {}, active = null }) {
           </button>
         </div>
         <nav className="al-menu-links" aria-label="Main navigation">
+          {landing && (
+            <a href="#praxis" onClick={() => setOpen(false)}>
+              Praxis
+            </a>
+          )}
           {links.map((link) => (
             <Link key={link.href} href={link.href} aria-current={link.current ? "page" : undefined} onClick={() => setOpen(false)}>
               {link.label}

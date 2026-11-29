@@ -194,3 +194,9 @@ body {
     position: fixed;
   }
 }
+
+/* Near-white text hardcoded in the older stylesheets, for paper. */
+:root[data-side="hardware"]
+  :is(.ab-name, .al-field-discovery span, .al-profile-copy .al-mono, .al-intro-text, .al-intro-text strong, .cs-header .al-mono, .cs-body h3, .cs-body strong, .cs-note) {
+  color: var(--fg);
+}
