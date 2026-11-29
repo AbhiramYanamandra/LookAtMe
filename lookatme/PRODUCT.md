@@ -87,16 +87,13 @@ No binding aesthetic direction, palette, typeface, or visual reference was given
 - **The official UNSW academic statement resolved three things the evidence database had wrong or unverified.** WAM is **72.125**, not the 70.0 the database carried (still not published). The database's "Engineering Design / DESN1000 | 92 HD" is wrong — the transcript marks it **81 DN**. The database's "Database Systems / COMP3311 | 92 HD" is not supported at all: COMP3311 appears as a **transfer credit from UTS with no numeric mark**. Treat the transcript as canonical over the database for any academic claim.
 - **Open question on the degree period.** The site states `Mar 2022 — 2026` under UNSW Sydney, but the UNSW undergraduate record begins **Term 1 2023**; the earlier study is transfer credit from the University of Technology Sydney. The span is defensible as total time in the degree but is not UNSW-only. Left as the user wrote it pending their decision.
 - `public/images/me.jpeg` — portrait.
-- Four project images: `macropad.png` (PCB render), `processor.png`, `presto.png` (actual application screenshot), `typemonke.jpeg`.
+- Three project images: `macropad.png` (PCB render), `processor.png`, `presto.png` (actual application screenshot).
 - **Presto** — browser-based presentation builder, frontend; real screenshot of a signed-in session.
 - **3×3 Macropad** — nine-key PCB with per-key RGB and programmable layers, hardware; full PCB render.
 - **Five-stage processor** — pipelined MIPS-style datapath extended to support Branch Not Equal, hardware.
-- **Folder Sorter** — a real, modest Python automation script.
 
 **Absences that future work must not fabricate:**
 
-- **Five of the eight published projects are placeholders**, by the user's own statement: Code Generator, Number Guessing Game, Tic-Tac-Toe, TypeMonke, and Folder Sorter. Only Presto, the 3×3 Macropad, and the Five-stage processor carry substantiated write-ups. Each is a one-line summary with a stub body and, in most cases, no imagery, fields, technologies, or date. Real case studies and imagery are planned. Design must hold that gap honestly rather than dress it up or imply depth that does not exist.
-- `expensify.mdx` and `trust.mdx` are drafts with no verified stack, field, imagery, or detail; their own file comments say so.
 - **No testimonials, employers, clients, press, metrics, user counts, awards, or employment dates exist anywhere in the repository.** None may be invented.
 - Two covers are explicitly labeled as reference material rather than the project's own output: `processor.png` is a reference diagram of the standard five-stage architecture (not Abhiram's schematic or a simulation capture), and the macropad caption notes that the carousel and homepage card use a tight CSS crop of the same render. Captions must keep saying so.
 
@@ -106,7 +103,7 @@ No binding aesthetic direction, palette, typeface, or visual reference was given
 2. **Serve the skim and the deep read with the same material.** A recruiter's forty seconds and a hiring manager's five minutes are the same audience at two depths. Never make one of those reads cost the other.
 3. **Range is the argument.** Hardware sitting next to web is the point, not an inconsistency to tidy away. The field taxonomy carries that argument and stays the navigational spine.
 4. **Content authors the interface.** A new project must land fully formed through a single MDX file. Any design that needs hand-tuning per project is wrong.
-5. **Honest placeholders.** A thin project should read as *not written up yet* — never as a finished small thing. Five of the eight published projects are currently in that state, and pretending otherwise damages the exact belief the site exists to produce.
+5. **Honest placeholders.** A thin project should read as *not written up yet* — never as a finished small thing.
 
 ## Accessibility & Inclusion
 
