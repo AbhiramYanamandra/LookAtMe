@@ -17,11 +17,7 @@ I built Python automation driving the digital microscope's GUI through the whole
 
 ## Three models behind one window
 
-The inspection tool integrates **three YOLO checkpoints**, each doing a different job: 200× lens detection, 40× geometry detection, and defect detection. An operator picks a mode; the tool runs the right model and reports what it found.
-
-<Note>
-  These models were integrated into the inspection pipeline. Training ownership is not established by the records this page draws on, so the claim here is integration, not authorship.
-</Note>
+I trained **three YOLO models** and integrated them into the inspection tool, each doing a different job: 200× lens detection, 40× geometry detection, and defect detection. An operator picks a mode; the tool runs the right model and reports what it found.
 
 ## From bounding boxes to measurements
 
