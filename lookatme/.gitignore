@@ -50,8 +50,8 @@ next-env.d.ts
 # carries unpublished career detail. Neither is served from public/, but both
 # would otherwise be committed to a repo that deploys publicly.
 /26t2_statement_final.pdf
-/Jobplicator_Career_Evidence_Database_v1.0.json
-/Jobplicator_Career_Evidence_Database_v1.0.xlsx
+/Jobplicator_Career_Evidence_Database_v*
+/Transcript.pdf
 
 # source CAD for the macropad 3D model; the built public/models/macropad.glb is what ships
 # (scripts/build-macropad-model.sh rebuilds it from Macropad-mk2.step)
