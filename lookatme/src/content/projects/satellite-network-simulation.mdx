@@ -1,0 +1,33 @@
+---
+title: Satellite communication network simulation
+summary: A Java simulation of orbiting satellites talking to ground devices, with type-specific movement, range queries and relay connections.
+badge: Object-oriented design
+fields: []
+technologies: [Java, JUnit 5, Gradle, UML]
+date: 2024
+role: Solo build
+team: Course project (COMP2511)
+order: 15
+spectrum: 0.85
+draft: false
+---
+
+## Overview
+
+An object-oriented simulation of satellites and ground devices. It models three satellite types (standard, relay and teleporting) alongside stationary and moving devices.
+
+## Design
+
+I designed a class hierarchy for satellites, devices and files using abstract base classes, inheritance and polymorphism, documented with UML and a written rationale. Shared state and movement live in the base classes, so each type overrides only what differs.
+
+## Simulation
+
+Each type moves in its own way, and queries report which entities are in communication range, including through relays.
+
+## Testing
+
+I wrote JUnit 5 tests against the controller API for invalid input, removing entities that do not exist, range and relay queries, duplicate files and device movement.
+
+<Note>
+  File transfer is only partly implemented. It does not allocate bandwidth, enforce storage limits or progress transfers over time.
+</Note>

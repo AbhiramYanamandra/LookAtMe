@@ -1,0 +1,28 @@
+---
+title: Java game extension and refactor
+summary: Paired work extending a supplied Java game with new items and enemies, and refactoring item crafting and win conditions around design patterns.
+badge: Design patterns
+fields: []
+technologies: [Java, JUnit 5, Gradle, JSON, GitLab]
+date: 2024
+team: Paired course project (COMP2511)
+order: 16
+spectrum: 0.85
+draft: false
+---
+
+## Overview
+
+My partner and I extended a Java game codebase that the course supplied. We added new craftable items and enemy types on its existing class hierarchies, with their settings in JSON configuration.
+
+## Refactoring
+
+I moved item crafting out of the inventory class into dedicated factory classes, so build requirements and object construction sit with each item. I also contributed to a Composite refactor that gives compound win conditions their own goal classes, with help from my partner.
+
+## Testing
+
+We wrote JUnit 5 regression tests with JSON game scenarios for the new features and recorded design and test decisions together.
+
+<Note>
+  The game engine and frontend were supplied by the course. This page claims only the extension and refactoring work done as a pair.
+</Note>
