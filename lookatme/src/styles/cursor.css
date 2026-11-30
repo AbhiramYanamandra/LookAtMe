@@ -1,0 +1,87 @@
+/* Combo cursor from the approved motion lab: a stretching amber dot and a label.
+   Above the case study overlay (220). Hardware darkens the dot only. */
+
+.al-cursor,
+.al-cursor-tag {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 400;
+  display: none;
+  pointer-events: none;
+}
+
+.al-cursor.on {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: #f0a64b;
+  opacity: 0.9;
+  transform-origin: center;
+}
+
+:root[data-side="hardware"] .al-cursor.on {
+  background: #b06214;
+}
+
+.al-cursor.on.is-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  opacity: 1;
+}
+
+.al-cursor-tag.on {
+  display: block;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: #f0a64b;
+  color: #111;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1;
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  animation: al-cursor-pop 0.18s ease-out;
+}
+
+@keyframes al-cursor-pop {
+  from {
+    scale: 0.5;
+    opacity: 0;
+  }
+}
+
+html.al-nocur,
+html.al-nocur * {
+  cursor: none !important;
+}
+
+html.al-nocur :is(
+  textarea,
+  [contenteditable="true"],
+  input:not([type]),
+  input[type="text" i],
+  input[type="email" i],
+  input[type="search" i],
+  input[type="url" i],
+  input[type="tel" i],
+  input[type="password" i],
+  input[type="number" i]
+) {
+  cursor: text !important;
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  html.al-nocur,
+  html.al-nocur * {
+    cursor: auto !important;
+  }
+
+  .al-cursor,
+  .al-cursor-tag {
+    display: none !important;
+  }
+}

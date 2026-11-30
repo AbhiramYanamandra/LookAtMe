@@ -377,7 +377,7 @@ export function SkyCanvas() {
 
   return (
     <>
-      <canvas ref={ref} className="al-sky" aria-hidden="true" />
+      <canvas ref={ref} className="al-sky" data-cursor="drag" aria-hidden="true" />
       <span ref={labelRef} className="al-sky-time" />
     </>
   );
