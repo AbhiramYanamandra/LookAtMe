@@ -250,7 +250,7 @@
   padding: 16px;
 }
 .al-hw-rail-body {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   overflow: auto;
   min-height: 0;
 }
@@ -289,10 +289,11 @@
   color: #6b655c;
 }
 .al-hw-note {
-  margin-top: auto;
+  margin: 12px 0 0;
 }
 .al-hw-case {
   color: #15120e;
+  flex: none;
 }
 .al-hw-title {
   grid-column: 1 / -1;

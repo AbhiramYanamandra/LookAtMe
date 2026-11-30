@@ -187,8 +187,8 @@ export function HardwareStage({ plates, total }) {
                     </dl>
                   </div>
                 ))}
+                {plate.note ? <p className="al-hw-note">{plate.note}</p> : null}
               </div>
-              {plate.note ? <p className="al-hw-note">{plate.note}</p> : null}
               <Link className="al-hw-case" href={`/projects/${plate.slug}`}>
                 Open the case study
               </Link>
