@@ -1,0 +1,228 @@
+/* Role pages, the not-found page and the footer. Both sides come from the
+   tokens in theme.css. */
+.rp {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-inline: 72px;
+}
+.al-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: border-color var(--motion-hover) var(--ease-out);
+}
+a.al-cta:hover,
+.al-footer a:hover .al-cta {
+  border-color: var(--acc);
+}
+
+/* --- Role page ---------------------------------------------------- */
+.rp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: 72px;
+}
+.rp-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-self: start;
+  padding: 48px 0;
+}
+.rp-kicker {
+  font-size: 14px;
+  color: var(--accl);
+}
+.rp-side h1 {
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.98;
+  overflow-wrap: break-word;
+}
+.rp-summary {
+  font-size: 20px;
+  line-height: 1.45;
+}
+.rp-facts {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.rp-facts :is(dt, dd) {
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.rp-facts dt {
+  color: var(--dim);
+}
+.rp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.rp-body {
+  min-width: 0;
+  padding: 72px 0;
+}
+.rp-body .cs-body {
+  max-width: 64ch;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--fg);
+}
+.rp-body .cs-body h2 {
+  margin: 40px 0 0;
+  padding: 40px 0 20px;
+  border-top: 1px solid var(--line);
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: var(--heading-tracking);
+  text-transform: var(--heading-case);
+  color: var(--fg);
+}
+.rp-body .cs-body h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.rp-body .cs-body :is(h3, strong) {
+  color: var(--fg);
+}
+.rp-body .cs-body li::marker {
+  color: var(--accl);
+}
+.rp-body .cs-note {
+  position: relative;
+  padding: 16px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--dim);
+  font-size: 14px;
+}
+.rp-body .cs-note::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 2px;
+  background: var(--accl);
+}
+/* Stays beside the write-up, and scrolls by itself on a short screen. */
+@media (min-width: 901px) {
+  .rp-side {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+/* --- Not found ---------------------------------------------------- */
+.nf-page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-height: 50vh;
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+.nf-page h1 {
+  font-size: clamp(64px, 12vw, 144px);
+  line-height: 1;
+}
+.nf-page p {
+  max-width: 36ch;
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+/* --- Footer ------------------------------------------------------- */
+.al-footer {
+  padding: 72px 0 32px;
+  border-top: 1px solid var(--line);
+  color: var(--fg);
+}
+.al-footer h2 {
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 1.1;
+}
+.al-footer ul {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--fg);
+}
+.al-footer li a {
+  display: grid;
+  /* A fixed last column keeps the values aligned across rows. */
+  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) 112px;
+  gap: 8px 24px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.al-footer-label {
+  font-size: 14px;
+  color: var(--dim);
+}
+.al-footer-value {
+  font-size: clamp(18px, 2vw, 24px);
+  overflow-wrap: anywhere;
+}
+.al-footer a:hover .al-footer-value {
+  color: var(--accl);
+}
+.al-footer .al-cta {
+  justify-self: end;
+}
+.al-footer-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-top: 72px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.al-footer-mark {
+  font-family: var(--font-script);
+  font-size: 20px;
+  color: var(--fg);
+}
+.al-footer-mark span {
+  color: var(--accl);
+}
+
+@media (max-width: 900px) {
+  .rp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rp-side {
+    padding: 48px 0 32px;
+  }
+  .rp-body {
+    padding: 0 0 56px;
+  }
+}
+@media (max-width: 700px) {
+  .rp {
+    padding-inline: 22px;
+  }
+  .al-footer li a {
+    grid-template-columns: minmax(0, 1fr) 112px;
+  }
+  .al-footer-label {
+    grid-column: 1 / -1;
+  }
+}

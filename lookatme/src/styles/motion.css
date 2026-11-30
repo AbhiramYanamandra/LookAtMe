@@ -161,7 +161,7 @@ button:active,
   }
 
   /* Default: fade up. */
-  html.js [data-reveal]:not(.is-revealed):not(.al-project-card):not(.al-portrait):not([data-reveal="draw"]):not([data-reveal="mask"]):not([data-reveal="plate"]) {
+  html.js [data-reveal]:not(.is-revealed):not(.al-project-card):not(.al-portrait):not([data-reveal="mask"]):not([data-reveal="plate"]) {
     opacity: 0;
     transform: translateY(var(--reveal-distance));
     animation: al-reveal-safety 1ms linear 3000ms forwards;
@@ -176,7 +176,19 @@ button:active,
     transform: none;
   }
 
-    /* Introduction copy: label → heading line by line → text → links. */
+  /* Children that arrive in their own order (copy, heading, sequences). */
+  html.js [data-reveal] :is(.lr-word, .al-work-heading .al-mono, .al-work-heading h2, .al-work-heading > span) {
+    transition:
+      opacity var(--motion-reveal) var(--ease-out) var(--child-delay, 0ms),
+      translate var(--motion-reveal) var(--ease-out) var(--child-delay, 0ms);
+  }
+  html.js [data-reveal]:not(.is-revealed) :is(.lr-word, .al-work-heading .al-mono, .al-work-heading h2, .al-work-heading > span) {
+    opacity: 0;
+    translate: 0 8px;
+    animation: al-reveal-safety-child 1ms linear 3000ms forwards;
+  }
+
+  /* Introduction copy: label → heading line by line → text → links. */
   html.js [data-reveal="copy"] .lr-word {
     display: inline-block;
     translate: 0 0;
@@ -190,7 +202,7 @@ button:active,
     transform: none;
   }
 
-    /* Selected work heading: label, then heading rises, then the aside. */
+  /* Selected work heading: label, then heading rises, then the aside. */
   html.js [data-reveal="heading"]:not(.is-revealed) {
     opacity: 1;
     transform: none;
@@ -223,38 +235,6 @@ button:active,
   }
   html.js [data-reveal="sequence"] > span { --child-delay: var(--d); }
   html.js [data-reveal="sequence"] .al-field-actions a { --child-delay: calc(var(--d) + 80ms + var(--seq, 0) * 40ms); }
-
-  /* Footer: a blue divider draws across, then "Let's build something"
-     rises as the final focal point. */
-  html.js [data-reveal="draw"] {
-    position: relative;
-  }
-  html.js [data-reveal="draw"]::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -1px;
-    height: 1px;
-    background: var(--al-blue);
-    transform: scaleX(1);
-    transform-origin: left;
-    opacity: 0;
-    transition:
-      transform 620ms var(--ease-out) var(--d),
-      opacity 400ms var(--ease-out) calc(var(--d) + 620ms);
-  }
-  html.js [data-reveal="draw"]:not(.is-revealed)::before {
-    transform: scaleX(0);
-    opacity: 1;
-    transition: none;
-  }
-  html.js [data-reveal="draw"] > a:first-child { --child-delay: calc(var(--d) + 360ms); }
-  html.js [data-reveal="draw"] > .al-contact-links { --child-delay: calc(var(--d) + 260ms); }
-  html.js [data-reveal="draw"] > span { --child-delay: calc(var(--d) + 300ms); }
-  html.js [data-reveal="draw"]:not(.is-revealed) > a:first-child {
-    translate: 0 12px;
-  }
 }
 /* Shown without motion: already in view after a navigation, arriving from
    above, focused, or history. */
@@ -286,7 +266,7 @@ html.js [data-reveal].is-instant::before {
   height: 2px;
   z-index: 60;
   pointer-events: none;
-  background: var(--al-blue);
+  background: var(--accl);
   transform-origin: left;
   transform: scaleX(0);
   opacity: 0;
