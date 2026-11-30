@@ -29,7 +29,7 @@ export default function HomePage() {
         <Background />
         <Contact />
       </main>
-      <SiteFooter />
+      <SiteFooter landing />
     </>
   );
 }

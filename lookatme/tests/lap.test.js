@@ -6,8 +6,11 @@ import {
   lapReached,
   lapRecord,
   racingPath,
+  readLap,
   sampleBins,
+  slowSpans,
   spineProgress,
+  tracePath,
 } from "../src/lib/lap.js";
 
 test("a blank sector is the en-dash time, and a running one is minutes and tenths", () => {
@@ -70,4 +73,21 @@ test("a lap is saved only with time on the clock and some of the track driven", 
     bins: bins.map((value, index) => (index === 0 ? 12 : null)),
     total: 1520,
   });
+});
+
+test("the speed trace breaks where a bin was never visited", () => {
+  assert.equal(tracePath([null, 10, 20, null, 5], 20), "M15.0 105.0L25.0 20.0M45.0 147.5");
+  assert.deepEqual(slowSpans([1, 1, 1, 9, 1, null], 5), [
+    { x: 0, w: 30 },
+    { x: 40, w: 10 },
+  ]);
+});
+
+test("a saved lap is bins and a total, without sector splits", () => {
+  const bins = new Array(100).fill(null);
+  bins[3] = 8;
+  assert.equal(readLap(null), null);
+  assert.equal(readLap({ bins: [1], total: 10 }), null);
+  assert.equal(readLap({ bins, total: 0 }), null);
+  assert.deepEqual(readLap({ bins, total: 1520, splits: [1, 2, 3] }), { bins, total: 1520 });
 });

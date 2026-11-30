@@ -64,7 +64,7 @@ export function ProjectTable({ page = false }) {
   }
 
   return (
-    <section className="al-index" id="index" aria-label={title}>
+    <section className="al-index" id="index" data-magnet="" aria-label={title}>
       <details className="al-index-inner">
         <summary className="al-index-kicker">
           <span>{title}</span>

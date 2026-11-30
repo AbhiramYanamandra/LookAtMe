@@ -15,7 +15,7 @@ export function Background() {
     .map(toRoleSummary)
     .sort((a, b) => b.start.localeCompare(a.start));
   return (
-    <section id="background" aria-label="Background">
+    <section id="background" data-magnet="" aria-label="Background">
       <Part label="About" defaultOpen>
         <div className="al-about">
           <div className="al-about-copy">
