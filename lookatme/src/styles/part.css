@@ -1,0 +1,93 @@
+/* A folded part is one line; an open part is one screen. */
+.al-part {
+  padding: 8px 72px;
+}
+.al-part:has(> details[open]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding-block: 96px 32px;
+}
+.al-part > details {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.al-part summary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 0;
+  list-style: none;
+  cursor: pointer;
+  color: var(--dim);
+  transition: color 0.2s;
+}
+.al-part summary::-webkit-details-marker {
+  display: none;
+}
+.al-part summary:hover,
+.al-part summary:focus-visible {
+  color: var(--fg);
+}
+.al-part-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.al-part-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.al-part summary::after {
+  content: "+" / "";
+  width: 16px;
+  color: var(--accl);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+}
+.al-part details[open] > summary {
+  margin-bottom: 24px;
+}
+.al-part details[open] > summary::after {
+  content: "−" / "";
+}
+
+/* A photo the owner has not supplied yet. */
+.al-photo-todo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px dashed var(--dim);
+  border-radius: 4px;
+  background: var(--ph);
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+:root[data-side="hardware"] .al-photo-todo {
+  border-radius: 0;
+}
+
+@media (max-width: 700px) {
+  .al-part {
+    padding-inline: 20px;
+  }
+  .al-part:has(> details[open]) {
+    padding-block: 64px 32px;
+  }
+}

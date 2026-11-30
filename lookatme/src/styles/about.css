@@ -1,0 +1,227 @@
+.al-about {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 64px;
+  align-items: center;
+}
+.al-about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.al-about-heading {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.al-about-lead {
+  max-width: 44ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+.al-about-portrait {
+  width: 100%;
+  height: clamp(160px, calc(100svh - 520px), 360px);
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.al-map {
+  --map-dot: #2f3437;
+  --map-land: #262b2f;
+  --map-coast: #3d454a;
+  --map-mark: var(--acc);
+  justify-self: end;
+  /* Narrower on short screens, so About stays within one of them. */
+  width: min(100%, max(320px, calc((100svh - 396px) * 1.464)));
+}
+.al-map-sheet {
+  position: relative;
+  aspect-ratio: 1000 / 683;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--panel);
+}
+.al-map-sheet svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.al-map-sheet circle {
+  fill: var(--map-dot);
+}
+.al-map-land {
+  fill: var(--map-land);
+  stroke: var(--map-coast);
+  stroke-linejoin: round;
+}
+.al-map-arc {
+  fill: none;
+  stroke: var(--dim);
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 0.5s ease, stroke 0.3s;
+}
+.al-map-arc.is-latest {
+  stroke: var(--map-mark);
+  stroke-width: 2;
+}
+.al-map-city {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translate(-9px, -50%);
+  font-size: 14px;
+  font-weight: 500;
+}
+.al-map-city::before {
+  content: "";
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.al-map-city.is-here::before {
+  border-color: var(--here, var(--acc));
+  background: var(--here, var(--acc));
+}
+
+.al-map-slider,
+.al-map-caption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+.al-map-slider input {
+  flex: 1;
+  height: 24px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.al-map-slider input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--line);
+}
+.al-map-slider input::-moz-range-track {
+  height: 2px;
+  background: var(--line);
+}
+.al-map-slider input::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -8px;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--acc);
+}
+.al-map-slider input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--acc);
+}
+.al-map-caption {
+  gap: 24px;
+}
+.al-map-year {
+  font-size: 48px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--acc);
+}
+.al-map-caption p {
+  flex: 1;
+  margin: 0;
+}
+.al-map-caption button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.al-map-caption button:hover {
+  color: var(--accl);
+}
+.al-map-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.al-map-photos > div {
+  height: 72px;
+}
+
+/* Hardware draws the same map as an engraved chart. */
+:root[data-side="hardware"] .al-map {
+  --map-dot: #c8c0b1;
+  --map-land: #d8d0bf;
+  --map-coast: #6b655c;
+  --map-mark: var(--accl);
+}
+:root[data-side="hardware"] .al-map-sheet {
+  border: 1px solid var(--fg);
+  border-radius: 0;
+  background: transparent;
+}
+:root[data-side="hardware"] .al-map-city {
+  --here: var(--fg);
+}
+:root[data-side="hardware"] .al-map-year {
+  color: var(--fg);
+  -webkit-text-stroke: 0;
+}
+:root[data-side="hardware"] .al-about-portrait {
+  border-radius: 0;
+}
+
+.al-about-more {
+  margin: 0;
+  padding: 24px 72px;
+  text-align: center;
+  color: var(--accl);
+}
+
+@media (max-width: 700px) {
+  .al-about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .al-map {
+    width: 100%;
+  }
+  .al-about-portrait {
+    height: 220px;
+  }
+  .al-map-city {
+    font-size: 12px;
+  }
+  .al-map-caption {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .al-map-photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .al-about-more {
+    padding-inline: 20px;
+  }
+}
