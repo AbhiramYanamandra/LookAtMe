@@ -124,6 +124,7 @@ export function HardwareStage({ plates, total }) {
           key={item.slug}
           id={`work-${item.slug}`}
           className="al-work-snap"
+          data-magnet=""
           data-project={item.slug}
           style={{ top: jumpOffset(itemIndex) }}
           aria-hidden="true"
