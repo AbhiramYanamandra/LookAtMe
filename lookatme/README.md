@@ -37,7 +37,7 @@ src/
     profile.js             name, links, resume path, homepage copy
   lib/
     projects.js            loads + validates content (server only)
-    project-queries.js     project table order, related selection
+    project-queries.js     project table order
     site.js                site URL (NEXT_PUBLIC_SITE_URL)
   styles/                  home.css (approved landing-page styles), projects.css (case studies), project-table.css, background.css
   fonts/                   bundled Geist, Geist Mono, Pacifico (+ licenses)
@@ -46,7 +46,7 @@ public/resume.pdf          the resume
 design/approved-landing-page/  (repo root) the approved design package the homepage reproduces
 ```
 
-The project table, related cards, detail pages, metadata, and the sitemap are all derived from `src/content/projects/`. There is no second list to keep in sync.
+The project table, detail pages, metadata, and the sitemap are all derived from `src/content/projects/`. There is no second list to keep in sync.
 
 ## Adding a project
 
@@ -68,7 +68,7 @@ Put files under `public/images/` and reference them by site-relative path. Dimen
 
 ### Changing the project table
 
-Each side leads with the three slugs in `FEATURED` (`src/lib/project-queries.js`); the rest follow by `spectrum`, starting from that side's end. A row shows `index.name`, `index.line` and `index.credit`, which default to `title`, `summary` and `team`. Keep `line` short so the open table fits one screen. `order` ranks related projects (lower = earlier).
+Each side leads with the three slugs in `FEATURED` (`src/lib/project-queries.js`); the rest follow by `spectrum`, starting from that side's end. A row shows `index.name`, `index.line` and `index.credit`, which default to `title`, `summary` and `team`. Keep `line` short so the open table fits one screen. `order` sets the default project order, used by the sitemap (lower = earlier).
 
 ### Publishing a draft
 
