@@ -19,15 +19,6 @@ import {
 } from "@/lib/lap";
 import "@/styles/racing.css";
 
-// Contact is still a placeholder, so time that element. Once it has id="contact", this falls through.
-function sectorNode(id) {
-  if (id === "contact") {
-    const placeholder = document.querySelector('section.al-placeholder[aria-label="Contact"]');
-    if (placeholder) return placeholder;
-  }
-  return document.getElementById(id);
-}
-
 function scrollTop() {
   const scroller = document.scrollingElement;
   return scroller ? scroller.scrollTop : window.scrollY;
@@ -42,7 +33,7 @@ function geometry() {
   const total = end ? end.getBoundingClientRect().bottom + y : scroller.scrollHeight;
   const tops = {};
   for (const id of LAP_SECTORS) {
-    const node = sectorNode(id);
+    const node = document.getElementById(id);
     tops[id] = node ? node.getBoundingClientRect().top + y : null;
   }
   return { viewport, total, scrollHeight: scroller.scrollHeight, y, top: viewport, height: spineHeight(total, viewport), tops };
@@ -80,7 +71,8 @@ export function RacingLine() {
       const signature = active + "|" + times.praxis + "|" + times.background + "|" + times.contact;
       if (signature === published) return;
       published = signature;
-      publishLap({ times: { ...times }, active });
+      // The contact chart draws this trace. The wave above is unchanged.
+      publishLap({ times: { ...times }, active, bins: bins.slice() });
     };
 
     const draw = () => {
