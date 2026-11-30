@@ -17,6 +17,7 @@ import { spectrumOf } from "@/lib/spectrum";
 import { SideSync } from "@/components/site/SideSwitch";
 import { PageTransition } from "@/components/site/PageTransition";
 import { RevealObserver } from "@/components/site/RevealObserver";
+import { GlideScroll } from "@/components/site/GlideScroll";
 
 // The approved design uses the bundled Geist, Geist Mono, and Pacifico files
 // (see src/fonts/). Loading them locally avoids substitutions.
@@ -104,6 +105,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: sideScript() }} />
         {children}
         <SideSync />
+        <GlideScroll />
         <PageTransition />
         <Suspense fallback={null}>
           <RevealObserver />
