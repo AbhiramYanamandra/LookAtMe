@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { CaseStudyBody, Figure, Gallery, SMALL_IMAGE, kindLabel } from "@/components/project/CaseStudyContent";
@@ -11,7 +11,6 @@ import { TraceFilter } from "@/components/project/CardDrawing";
 import { ExplodedModel } from "@/components/project/ExplodedModel";
 import { HudSim } from "@/components/project/HudSim";
 import { models } from "@/content/models";
-import { BackToLibrary } from "@/components/project/LibraryState";
 import { ReadingProgress } from "@/components/project/ReadingProgress";
 import { FieldBadge, projectBadge } from "@/components/project/CardBody";
 import { getPublishedProject, getPublishedProjects, toSummary } from "@/lib/projects";
@@ -65,7 +64,10 @@ export default async function ProjectPage({ params }) {
         <article id="case-study">
           <header className="cs-header">
             <div>
-              <BackToLibrary />
+              <Link href="/projects" className="cs-back">
+                <ArrowLeft aria-hidden="true" />
+                All projects
+              </Link>
               <span className="al-mono">[ Case study ]</span>
               <h1>{project.title}</h1>
               <p className="cs-summary">{project.summary}</p>

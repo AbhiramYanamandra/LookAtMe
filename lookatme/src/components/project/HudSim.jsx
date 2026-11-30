@@ -14,7 +14,6 @@ import { useEffect, useRef, useState } from "react";
  *
  * <HudSim /> opens the case study: a demo plays through each warning in turn,
  * and the visitor can take over with the mode and warning toggles.
- * <HudTile /> is the compact one for the homepage and showcase tiles.
  * The clock stops while either is off screen.
  */
 
@@ -328,36 +327,6 @@ export function HudSim() {
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-// One-tap states for the tiles: each sets the mode and the warnings together.
-const TILE_STATES = [
-  { id: "track", label: "On track", mode: "track", warn: [] },
-  { id: "hot", label: "Overheat", mode: "track", warn: ["accu", "motor"] },
-  { id: "shutdown", label: "Shut down", mode: "shutdown", warn: [] },
-];
-
-export function HudTile() {
-  const hud = useHud();
-  const [state, setState] = useState("track");
-  const pick = (next) => {
-    setState(next.id);
-    hud.setWarn(only(next.warn));
-    hud.choose(next.mode);
-  };
-  return (
-    <div className="al-model hud-tile" ref={hud.root}>
-      <HudScreen hud={hud} />
-      <div className="al-model-case" role="group" aria-label="Car state">
-        {TILE_STATES.map((item) => (
-          <button key={item.id} type="button" aria-pressed={state === item.id} onClick={() => pick(item)}>
-            {item.label}
-          </button>
-        ))}
-      </div>
-      <p className="hud-status hud-sr" aria-live="polite">{hud.summary}</p>
     </div>
   );
 }

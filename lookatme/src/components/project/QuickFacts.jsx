@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { fieldLabel } from "@/content/fields";
 import { formatProjectDate } from "@/lib/format";
-import { libraryHref } from "@/lib/project-queries";
 import { statusLabel } from "./ProjectCard";
 import { techIcon } from "@/lib/tech-icons";
 import { SkillIcon } from "@/components/home/SkillIcon";
@@ -19,9 +17,7 @@ export function QuickFacts({ project }) {
       value: (
         <span className="cs-chips">
           {project.fields.map((id) => (
-            <Link key={id} href={libraryHref({ field: id })}>
-              {fieldLabel(id)}
-            </Link>
+            <span key={id}>{fieldLabel(id)}</span>
           ))}
         </span>
       ),
