@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { EASE_OUT, MOTION, isAnimatedNavigation } from "@/lib/motion";
 import { getNavigationType, setNavigationType } from "@/lib/navigation-state";
+import { takePageFade } from "@/lib/case-study-open";
 
 /**
  * Restrained content transition between routes.
@@ -64,6 +65,8 @@ export function PageTransition() {
   useLayoutEffect(() => {
     if (previousPath.current === pathname) return undefined;
     previousPath.current = pathname;
+    // The amber circle is the transition. A fade of the page underneath fights it.
+    if (takePageFade()) return undefined;
 
     const main = document.querySelector("main");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
