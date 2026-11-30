@@ -329,15 +329,9 @@ The homepage's selected-work cards are plates on a drawing. On pointer hover or 
 
 The narrow support columns (116px) carry crop marks and the reading only; there is no width to run a dimension line across. Under reduced motion the annotations still appear — they carry information — and only the drawing-in is dropped. They are opt-in per visual (`annotated`), so the project library, which reuses the same visual components at a different size, does not get them.
 
-### Experience Timeline (signature component)
+### Experience and Education
 
-The record of paid work on `/about`, newest first. A two-column row per role: the dated span in the left margin as monospace annotation (`Jan 2026 — Feb 2026`), the role in the right column, separated by the system's 1px hairline.
-
-**Weight follows evidence, and the design enforces it.** An engineering role carries its organisation at 21px in Instrument Blue with a trailing `ArrowUpRight`, its summary, and its stack as Field Badge chips, linking into a full write-up. A service role (`kind: service`) drops to 17px in Text Card, loses the link and the stack, and its summary sits in Text Muted. Nothing is padded to match its neighbour — the same rule the project library follows, and the reason a lifeguard job can sit honestly beside a telemetry platform without either one lying about its size.
-
-The heading carries no count. A hardcoded "Four roles" goes stale the moment a fifth is added.
-
-**Education reuses this component's language rather than inventing a second one** — the same two-column date/content grid directly below the timeline, so `/background` reads as one continuous record instead of two stacked lists. One mark appears, the honours thesis, and it is set as a Field Badge chip beside a link to the project it produced. A mark that cannot be followed to something on this site is a number asking to be averaged; a mark that links to a case study is evidence.
+Two parts of the landing page's Background section. Experience lists the roles, newest first, beside the full detail of the chosen one; every role has the same weight in the list, and only a role with a write-up links to one. Education sets the thesis mark large beside the table of strong course marks. The one mark that links anywhere is the thesis, to the project it produced.
 
 ### Note (signature component)
 

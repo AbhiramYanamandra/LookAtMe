@@ -35,7 +35,7 @@ export function SiteHeader({ landing = false, times = {}, active = null }) {
 
   const links = [
     { href: "/projects", label: "Projects", current: pathname.startsWith("/projects") },
-    { href: "/background", label: "Background", current: pathname === "/background" || pathname.startsWith("/experience") },
+    { href: "/#background", label: "Background", current: pathname.startsWith("/experience") },
   ];
 
   // Hide on the way down, show on the way up. Only the phone CSS acts on it.

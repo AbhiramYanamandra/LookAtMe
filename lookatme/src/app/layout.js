@@ -5,7 +5,6 @@ import { siteUrl, siteUrlConfigured } from "@/lib/site";
 import "./globals.css";
 import "@/styles/home.css";
 import "@/styles/projects.css";
-import "@/styles/background.css";
 import "@/styles/motion.css";
 import "@/styles/story.css";
 import "@/styles/work.css";
