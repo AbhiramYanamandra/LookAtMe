@@ -14,28 +14,32 @@ points:
 technologies: [React, Next.js, Node.js, TypeScript, Tailwind, Playwright, Docker, AWS S3, C++, STM32, FreeRTOS, CAN, TouchGFX]
 ---
 
-## Software that runs during a session
+## Context
 
-Redback's telemetry platform is used by race engineers while the car is running, which makes it production software with an unusually unforgiving deadline: if it is wrong or slow during a test session, the session is what gets wasted.
+Redback Racing builds a Formula SAE car. The telemetry platform is what race engineers use while that car is running, so a wrong or slow screen during a test session wastes the session.
 
-As part of the team, I contributed features across the stack — **React, Next.js, Node and TypeScript**, frontend and backend — for live vehicle monitoring and the setup decisions engineers make from it.
+The work below is team work. I contributed to the web platform, the logging pipeline, the tests, and the driver display. I did not own any of them alone, and a lap time is not claimed as something the display caused.
 
-## Making the data comparable
+## What I contributed
 
-Live monitoring answers "what is the car doing now." The harder question is "what did it do differently last time," and that needs the data to outlive the session.
+On the platform, I contributed production features in **React, Next.js, Node and TypeScript**, on the frontend and the backend. Engineers use those screens to watch the car and to decide setup.
 
-I contributed to the team's **centralised logging pipeline**, which converts raw vehicle sensor output into structured records stored in **AWS S3**, so runs become traceable and configurations can be compared against each other rather than against memory. I helped containerise services with **Docker** and deploy them on AWS to keep live and historical data reliably reachable.
+Live monitoring answers what the car is doing now. Comparing two runs needs the data to outlive the session. I contributed to the team's **logging pipeline**, which turns raw vehicle sensor output into structured records in **AWS S3**, so a configuration can be compared with another configuration. I helped containerise services with **Docker** and deploy them on AWS, so live and historical data stayed reachable. That is the deployment I worked on. It is not a claim about a wider cloud stack.
 
-## Testing a tool people depend on
+I contributed to **Playwright** end-to-end tests of the telemetry workflows. The recorded result is a **20% coverage increase**. There is no starting percentage behind that figure, and it is not a count of percentage points. On a volunteer team with people graduating out, the tests also state what a workflow is supposed to do after its author has left.
 
-As part of the team, I introduced **Playwright end-to-end testing** across the telemetry workflows, a **20% coverage increase**. On a volunteer team with rotating membership, the tests are also documentation — they state what the platform is supposed to do after the person who wrote the feature has graduated.
+The same effort ran down to the car. I co-developed and debugged **real-time firmware for an STM32 U-series driver display**, in **C++ with FreeRTOS**, reading vehicle data from **CAN** and drawing it with **TouchGFX**. The display puts live performance information in front of the driver. The [driver display case study](/projects/redback-hud) shows the screen on the car and the redesign that followed, and it can be tried in the browser.
 
-## The other end: firmware on the car
-
-The same work ran down to the vehicle itself. I co-developed and debugged **real-time firmware for an STM32 U-series driver display HUD**, using **C++ with FreeRTOS**, reading vehicle data off **CAN** and rendering it with **TouchGFX** — live performance information in front of the driver, at a refresh rate that is useful at speed. The [driver display case study](/projects/redback-hud) shows the screen on the car and the redesign that followed, and you can try it in the browser.
-
-I also co-designed the **compact waterproof enclosure** for that display, with thermal management considered as part of the design. A HUD on a race car is an electronics problem and a mechanical one at the same time, and the two constraints resolve together or not at all.
+I co-designed the **compact waterproof enclosure** for that display, with thermal management as part of the design. A display on a race car is an electronics problem and a mechanical one, and the two were resolved together.
 
 ## How the team worked
 
-Agile sprints, code reviews and written documentation through Jira, Confluence and Bitbucket, across firmware, data and race-engineering sub-teams — the coordination that makes a volunteer team of this size deliver anything at all.
+Delivery ran in Agile sprints, with code review and written documentation in Jira, Confluence and Bitbucket, across the firmware, data and race-engineering groups.
+
+## Results
+
+The platform is the tool race engineers use in a session. The display is the tool the driver looks at. Both shipped as team work.
+
+<Note>
+At one track day the team's lap time fell by about 2 seconds. I was there. The session, the baseline and the measurement method are not recorded. It is a team observation. It is not attributed to the driver display.
+</Note>
