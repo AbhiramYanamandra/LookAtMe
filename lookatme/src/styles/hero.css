@@ -14,8 +14,28 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  cursor: grab;
+  /* Vertical pans still scroll the page. A sideways drag is the sky's. */
+  touch-action: pan-y;
   /* Read by the canvas for its labels. */
   font-family: var(--font-serif);
+}
+.al-sky.is-drag {
+  cursor: grabbing;
+}
+/* The copy sits on the sky. Events fall through so a drag can start on the name. */
+.al-hero-copy,
+.al-hero-copy *,
+.al-hero-foot,
+.al-hero-foot * {
+  pointer-events: none;
+  user-select: none;
+}
+.al-hero .al-sky {
+  pointer-events: auto;
+}
+.al-sky-time.is-wound {
+  color: var(--accl);
 }
 .al-hero-copy {
   flex: 1;
