@@ -230,6 +230,11 @@ function normaliseProject(file, raw, body, publicDir) {
     }
   }
 
+  const index = raw.index ?? {};
+  if (!isPlainObject(index) || Object.values(index).some((value) => typeof value !== "string")) {
+    problems.push(`${where}: index must be an object of text (name, line, credit)`);
+  }
+
   let spectrum = null;
   if (raw.spectrum !== undefined) {
     if (typeof raw.spectrum !== "number" || raw.spectrum < 0 || raw.spectrum > 1) {
@@ -262,6 +267,11 @@ function normaliseProject(file, raw, body, publicDir) {
     gallery,
     links,
     featured: Number.isInteger(raw.featured) ? raw.featured : null,
+    index: {
+      name: index?.name ?? raw.title,
+      line: index?.line ?? raw.summary,
+      credit: index?.credit ?? raw.team ?? null,
+    },
     order: Number.isInteger(raw.order) ? raw.order : Number.MAX_SAFE_INTEGER,
     card,
     spectrum,

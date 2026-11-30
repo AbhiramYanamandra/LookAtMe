@@ -1,0 +1,199 @@
+/* The project table: landing page (folded) and /projects. */
+.al-index-inner {
+  max-width: 1304px;
+  margin: 0 auto;
+  padding: 8px 72px;
+}
+/* Open on the landing page it takes one screen, clear of the fixed navigation. */
+.al-index:has(> details[open]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+}
+.al-index > details[open] {
+  box-sizing: border-box;
+  width: 100%;
+  padding-block: 96px 16px;
+}
+.al-index-kicker {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  padding: 12px 0;
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+summary.al-index-kicker {
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s;
+}
+summary.al-index-kicker::-webkit-details-marker {
+  display: none;
+}
+summary.al-index-kicker:is(:hover, :focus-visible) {
+  color: var(--fg);
+}
+.al-index-kicker i {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.al-index-kicker b {
+  width: 16px;
+  color: var(--accl);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.al-index-kicker b::before {
+  content: "+";
+}
+details[open] > .al-index-kicker {
+  margin-bottom: 24px;
+}
+details[open] > .al-index-kicker b::before {
+  content: "−";
+}
+
+.al-index-table {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0f1112;
+}
+:root[data-side="hardware"] .al-index-table {
+  border: 2px solid var(--fg);
+  border-radius: 0;
+  background: #efeae1;
+}
+:root:not([data-side="hardware"]) [data-table="hardware"],
+:root[data-side="hardware"] [data-table="software"] {
+  display: none;
+}
+.al-index-table ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.al-index-table li {
+  border-top: 1px solid var(--line);
+}
+.al-index-table li:first-child {
+  border-top: 0;
+}
+/* The rule under the featured three. */
+.al-index-table li[data-lead] + li:not([data-lead]) {
+  border-top: 2px solid color-mix(in srgb, var(--acc) 60%, transparent);
+}
+:root[data-side="hardware"] .al-index-table li[data-lead] + li:not([data-lead]) {
+  border-top-color: var(--fg);
+}
+.al-index-row {
+  display: grid;
+  grid-template-columns: 72px 340px minmax(0, 1fr) 190px;
+  gap: 16px;
+  align-items: center;
+  padding: 0 24px;
+  color: var(--fg);
+}
+:root[data-side="hardware"] .al-index-row {
+  grid-template-columns: 120px 340px minmax(0, 1fr) 190px;
+  padding-inline: 20px;
+}
+.al-index-head {
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 12px;
+}
+:root[data-side="hardware"] .al-index-head {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+/* Rows share what is left of the screen, so the open table fits it. */
+a.al-index-row {
+  height: max(30px, calc((100vh - 288px) / var(--rows)));
+  transition: background-color 0.2s;
+}
+a.al-index-row:is(:hover, :focus-visible) {
+  background: rgba(240, 166, 75, 0.22);
+}
+/* The table clips its corners, so the ring sits inside the row. */
+a.al-index-row:focus-visible {
+  outline: 2px solid var(--accl);
+  outline-offset: -2px;
+}
+.al-index-no,
+.al-index-work {
+  color: var(--dim);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+:root:not([data-side="hardware"]) [data-lead] .al-index-no {
+  color: var(--acc);
+}
+.al-index-name {
+  font-size: 19px;
+  line-height: 1.2;
+}
+:root:not([data-side="hardware"]) .al-index-name {
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+}
+:root:not([data-side="hardware"]) a.al-index-row:is(:hover, :focus-visible) .al-index-name {
+  color: var(--acc);
+}
+.al-index-line {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.15;
+}
+:root[data-side="hardware"] .al-index-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+}
+.al-index-more {
+  margin: 16px 0 0;
+  font-size: 13px;
+  text-align: end;
+}
+.al-index-more a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.al-index-more a:hover {
+  color: var(--accl);
+}
+.al-index--page .al-index-inner {
+  padding-block: 24px 64px;
+}
+
+@media (max-width: 900px) {
+  .al-index-inner {
+    padding-inline: 20px;
+  }
+  .al-index-head {
+    display: none;
+  }
+  a.al-index-row,
+  :root[data-side="hardware"] a.al-index-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 12px;
+    height: auto;
+    padding: 12px 16px;
+  }
+  .al-index-line,
+  .al-index-work {
+    grid-column: 2;
+  }
+}
