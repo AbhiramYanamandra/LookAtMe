@@ -109,7 +109,7 @@ Background is a section of the landing page (`src/components/landing/Background.
 
 ### Adding a role
 
-Copy the shape of an existing file in `src/content/experience/`. Required frontmatter: `organisation`, `role`, `summary`, `start` (`YYYY-MM`), `end` (`YYYY-MM` or `present`). Optional: `location`, `technologies`, `kind` (`engineering` | `service`), `draft`.
+Copy the shape of an existing file in `src/content/experience/`. Required frontmatter: `organisation`, `role`, `summary`, `start` (`YYYY-MM`), `end` (`YYYY-MM` or `present`). Optional: `location`, `points` (short bullets shown on the landing page), `technologies`, `kind` (`engineering` | `service`), `draft`.
 
 A role gets its own page at `/experience/<slug>` **only if the file has a body**. `hasStory` is derived from that, never declared, so a role with frontmatter alone is listed without a write-up link, generates no route, and stays out of the sitemap. Add prose later and the page appears by itself.
 

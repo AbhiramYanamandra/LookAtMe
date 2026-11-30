@@ -28,6 +28,11 @@ export function Experience({ roles }) {
               {[role.organisation, role.location, formatRoleSpan(role)].filter(Boolean).join(", ")}
             </p>
             <p className="al-body">{role.summary}</p>
+            {role.points.length > 0 && (
+              <ul className="al-body al-role-points">
+                {role.points.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+            )}
             {role.technologies.length > 0 && <p className="al-small">{role.technologies.join(", ")}</p>}
             {role.hasStory && (
               <Link href={`/experience/${role.slug}`} className="al-role-more">Read the write-up</Link>
