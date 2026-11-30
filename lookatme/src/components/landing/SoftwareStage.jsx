@@ -1,0 +1,254 @@
+"use client";
+
+import { useLayoutEffect, useRef, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { ThesisFigure } from "@/components/project/ThesisFigure";
+import { EVENT, GUESTS } from "@/lib/wya";
+import { WORK_STEP, jumpOffset, stagePose, stageProgress } from "@/lib/work-stage";
+
+const BASE_GOING = GUESTS.filter((guest) => guest.status === "yes").length;
+const BASE_MAYBE = GUESTS.filter((guest) => guest.status === "maybe").length;
+
+const ANSWERS = [
+  ["yes", "I’m in", "You’re in"],
+  ["maybe", "Maybe", "Maybe"],
+  ["no", "Can’t go", "Can’t go"],
+];
+
+function WyaPhone() {
+  const [answer, setAnswer] = useState(null);
+  const going = BASE_GOING + (answer === "yes" ? 1 : 0);
+  const maybe = BASE_MAYBE + (answer === "maybe" ? 1 : 0);
+  const open = answer === "yes" || answer === "maybe";
+  const note = open
+    ? answer === "maybe"
+      ? "You said maybe, so you’re in the chat"
+      : "You’re in, so you’re in the chat"
+    : answer === "no"
+      ? "You can’t go, so the chat stays closed."
+      : "Answer I’m in or maybe and the event chat opens.";
+
+  return (
+    <div
+      className="al-phone"
+      style={{ "--wya": EVENT.theme.base, "--wya-ink": EVENT.theme.ink, "--wya-shape": EVENT.theme.shape }}
+    >
+      <i className="al-phone-key al-phone-key-a" aria-hidden="true" />
+      <i className="al-phone-key al-phone-key-b" aria-hidden="true" />
+      <i className="al-phone-key al-phone-key-c" aria-hidden="true" />
+      <i className="al-phone-key al-phone-key-d" aria-hidden="true" />
+      <div className="al-phone-bezel">
+        <div className="al-phone-screen">
+          <i className="al-phone-glow" aria-hidden="true" />
+          <i className="al-phone-island" aria-hidden="true" />
+          <div className="al-phone-body">
+            <div className="al-phone-who">
+              <span aria-hidden="true">{EVENT.host[0]}</span>
+              <span>
+                <b>{EVENT.host}</b> invited you
+              </span>
+              <b className="al-phone-mark">
+                wya<span>.</span>
+              </b>
+            </div>
+            <div className="al-phone-card">
+              <span className="al-phone-badge">{going} going</span>
+              <span className="al-phone-script">{EVENT.title}</span>
+              <span className="al-phone-when">{EVENT.when}</span>
+            </div>
+            <p className="al-phone-tally">
+              <b>{going} going</b> · {maybe} maybe
+            </p>
+            <p className="al-phone-chat">{note}</p>
+            <div className="al-phone-answers" role="group" aria-label="Your answer">
+              {ANSWERS.map(([id, label, pressed]) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={answer === id}
+                  data-yes={id === "yes" ? "" : undefined}
+                  onClick={() => setAnswer((current) => (current === id ? null : id))}
+                >
+                  {answer === id ? pressed : label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <i className="al-phone-bar" aria-hidden="true" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Device({ project }) {
+  if (project.kind === "phone") return <WyaPhone />;
+  if (project.kind === "figure") {
+    return (
+      <div className="al-work-figure">
+        <ThesisFigure compact />
+      </div>
+    );
+  }
+  if (project.kind === "browser" && project.cover?.width) {
+    return (
+      <div className="al-work-browser">
+        <div className="al-work-traffic" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <Image
+          src={project.cover.src}
+          alt={project.cover.alt}
+          width={project.cover.width}
+          height={project.cover.height}
+          sizes="560px"
+        />
+      </div>
+    );
+  }
+  return null;
+}
+
+function openIndex() {
+  const details = document.querySelector("#index details");
+  if (details) details.open = true;
+}
+
+/** Pinned software stage. The section is one viewport plus a step per project. */
+export function SoftwareStage({ projects, total }) {
+  const sectionRef = useRef(null);
+  const pinRef = useRef(null);
+  const [index, setIndex] = useState(0);
+  const count = projects.length;
+  const project = projects[index] ?? projects[0];
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section || count < 1) return undefined;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduce = media.matches;
+    let frame = 0;
+
+    const paint = () => {
+      frame = 0;
+      const local = -section.getBoundingClientRect().top;
+      const progress = stageProgress(local, count, WORK_STEP, reduce);
+      const pose = stagePose(progress.q);
+      const pin = pinRef.current;
+      if (pin) {
+        pin.style.setProperty("--scale", pose.scale.toFixed(3));
+        pin.style.setProperty("--rot", `${pose.rotate.toFixed(2)}deg`);
+        pin.style.setProperty("--dy", `${pose.y.toFixed(1)}px`);
+        pin.style.setProperty("--copy", pose.copy.toFixed(3));
+        pin.style.setProperty("--fade", pose.opacity.toFixed(3));
+      }
+      setIndex((current) => (current === progress.index ? current : progress.index));
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    const onReduce = () => {
+      reduce = media.matches;
+      paint();
+    };
+
+    paint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    window.addEventListener("resize", onScroll);
+    media.addEventListener("change", onReduce);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("scroll", onScroll, { capture: true });
+      window.removeEventListener("resize", onScroll);
+      media.removeEventListener("change", onReduce);
+      cancelAnimationFrame(frame);
+    };
+  }, [count]);
+
+  if (!project) return null;
+
+  const jump = (item) => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const top = section.getBoundingClientRect().top + window.scrollY + jumpOffset(item);
+    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+  };
+
+  const number = String(index + 1).padStart(2, "0");
+  const of = String(count).padStart(2, "0");
+
+  return (
+    <section
+      ref={sectionRef}
+      id="work-software"
+      className="al-work"
+      data-only="software"
+      data-work-stage="software"
+      data-work-step={WORK_STEP}
+      style={{ "--steps": count, "--step": `${WORK_STEP}px` }}
+      aria-labelledby="work-software-title"
+    >
+      {projects.map((item, itemIndex) => (
+        <div
+          key={item.slug}
+          id={`work-${item.slug}`}
+          className="al-work-snap"
+          data-project={item.slug}
+          style={{ top: jumpOffset(itemIndex) }}
+          aria-hidden="true"
+        />
+      ))}
+      <div className="al-work-pin" ref={pinRef}>
+        <div className="al-work-bar">
+          <div className="al-work-jumps" role="group" aria-label="Featured projects">
+            {projects.map((item, itemIndex) => (
+              <button
+                key={item.slug}
+                type="button"
+                className="al-work-jump"
+                aria-current={itemIndex === index ? "true" : undefined}
+                onClick={() => jump(itemIndex)}
+              >
+                <span>{String(itemIndex + 1).padStart(2, "0")}</span> {item.name}
+              </button>
+            ))}
+          </div>
+          <a className="al-work-all" href="#index" onClick={openIndex}>
+            All {total} projects
+          </a>
+        </div>
+
+        {projects.map((item, itemIndex) => (
+          <div key={item.slug} className="al-work-device" data-on={itemIndex === index ? "" : undefined}>
+            <Device project={item} />
+          </div>
+        ))}
+
+        <div className="al-work-copy" data-place={index % 2 ? "left" : "right"}>
+          <div className="al-work-fade">
+            <p className="al-work-kicker">
+              {number} / {of}
+            </p>
+            <h3 id="work-software-title" className="al-hd">
+              {project.name}
+            </h3>
+            <p className="al-work-line">{project.line}</p>
+            {project.meta ? <p className="al-work-fields">{project.meta}</p> : null}
+            <Link className="al-work-case" href={`/projects/${project.slug}`}>
+              Open the case study
+            </Link>
+          </div>
+          {/* Credit and the simulation label stay up while the rest of the copy fades. */}
+          {project.credit ? <p className="al-work-hold">{project.credit}</p> : null}
+          {project.disclosure ? <p className="al-work-hold">{project.disclosure}</p> : null}
+        </div>
+      </div>
+    </section>
+  );
+}
