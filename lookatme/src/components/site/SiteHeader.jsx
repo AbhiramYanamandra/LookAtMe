@@ -1,32 +1,41 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { profile } from "@/content/profile";
 import { SideSwitch } from "@/components/site/SideSwitch";
+import { EMPTY_LAP, LAP_SECTORS, formatLap, getEmptyLap, getLap, subscribeLap } from "@/lib/lap";
 
-export const SECTORS = [
-  { id: "praxis", code: "S1", label: "Praxis" },
-  { id: "background", code: "S2", label: "Background" },
-  { id: "contact", code: "S3", label: "Contact" },
-];
+const SECTOR_COPY = {
+  praxis: ["S1", "Praxis"],
+  background: ["S2", "Background"],
+  contact: ["S3", "Contact"],
+};
+
+export const SECTORS = LAP_SECTORS.map((id) => {
+  const [code, label] = SECTOR_COPY[id];
+  return { id, code, label };
+});
 
 /**
  * Pill navigation: the ay. mark, the side switch and the links sit in one
  * centered pill.
  *
  * `landing` fixes it to the window and links the three sectors of the landing
- * page, each with a lap time (`times`, keyed by sector id) and the `active`
- * one marked. Elsewhere it links the pages, untimed, in normal flow.
+ * page. RacingLine publishes each sector's lap time and which one is active.
+ * Elsewhere it links the pages, untimed, in normal flow.
  *
  * On phones the links fold into a Menu button that opens a full-screen menu.
  * There the bar stays pinned to the top, slides away while you scroll down
  * and comes back as soon as you scroll up.
  */
-export function SiteHeader({ landing = false, times = {}, active = null }) {
+export function SiteHeader({ landing = false }) {
   const pathname = usePathname();
+  const lap = useSyncExternalStore(subscribeLap, getLap, getEmptyLap);
+  const times = landing ? lap.times : EMPTY_LAP.times;
+  const active = landing ? lap.active : null;
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -120,7 +129,7 @@ export function SiteHeader({ landing = false, times = {}, active = null }) {
                   <span>{sector.code}</span>
                   <span>{sector.label}</span>
                 </span>
-                <span className="al-sector-time">{times[sector.id] ?? "–:––.–"}</span>
+                <span className="al-sector-time" data-run={times[sector.id] != null ? "" : undefined}>{formatLap(times[sector.id])}</span>
               </a>
             ))
           ) : (
