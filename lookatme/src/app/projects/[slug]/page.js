@@ -144,7 +144,9 @@ export default async function ProjectPage({ params }) {
           </div>
         </article>
       </main>
-      <SiteFooter />
+      <div className="pl-page">
+        <SiteFooter />
+      </div>
     </>
   );
 }

@@ -3,7 +3,8 @@
    New work uses --bg, --fg, --dim, --line, --panel, --ph, --ph2, --acc
    (fills), --accl (amber text and lines), --on (text on amber).
    ================================================================== */
-:root {
+:root,
+:is(.cs-figure, .cs-cover) {
   --bg: #0a0b0c;
   --fg: #e6e4df;
   --dim: #8d9196;

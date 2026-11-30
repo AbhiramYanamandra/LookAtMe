@@ -6,7 +6,8 @@
    Design tokens — the warm "night lamp" system (black, amber, maroon, cream).
    Values come from design/approved-landing-page/DESIGN-SPEC.md.
    ------------------------------------------------------------------ */
-:root {
+:root,
+:is(.cs-figure, .cs-cover) {
   --al-black: #0c0a09;
   --al-near-black: #0a0807;
   --al-blue: #f0a64b; /* accent amber; name kept so existing rules keep working */

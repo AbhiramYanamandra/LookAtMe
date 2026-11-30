@@ -195,6 +195,16 @@
   text-transform: var(--heading-case);
   color: var(--fg);
 }
+/* With no cover above it, the first section starts level with the facts. */
+.cs-right > .cs-body:first-child > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.cs-figure,
+.cs-cover {
+  color: var(--al-text-card);
+}
 .cs-cover {
   margin: 0 0 40px;
   border: 1px solid var(--al-border);
@@ -260,14 +270,14 @@
 .cs-body h3 {
   font-size: 18px;
   font-weight: 500;
-  color: #fbebd8;
+  color: var(--fg);
   margin: 24px 0 8px;
 }
 .cs-body p {
   margin-bottom: 14px;
 }
 .cs-body strong {
-  color: #fbebd8;
+  color: var(--fg);
   font-weight: 500;
 }
 .cs-body a {
@@ -291,14 +301,14 @@
 .cs-body code {
   font-family: var(--font-mono);
   font-size: 0.88em;
-  background: #291b10;
-  border: 1px solid #5e3d23;
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 4px;
   padding: 1px 5px;
 }
 .cs-body pre {
-  background: #291b10;
-  border: 1px solid #5e3d23;
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 14px 16px;
   overflow-x: auto;
@@ -324,6 +334,10 @@
   margin: 0 0 18px;
   display: block;
   overflow-x: auto;
+}
+/* The width above would otherwise stretch a screen-reader table past the page. */
+.cs-body table.sr-only {
+  width: 1px;
 }
 .cs-body th,
 .cs-body td {
@@ -358,11 +372,11 @@
 .cs-note {
   margin: 8px 0 22px;
   padding: 14px 16px;
-  border: 1px solid #815c2e;
-  border-left: 3px solid var(--al-blue);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accl);
   border-radius: 6px;
-  background: #291b10;
-  color: #d3c0a9;
+  background: var(--panel);
+  color: var(--fg);
   font-size: 13px;
   line-height: 1.65;
 }
