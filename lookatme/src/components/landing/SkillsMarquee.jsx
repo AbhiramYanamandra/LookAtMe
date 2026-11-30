@@ -17,7 +17,7 @@ export function SkillsMarquee() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <section className="al-sk" aria-label="Skills" data-paused={paused || undefined}>
+    <section className="al-sk" aria-label="Skills" data-magnet="" data-paused={paused || undefined}>
       <div className="al-sk-head">
         <h2>Things I build with</h2>
         <button type="button" onClick={() => setPaused(!paused)}>

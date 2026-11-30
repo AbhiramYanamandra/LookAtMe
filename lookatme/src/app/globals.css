@@ -48,6 +48,16 @@ html {
   scroll-behavior: smooth;
 }
 
+/* The glide owns the wheel, so the browser must not smooth it too. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* A scroller with this attribute keeps its wheel. The page behind stays put. */
+[data-scroll-lock] {
+  overscroll-behavior: contain;
+}
+
 body {
   background: var(--al-black);
   color: var(--al-blue);

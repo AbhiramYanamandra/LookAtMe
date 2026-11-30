@@ -211,7 +211,7 @@ export function CaseStudyOverlay({ slug, title, children }) {
       {flight && !flight.reduce && (
         <div aria-hidden="true" className="cs-open-amber" style={clip(origin, motion, motion.amberDelay)} />
       )}
-      <div className="cs-open-page" style={motion ? clip(origin, motion, motion.pageDelay) : undefined}>
+      <div className="cs-open-page" data-scroll-lock="" style={motion ? clip(origin, motion, motion.pageDelay) : undefined}>
         {children}
       </div>
     </div>

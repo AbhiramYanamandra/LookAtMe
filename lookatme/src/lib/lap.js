@@ -17,6 +17,7 @@ const SPINE_END = 200;
 export const EMPTY_LAP = {
   times: { praxis: null, background: null, contact: null },
   active: null,
+  bins: null,
 };
 
 let snapshot = EMPTY_LAP;
@@ -118,4 +119,47 @@ export function lapRecord(times, bins) {
     bins: bins.map((value) => (value == null ? null : Math.round(value))),
     total: Math.round(total),
   };
+}
+
+/** A saved lap, or null. Storage is untrusted, and sector splits are not part of the record. */
+export function readLap(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const { bins, total } = raw;
+  if (!Array.isArray(bins) || bins.length !== LAP_BINS || !Number.isFinite(total) || total <= 0) return null;
+  const speeds = bins.map((value) => (value == null ? null : value));
+  if (speeds.some((value) => value != null && (typeof value !== "number" || !Number.isFinite(value)))) return null;
+  return { bins: speeds, total };
+}
+
+/** SVG path in a 1000×200 box. A gap is a bin the lap never visited. */
+export function tracePath(bins, yMax) {
+  const max = yMax > 0 ? yMax : 1;
+  let d = "";
+  let pen = false;
+  bins.forEach((value, index) => {
+    if (value == null) {
+      pen = false;
+      return;
+    }
+    const x = ((index + 0.5) * 10).toFixed(1);
+    const y = (190 - 170 * Math.min(1, value / max)).toFixed(1);
+    d += (pen ? "L" : "M") + x + " " + y;
+    pen = true;
+  });
+  return d;
+}
+
+/** Runs of visited bins below the cut: where the scroll slowed down. */
+export function slowSpans(bins, cut) {
+  const spans = [];
+  let start = -1;
+  for (let index = 0; index <= bins.length; index++) {
+    const slow = index < bins.length && bins[index] != null && bins[index] < cut;
+    if (slow && start < 0) start = index;
+    if (!slow && start >= 0) {
+      spans.push({ x: start * 10, w: (index - start) * 10 });
+      start = -1;
+    }
+  }
+  return spans;
 }

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ThesisFigure } from "@/components/project/ThesisFigure";
 import { EVENT, GUESTS } from "@/lib/wya";
 import { WORK_STEP, jumpOffset, stagePose, stageProgress } from "@/lib/work-stage";
+import { glideTo } from "@/components/site/GlideScroll";
 
 const BASE_GOING = GUESTS.filter((guest) => guest.status === "yes").length;
 const BASE_MAYBE = GUESTS.filter((guest) => guest.status === "maybe").length;
@@ -175,9 +176,7 @@ export function SoftwareStage({ projects, total }) {
   const jump = (item) => {
     const section = sectionRef.current;
     if (!section) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const top = section.getBoundingClientRect().top + window.scrollY + jumpOffset(item);
-    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+    glideTo(section.getBoundingClientRect().top + window.scrollY + jumpOffset(item));
   };
 
   const number = String(index + 1).padStart(2, "0");
@@ -199,6 +198,7 @@ export function SoftwareStage({ projects, total }) {
           key={item.slug}
           id={`work-${item.slug}`}
           className="al-work-snap"
+          data-magnet=""
           data-project={item.slug}
           style={{ top: jumpOffset(itemIndex) }}
           aria-hidden="true"
