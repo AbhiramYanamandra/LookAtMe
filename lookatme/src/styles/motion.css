@@ -25,7 +25,6 @@ select {
 button:active,
 .al-card-link:active,
 .al-field-actions a:active,
-.pl-filters a:active,
 .cs-links a:active,
 .cs-back:active {
   scale: 0.98;
@@ -68,24 +67,13 @@ button:active,
 }
 
 /* Restrained brightening for chip-style links and controls. */
-.al-field-actions a:hover,
-.pl-filters a:hover:not([aria-current="true"]),
-.pl-sort select:hover,
-.pl-sort button:hover {
+.al-field-actions a:hover {
   background: #392516;
   border-color: #b68548;
 }
 
 .is-navigating {
   color: var(--al-blue-hover);
-}
-.pl-filters a.is-pending {
-  background: var(--al-blue);
-  border-color: var(--al-blue);
-  color: #050505;
-}
-.pl-filters a.is-pending .pl-count {
-  color: #05050599;
 }
 
 /* --- Project cards --------------------------------------------------- */
@@ -279,8 +267,4 @@ html.js [data-reveal].is-instant::before {
 /* --- Animated library grid ----------------------------------------------- */
 .pl-grid {
   position: relative;
-}
-.pl-cell.is-leaving {
-  position: absolute;
-  pointer-events: none;
 }

@@ -160,7 +160,6 @@ a.al-index-row:focus-visible {
 :root[data-side="hardware"] .al-index-line {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 15px;
 }
 .al-index-more {
   margin: 16px 0 0;

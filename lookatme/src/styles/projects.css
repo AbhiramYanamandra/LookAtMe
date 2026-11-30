@@ -14,123 +14,11 @@
 }
 
 /* --- Filters + sort ------------------------------------------------- */
-.pl-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 18px 20px;
-  border: 1px solid #4f3622;
-  border-radius: 8px;
-  background: var(--al-surface-raised);
-}
-.pl-filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  min-width: 0;
-}
-.pl-filters a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  border: 1px solid #815c2e;
-  background: #291b10;
-  color: #f3c894;
-  border-radius: 5px;
-  padding: 10px 13px;
-  font-size: 12px;
-  min-height: 44px;
-  white-space: nowrap;
-  transition: border-color var(--motion-hover) var(--ease-out),
-    color var(--motion-hover) var(--ease-out),
-    scale var(--motion-press) var(--ease-out);
-}
-.pl-filters a:hover {
-  border-color: var(--al-blue);
-  color: var(--al-blue);
-}
-.pl-filters a:active {
-  scale: 0.98;
-}
-.pl-filters a[aria-current="true"] {
-  background: var(--al-blue);
-  border-color: var(--al-blue);
-  color: #050505;
-  font-weight: 500;
-}
-.pl-filters a[aria-current="true"] .pl-count {
-  color: #050505cc;
-}
+
 .pl-count {
   font-family: var(--font-mono);
   font-size: 10px;
   color: #a79075;
-}
-.pl-sort {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: #d3c0a9;
-}
-.pl-sort select {
-  appearance: none;
-  -webkit-appearance: none;
-  background: #291b10 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%2388bcff' stroke-width='1.5'/></svg>") no-repeat right 12px center;
-  border: 1px solid #815c2e;
-  color: #f3c894;
-  border-radius: 5px;
-  padding: 10px 32px 10px 13px;
-  font-size: 12px;
-  font-family: inherit;
-  min-height: 44px;
-  transition: border-color var(--motion-hover) var(--ease-out);
-}
-.pl-sort select:hover {
-  border-color: var(--al-blue);
-}
-.pl-sort button {
-  border: 1px solid #815c2e;
-  background: #291b10;
-  color: #f3c894;
-  border-radius: 5px;
-  padding: 10px 13px;
-  font-size: 12px;
-  min-height: 44px;
-  transition: border-color var(--motion-hover) var(--ease-out),
-    scale var(--motion-press) var(--ease-out);
-}
-.pl-sort button:hover {
-  border-color: var(--al-blue);
-}
-.pl-sort button:active {
-  scale: 0.98;
-}
-.pl-status {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 18px 2px 16px;
-  font-size: 13px;
-  color: var(--al-text-muted);
-}
-.pl-status strong {
-  color: var(--al-blue-soft);
-  font-weight: 500;
-}
-.pl-status a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--al-blue);
-  transition: color var(--motion-hover) var(--ease-out);
-}
-.pl-status a:hover {
-  color: var(--al-blue-hover);
 }
 
 /* --- Library grid ---------------------------------------------------- */
@@ -206,36 +94,6 @@
   text-transform: uppercase;
   color: #a79075;
   margin: -6px 0 16px;
-}
-.pl-empty {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 36px 24px 30px;
-  text-align: center;
-  border: 1px dashed #815c2e;
-  border-radius: 12px;
-  color: var(--al-text-card);
-  font-size: 14px;
-  line-height: 1.7;
-}
-.pl-empty p {
-  margin: 0;
-  max-width: 44ch;
-}
-.pl-empty a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--al-blue);
-  transition: color var(--motion-hover) var(--ease-out);
-}
-.pl-empty a:hover {
-  color: var(--al-blue-hover);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 /* --- Case study --------------------------------------------------- */
@@ -610,11 +468,6 @@
   .pl-page {
     padding: 0 22px;
   }
-
-  .pl-toolbar {
-    align-items: start;
-    flex-direction: column;
-  }
 }
 @media (max-width: 520px) {
   .pl-page {
@@ -624,9 +477,7 @@
     grid-template-columns: 1fr;
     gap: 17px;
   }
-  .pl-filters a {
-    padding: 10px 11px;
-  }
+  
   .cs-header h1 {
     font-size: 36px;
     letter-spacing: -1.4px;
@@ -672,33 +523,14 @@
 .pl-cell > .al-project-card {
   flex: 1;
 }
-.pl-cell.is-leaving > .al-project-card {
-  height: 100%;
-}
 
 /* --- Library motion -------------------------------------------------------
    The arrival: project cards land like plates on a drawing — rising out of
    a slight tilt that settles flat, imagery a beat behind its frame — and
    where a project has no image, the hand writes its initial in. Filtering
    keeps continuity: the selection ink travels from chip to chip. */
-.pl-filters { position: relative; }
-.pl-filter-ink {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  border-radius: 5px;
-  background: var(--al-blue);
-  box-shadow: 0 0 18px #e8942d40;
-  pointer-events: none;
-}
+
 /* While the ink is travelling it is the selection; the chip fills on arrival. */
-.pl-filters.is-inking a.is-pending,
-.pl-filters.is-inking a[aria-current="true"] {
-  background: #291b10;
-  border-color: #815c2e;
-  color: #f3c894;
-}
 
 @media (prefers-reduced-motion: no-preference) {
   html.js .pl-cell[data-reveal="plate"] {
@@ -734,8 +566,6 @@
   html.js .pl-cell[data-reveal="plate"]:not(.is-revealed) .pl-card-visual--placeholder span { opacity: 0; }
 
   /* Intro: label, headline line by line, then the paragraph. */
-  
-
 }
 @keyframes pl-reveal-safety-ink {
   to { clip-path: inset(-30% -30% -30% -30%); }
@@ -755,15 +585,6 @@
   initial-value: 0px;
 }
 .pl-trace-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.pl-grid--table {
-  --lx: -999px;
-  --ly: -999px;
-  position: relative;
-  transition: --lamp 460ms var(--ease-out);
-  /* The table itself, lit in the gutters between the cards. */
-  background: radial-gradient(circle max(1px, calc(var(--lamp) * 1.7)) at var(--lx) var(--ly), #e8942d26, #e8942d0a 55%, transparent);
-}
-.pl-grid--table.is-lit { --lamp: 240px; }
 
 .pl-drawing {
   --mx: calc(var(--lx, -999px) - var(--ox, 0px));
@@ -2598,22 +2419,3 @@
 }
 
 /* The compact display in homepage and showcase tiles (HudTile). */
-.hud-tile {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 22px 22px 56px;
-}
-.hud-tile .hud-screen {
-  width: auto;
-  height: 100%;
-  max-width: 100%;
-}
-.hud-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}

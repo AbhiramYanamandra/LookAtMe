@@ -1,6 +1,6 @@
 # lookatme — Abhiram Yanamandra's portfolio
 
-Next.js 15 (App Router, JavaScript) portfolio: a black-and-blue landing page with a moving project carousel, a filterable project library, and one MDX case study per project.
+Next.js 15 (App Router, JavaScript) portfolio: a two-sided (software and hardware) landing page, one table of every project, and one MDX case study per project.
 
 ## Run it locally
 
@@ -14,7 +14,7 @@ Other scripts:
 | Command            | What it does                                                             |
 | ------------------ | ------------------------------------------------------------------------ |
 | `npm run validate` | Validates every project file and prints what is featured, in the carousel, and drafted. |
-| `npm test`         | Focused checks for content validation, filtering, sorting, and URL state. |
+| `npm test`         | Focused checks for content validation, project ordering, and side selection. |
 | `npm run lint`     | ESLint (`next lint`).                                                    |
 | `npm run build`    | Production build. Fails if any project file is invalid.                  |
 | `npm run check`    | validate → lint → test → build.                                          |
@@ -28,7 +28,7 @@ src/
   components/
     site/                  SiteHeader, SiteFooter
     home/                  Hero, ProjectCarousel (client), HeroObject, Introduction, SelectedWork
-    project/               cards, card visuals, filters/sort, quick facts, case-study MDX components
+    project/               cards, card visuals, quick facts, case-study MDX components
   content/
     projects/*.mdx         ONE FILE PER PROJECT — the single source of truth
     experience/*.mdx       ONE FILE PER ROLE — work history
@@ -37,26 +37,26 @@ src/
     profile.js             name, links, resume path, homepage copy
   lib/
     projects.js            loads + validates content (server only)
-    project-queries.js     filtering, sorting, featured/hero/related selection
+    project-queries.js     project table order, related selection
     site.js                site URL (NEXT_PUBLIC_SITE_URL)
-  styles/                  home.css (approved landing-page styles), projects.css (library/case studies), background.css
+  styles/                  home.css (approved landing-page styles), projects.css (case studies), project-table.css, background.css
   fonts/                   bundled Geist, Geist Mono, Pacifico (+ licenses)
 public/images/             project imagery and the portrait
 public/resume.pdf          the resume
 design/approved-landing-page/  (repo root) the approved design package the homepage reproduces
 ```
 
-Homepage highlights, library cards, carousel objects, filters, counts, detail pages, metadata, and the sitemap are all derived from `src/content/projects/`. There is no second list to keep in sync.
+The project table, related cards, detail pages, metadata, and the sitemap are all derived from `src/content/projects/`. There is no second list to keep in sync.
 
 ## Adding a project
 
 1. Copy `src/content/projects/_TEMPLATE.mdx` to `src/content/projects/<slug>.mdx`. The file name is the URL (`/projects/<slug>`): lowercase letters, numbers, and hyphens.
 2. Fill in the frontmatter (see the template for every option) and write the case study below it in Markdown/MDX. Use `##` headings for sections; only write sections you can support.
 3. Add images (next section) and reference them as `/images/...`.
-4. Pick `fields`, an `order` (position in the "Recommended" sort), and optionally `featured` placement.
+4. Pick `fields`, an `order` and a `spectrum` (0 hardware to 1 software), and write the `index` block for the project's table row.
 5. Set `draft: false`, run `npm run validate`, preview with `npm run dev`, then deploy as usual.
 
-Nothing else changes: no card, layout, route, or filter code.
+Nothing else changes: no card, layout, or route code.
 
 ### Adding images
 
@@ -64,23 +64,19 @@ Put files under `public/images/` and reference them by site-relative path. Dimen
 
 ### Selecting fields
 
-`fields` takes ids from `src/content/fields.js` (`research`, `ml`, `fpga`, `hardware`, `frontend`, `backend`, `cloud`, `embedded`, `automation`). A project may have several fields or none. Assign fields for the engineering work actually done; list tools in `technologies` instead. Filters only show fields that have at least one published project.
+`fields` takes ids from `src/content/fields.js` (`research`, `ml`, `fpga`, `hardware`, `frontend`, `backend`, `cloud`, `embedded`, `automation`). A project may have several fields or none. Assign fields for the engineering work actually done; list tools in `technologies` instead.
 
-### Changing homepage highlights
+### Changing the project table
 
-Set `featured: 1` for the large lead card and `featured: 2`, `3` for the supporting cards (ranks must be unique). `card.visual` picks the supporting-card graphic: `image` (default), `board` (cropped PCB), `stages` (five-stage illustration), `screenshot`. `card.action` sets the action label.
-
-### Changing the recommended order
-
-Edit `order` (lower = earlier). "Newest"/"Oldest" use `date` and are **only offered when at least one published project has one** — otherwise they would return the recommended order while the status line claimed a change. Undated projects always sort after dated ones. Editing text never changes a project's position.
+Each side leads with the three slugs in `FEATURED` (`src/lib/project-queries.js`); the rest follow by `spectrum`, starting from that side's end. A row shows `index.name`, `index.line` and `index.credit`, which default to `title`, `summary` and `team`. Keep `line` short so the open table fits one screen. `order` ranks related projects (lower = earlier).
 
 ### Publishing a draft
 
-Change `draft: true` to `draft: false`. Drafts are excluded from the library, homepage, detail routes (404), and sitemap. `status` (`complete`, `in-progress`, `paused`, `archived`) is separate: an in-progress project can be published.
+Change `draft: true` to `draft: false`. Drafts are excluded from the project table, detail routes (404), and sitemap. `status` (`complete`, `in-progress`, `paused`, `archived`) is separate: an in-progress project can be published.
 
 ### Adding a new field
 
-Append to `FIELDS` in `src/content/fields.js` with a stable `id` (never rename ids once used), a `label`, and a `description`. It appears in filters as soon as a published project uses it.
+Append to `FIELDS` in `src/content/fields.js` with a stable `id` (never rename ids once used), a `label`, and a `description`.
 
 ### Updating profile information
 
@@ -92,7 +88,7 @@ Replace `public/resume.pdf` (keep the name, or change `profile.resume`).
 
 ### Running validation and production checks
 
-`npm run check` runs everything. Validation catches duplicate slugs, unknown fields, missing required metadata, invalid dates, missing images, malformed URLs, and duplicate featured/hero ranks, and fails the build.
+`npm run check` runs everything. Validation catches duplicate slugs, unknown fields, missing required metadata, invalid dates, missing images, malformed URLs, and duplicate featured ranks, and fails the build.
 
 ## Motion system
 
