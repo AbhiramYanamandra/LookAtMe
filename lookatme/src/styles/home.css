@@ -81,8 +81,9 @@
   .al-header {
     padding: 0 16px;
   }
-  .al-pill a {
-    display: none;
+  .al-pill {
+    flex-wrap: wrap;
+    overflow: visible;
   }
 }
 @media (max-width: 470px) {
@@ -469,9 +470,6 @@
   display: none;
 }
 @media (max-width: 700px) {
-  .al-pill a {
-    display: none;
-  }
   .al-header {
     position: fixed;
     top: 12px;
@@ -495,7 +493,7 @@
     transition-duration: 200ms;
   }
   .al-menu-button {
-    display: inline-flex;
+    display: none;
     align-items: center;
     gap: 8px;
     min-height: 44px;

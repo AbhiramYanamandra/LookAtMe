@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import "@/styles/off-hours.css";
 
 const COLUMNS = ["Music", "Lifting", "Motorsports", "Photography"];
@@ -5,10 +8,19 @@ const HEIGHTS = [210, 290, 170, 250];
 
 // shortcut: labelled frames until photos land in public/, then swap each tile for next/image
 export function OffHours() {
+  const [paused, setPaused] = useState(false);
   return (
     <div className="al-off">
       <p className="al-off-lede al-hd">What I do away from the desk.</p>
-      <ul className="al-off-reel">
+      <button
+        type="button"
+        className="al-off-pause"
+        aria-pressed={paused}
+        onClick={() => setPaused((value) => !value)}
+      >
+        {paused ? "Play" : "Pause"}
+      </button>
+      <ul className="al-off-reel" data-paused={paused || undefined}>
         {COLUMNS.map((name, column) => (
           <li key={name}>
             <div className="al-off-win">

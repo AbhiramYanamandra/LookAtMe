@@ -1,5 +1,5 @@
 import { fieldLabel } from "@/content/fields";
-import { FEATURED } from "@/lib/project-queries";
+import { FEATURED, tableOrder } from "@/lib/project-queries";
 import { getPublishedProjects } from "@/lib/projects";
 import { SoftwareStage } from "./SoftwareStage";
 
@@ -38,5 +38,6 @@ export function WorkStageSoftware() {
     ];
   });
 
-  return <SoftwareStage projects={featured} total={projects.length} />;
+  const { lead, rest } = tableOrder(projects, "software");
+  return <SoftwareStage projects={featured} total={lead.length + rest.length} />;
 }

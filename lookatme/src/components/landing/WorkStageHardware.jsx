@@ -123,5 +123,5 @@ export function WorkStageHardware() {
     ];
   });
 
-  return <HardwareStage plates={plates} total={projects.length} />;
+  return <HardwareStage plates={plates} total={ranked.length} />;
 }
