@@ -10,29 +10,32 @@ const HEADINGS = {
 };
 
 /**
- * Every project in one table: folded on the landing page, and the whole of
- * /projects (`page`). Both sides are rendered and CSS shows the current one,
- * so the order is right before hydration.
+ * Each side's projects in one table: folded on the landing page, and the
+ * whole of /projects (`page`). Both sides are rendered and CSS shows the
+ * current one, so the order is right before hydration.
  */
 export function ProjectTable({ page = false }) {
   const projects = getPublishedProjects();
-  const title = `All ${projects.length} projects`;
+  const tables = SIDES.map((side) => {
+    const { lead, rest } = tableOrder(projects, side);
+    return { side, lead: lead.length, rows: [...lead, ...rest] };
+  });
+  const title = (side) => `All ${tables.find((table) => table.side === side).rows.length} projects`;
   const body = (
     <>
-      {SIDES.map((side) => {
-        const { lead, rest } = tableOrder(projects, side);
+      {tables.map(({ side, lead, rows }) => {
         return (
-          <div key={side} className="al-index-table" data-table={side} style={{ "--rows": projects.length }}>
+          <div key={side} className="al-index-table" data-table={side} style={{ "--rows": rows.length }}>
             <div className="al-index-row al-index-head" aria-hidden="true">
               {HEADINGS[side].map((heading) => (
                 <span key={heading}>{heading}</span>
               ))}
             </div>
             <ol>
-              {[...lead, ...rest].map((project, i) => {
+              {rows.map((project, i) => {
                 const no = String(i + 1).padStart(2, "0");
                 return (
-                  <li key={project.slug} data-lead={i < lead.length ? "" : undefined}>
+                  <li key={project.slug} data-lead={i < lead ? "" : undefined}>
                     <Link href={`/projects/${project.slug}`} className="al-index-row">
                       <span className="al-index-no">{side === "software" ? no : `LAM-${no}`}</span>
                       <span className="al-index-name">{project.index.name}</span>
@@ -54,7 +57,9 @@ export function ProjectTable({ page = false }) {
       <div className="al-index al-index--page">
         <div className="al-index-inner">
           <h1 className="al-index-kicker">
-            <span>{title}</span>
+            {SIDES.map((side) => (
+              <span key={side} data-table={side}>{title(side)}</span>
+            ))}
             <i aria-hidden="true" />
           </h1>
           {body}
@@ -64,10 +69,12 @@ export function ProjectTable({ page = false }) {
   }
 
   return (
-    <section className="al-index" id="index" data-magnet="" aria-label={title}>
+    <section className="al-index" id="index" data-magnet="" aria-label="Projects">
       <details className="al-index-inner">
         <summary className="al-index-kicker">
-          <span>{title}</span>
+          {SIDES.map((side) => (
+            <span key={side} data-table={side}>{title(side)}</span>
+          ))}
           <i aria-hidden="true" />
           <b aria-hidden="true" />
         </summary>

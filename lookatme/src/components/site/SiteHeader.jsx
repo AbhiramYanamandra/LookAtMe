@@ -27,9 +27,9 @@ export const SECTORS = LAP_SECTORS.map((id) => {
  * page. RacingLine publishes each sector's lap time and which one is active.
  * Elsewhere it links the pages, untimed, in normal flow.
  *
- * On phones the links fold into a Menu button that opens a full-screen menu.
- * There the bar stays pinned to the top, slides away while you scroll down
- * and comes back as soon as you scroll up.
+ * On a phone the sector times hide and the links wrap inside the pill.
+ * The bar stays pinned, slides away while you scroll down, and comes back
+ * as soon as you scroll up.
  */
 export function SiteHeader({ landing = false }) {
   const pathname = usePathname();

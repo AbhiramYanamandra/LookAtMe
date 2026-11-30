@@ -23,14 +23,22 @@ export function sortProjects(projects) {
   return [...projects].sort(compareRank);
 }
 
+/** Which side a project belongs to. Featured slugs win; everyone else splits at 0.5. */
+function onSide(project, side) {
+  if (FEATURED.software.includes(project.slug)) return side === "software";
+  if (FEATURED.hardware.includes(project.slug)) return side === "hardware";
+  return side === "hardware" ? spectrumOf(project) < 0.5 : spectrumOf(project) >= 0.5;
+}
+
 /**
- * The project table for one side: its featured three, then the rest running
- * along the spectrum from that side's end.
+ * The project table for one side: its featured three, then the rest of that
+ * side, running along the spectrum from that side's end.
  */
 export function tableOrder(projects, side) {
-  const lead = FEATURED[side].map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean);
+  const own = projects.filter((project) => onSide(project, side));
+  const lead = FEATURED[side].map((slug) => own.find((project) => project.slug === slug)).filter(Boolean);
   const direction = side === "software" ? -1 : 1;
-  const rest = projects
+  const rest = own
     .filter((project) => !lead.includes(project))
     .sort((a, b) => direction * (spectrumOf(a) - spectrumOf(b) || compareTitle(a, b)));
   return { lead, rest };

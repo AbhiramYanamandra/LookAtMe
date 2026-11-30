@@ -1183,6 +1183,43 @@
     font-size: 48px;
   }
 }
+@media (max-width: 700px) {
+  .al-work {
+    height: auto;
+  }
+  .al-work-pin {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 108px 20px 48px;
+  }
+  .al-work-bar {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+  }
+  .al-work-device {
+    position: relative;
+    left: auto;
+    top: auto;
+    max-width: 100%;
+    transform: none;
+  }
+  .al-work-copy,
+  .al-work-copy[data-place="left"],
+  .al-work-copy[data-place="right"] {
+    position: static;
+    width: auto;
+    transform: none;
+  }
+  .al-work-copy h3 {
+    font-size: 40px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .al-work-device {
     transition: none;
