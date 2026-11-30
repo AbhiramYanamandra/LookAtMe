@@ -75,7 +75,39 @@ export function placeSky(width, height, t) {
       y: height / 2 - r * Math.cos(star.az),
       size: Math.max(0.8, 2.8 - 0.6 * star.mag),
       alpha: Math.min(1, Math.max(0.35, 1.1 - 0.25 * star.mag)),
+      alt: star.alt,
     };
   }
   return points;
+}
+
+/** One star's glint: it waits, then swells and fades over 2.5s. */
+export function glint(t, seed, every) {
+  const u = ((t + seed * 7) % every) / 2.5;
+  return u < 1 ? Math.sin(u * Math.PI) ** 2 : 0;
+}
+
+/** Twinkle at time t (seconds). Stars low in the sky glint more often. */
+export function twinkle(t, alt, x, y) {
+  const low = 1 - alt / 90;
+  const seed = (x * 0.37 + y * 0.73) % 6.283;
+  return glint(t, seed, 11 - low * 5 + (seed % 3));
+}
+
+const clock = new Intl.DateTimeFormat("en-AU", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+  timeZone: "Australia/Sydney",
+});
+
+/** The line under the hero. `hours` is how far the visitor has wound the sky. */
+export function skyCaption(now, hours, hardware) {
+  const hhmm = clock.format(new Date(now + hours * 3600e3));
+  if (Math.abs(hours) > 0.02) {
+    const sign = hours > 0 ? "+" : "−";
+    return `Sky over Sydney at ${hhmm}, ${sign}${Math.abs(hours).toFixed(1)} h`;
+  }
+  const hint = hardware ? "Drag to turn the chart." : "Drag to wind time, hold for a long exposure.";
+  return `Sky over Sydney, ${hhmm}. ${hint}`;
 }

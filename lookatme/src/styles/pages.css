@@ -203,6 +203,14 @@ a.al-cta:hover,
 .al-footer-mark span {
   color: var(--accl);
 }
+/* Landing: the links live in Contact, so the footer is the closing mark. */
+.al-footer--end {
+  border-top: 0;
+  padding: 0 72px 40px;
+}
+.al-footer--end .al-footer-base {
+  margin-top: 168px;
+}
 
 @media (max-width: 900px) {
   .rp-grid {

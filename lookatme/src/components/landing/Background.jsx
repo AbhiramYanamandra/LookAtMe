@@ -3,6 +3,7 @@ import { profile } from "@/content/profile";
 import { getPublishedExperience, toRoleSummary } from "@/lib/experience";
 import { Education } from "./Education";
 import { Experience } from "./Experience";
+import { OffHours } from "./OffHours";
 import { Part } from "./Part";
 import { YearMap } from "./YearMap";
 import "@/styles/about.css";
@@ -32,6 +33,9 @@ export function Background() {
       </Part>
       <Part label="Education">
         <Education />
+      </Part>
+      <Part label="Off hours">
+        <OffHours />
       </Part>
     </section>
   );

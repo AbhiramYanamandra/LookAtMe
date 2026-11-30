@@ -1,0 +1,35 @@
+/* The arrival sits over the hero. The landing header stays above it. */
+.al-warp {
+  position: fixed;
+  z-index: 15;
+  inset: 0;
+  background: #0a0b0c;
+  pointer-events: auto;
+}
+.al-warp canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.al-warp-skip {
+  position: absolute;
+  z-index: 1;
+  right: 24px;
+  bottom: 24px;
+  pointer-events: auto;
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1px solid var(--accl);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .al-warp {
+    display: none;
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,52 @@
+/* Off hours: four reels. Each list is doubled so translateY(-50%) has no seam. */
+.al-off-lede {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.al-off-reel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.al-off-win {
+  height: calc(100svh - 380px);
+  min-height: 240px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+.al-off-tile {
+  margin-bottom: 16px;
+}
+.al-off-track {
+  animation: al-off-reel 30s linear infinite;
+}
+.al-off-track.is-down {
+  animation-direction: reverse;
+}
+.al-off-win:hover .al-off-track {
+  animation-play-state: paused;
+}
+.al-off h3 {
+  margin: 16px 0 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+@keyframes al-off-reel {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .al-off-track,
+  .al-off-track.is-down {
+    animation: none;
+  }
+}
