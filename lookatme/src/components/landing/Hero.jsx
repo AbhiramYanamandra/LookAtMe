@@ -5,7 +5,7 @@ import "@/styles/hero.css";
 /** The first screen: the name and one line over the sky. */
 export function Hero() {
   return (
-    <section className="al-hero" id="home" aria-labelledby="hero-name">
+    <section className="al-hero" id="home" data-magnet="" aria-labelledby="hero-name">
       <div className="al-hero-copy">
         <h1 id="hero-name" className="al-hero-name al-hd">
           {profile.name}

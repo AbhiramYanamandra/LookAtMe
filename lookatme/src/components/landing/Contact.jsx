@@ -98,7 +98,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="al-contact" aria-labelledby="contact-title">
+    <section id="contact" className="al-contact" data-magnet="" aria-labelledby="contact-title">
       <div className="al-contact-head">
         <h2 id="contact-title" className="al-hd">Contact</h2>
         <p className="al-contact-lap">

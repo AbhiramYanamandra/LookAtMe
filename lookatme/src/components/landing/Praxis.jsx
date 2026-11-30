@@ -22,7 +22,7 @@ export function Praxis() {
   const speech = useSyncExternalStore(subscribe, canSpeak, noSpeech);
 
   return (
-    <section className="al-praxis" id="praxis" aria-labelledby="praxis-word">
+    <section className="al-praxis" id="praxis" data-magnet="" aria-labelledby="praxis-word">
       <div className="al-praxis-grid">
         <div className="al-praxis-word">
           <div className="al-praxis-title">
