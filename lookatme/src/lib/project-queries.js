@@ -50,13 +50,3 @@ export function featuredProjects(projects) {
     .filter((project) => Number.isInteger(project.featured))
     .sort((a, b) => a.featured - b.featured || compareRank(a, b));
 }
-
-/** Projects sharing at least one field, for the "more work" strip. */
-export function relatedProjects(project, projects, limit = 3) {
-  const others = projects.filter((candidate) => candidate.slug !== project.slug);
-  const shared = others.filter((candidate) =>
-    candidate.fields.some((field) => project.fields.includes(field)),
-  );
-  const remainder = others.filter((candidate) => !shared.includes(candidate));
-  return sortProjects(shared).concat(sortProjects(remainder)).slice(0, limit);
-}

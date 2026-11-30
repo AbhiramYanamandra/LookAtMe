@@ -4,7 +4,6 @@ import {
   FEATURED,
   featuredProjects,
   populatedFields,
-  relatedProjects,
   sortProjects,
   tableOrder,
 } from "../src/lib/project-queries.js";
@@ -45,11 +44,6 @@ test("only populated fields are offered, with counts", () => {
 
 test("featured selection uses its own rank, independent of library order", () => {
   assert.deepEqual(featuredProjects(projects).map((p) => p.slug), ["a", "b"]);
-});
-
-test("related projects prefer shared fields and never include the project itself", () => {
-  const related = relatedProjects(projects[1], projects, 2);
-  assert.deepEqual(related.map((p) => p.slug), ["c", "b"]);
 });
 
 test("the table leads with the side's featured three, then runs along the spectrum from its end", () => {
