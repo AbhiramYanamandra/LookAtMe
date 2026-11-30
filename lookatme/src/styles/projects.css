@@ -584,26 +584,6 @@
   height: 14px;
 }
 
-/* --- 404 ----------------------------------------------------------- */
-.nf-page {
-  padding: 80px 34px 120px;
-  max-width: 720px;
-  margin: 0 auto;
-  text-align: center;
-}
-.nf-page h1 {
-  font-family: var(--font-script);
-  font-weight: 400;
-  font-size: 96px;
-  line-height: 1.2;
-  text-shadow: var(--al-glow-wordmark);
-}
-.nf-page p {
-  color: var(--al-text-intro);
-  font-size: 15px;
-  margin: 12px 0 28px;
-}
-
 /* --- Responsive ---------------------------------------------------- */
 @media (max-width: 900px) {
   .pl-grid {
@@ -660,9 +640,6 @@
   }
   .cs-body {
     font-size: 14px;
-  }
-  .nf-page h1 {
-    font-size: 64px;
   }
 }
 
