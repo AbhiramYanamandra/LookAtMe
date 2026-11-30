@@ -1,0 +1,183 @@
+/* The skills marquee. The side's own row leads, large; the other follows, small. */
+.al-sk {
+  --sk-pad: clamp(20px, 5vw, 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 380px;
+  padding: 32px 0;
+  overflow: hidden;
+  font-weight: 300;
+}
+.al-sk-head,
+.al-sk-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0 var(--sk-pad);
+  color: var(--dim);
+}
+.al-sk-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+.al-sk-head h2::before {
+  content: "(" / "";
+}
+.al-sk-head h2::after {
+  content: ")" / "";
+}
+.al-sk-head button {
+  min-height: 44px;
+  padding: 0 16px;
+  font: 400 14px var(--font-sans);
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--dim);
+  border-radius: var(--nav-radius);
+  cursor: pointer;
+}
+.al-sk-foot {
+  font-size: 14px;
+}
+
+.al-sk-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.al-sk-row {
+  display: flex;
+  width: max-content;
+  animation: al-sk-move 90s linear infinite;
+}
+.al-sk-row ul {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.al-sk-row li {
+  --sk-icon: clamp(22px, 5vw, 32px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-right: 60px;
+  white-space: nowrap;
+  line-height: 1.15;
+  font-size: clamp(30px, 7vw, 44px);
+  letter-spacing: -0.05em;
+  text-transform: lowercase;
+}
+.al-sk-row svg {
+  flex: none;
+  width: var(--sk-icon);
+  height: var(--sk-icon);
+  color: var(--accl);
+}
+/* One colour per row, over SkillIcon's brand fills and glyph strokes. */
+.al-sk-row svg:not([fill="none"]) {
+  fill: currentColor;
+}
+.al-sk-row svg[fill="none"] {
+  stroke: currentColor;
+}
+.al-sk-row .al-sk-wide svg {
+  width: calc(var(--sk-icon) * 2);
+  height: calc(var(--sk-icon) * 2);
+  margin-block: calc(var(--sk-icon) / -2);
+}
+
+/* The following row. */
+:root:not([data-side="hardware"]) .al-sk-row[data-row="hardware"],
+:root[data-side="hardware"] .al-sk-row[data-row="software"] {
+  animation-direction: reverse;
+  animation-duration: 110s;
+}
+:root:not([data-side="hardware"]) .al-sk-row[data-row="hardware"] li,
+:root[data-side="hardware"] .al-sk-row[data-row="software"] li {
+  --sk-icon: 20px;
+  gap: 10px;
+  margin-right: 48px;
+  color: var(--dim);
+  font-size: 26px;
+}
+:root:not([data-side="hardware"]) .al-sk-row[data-row="hardware"] svg,
+:root[data-side="hardware"] .al-sk-row[data-row="software"] svg {
+  color: var(--dim);
+}
+:root:not([data-side="hardware"]) .al-sk-foot [data-for="hardware"],
+:root[data-side="hardware"] .al-sk-foot [data-for="software"] {
+  display: none;
+}
+
+/* Hardware: serif italic and drawing rules. */
+:root[data-side="hardware"] .al-sk-head h2 {
+  font: italic 300 24px var(--font-serif);
+}
+:root[data-side="hardware"] .al-sk-head h2::before,
+:root[data-side="hardware"] .al-sk-head h2::after {
+  content: none;
+}
+:root[data-side="hardware"] .al-sk-rows {
+  padding: 24px 0;
+  border-top: 2px solid var(--fg);
+  border-bottom: 1px solid var(--fg);
+}
+:root[data-side="hardware"] .al-sk-row[data-row="hardware"] {
+  order: -1;
+}
+:root[data-side="hardware"] .al-sk-row li {
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+:root[data-side="hardware"] .al-sk-row[data-row="software"] li {
+  font-family: var(--font-serif);
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+.al-sk[data-paused] .al-sk-row,
+.al-sk-rows:hover .al-sk-row {
+  animation-play-state: paused;
+}
+@media (hover: none) {
+  .al-sk-hint {
+    display: none;
+  }
+}
+/* shortcut: one copy covers screens up to about 3500px, add copies if wider ones matter. */
+@keyframes al-sk-move {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Reduced motion: one still, wrapped list of everything. */
+@media (prefers-reduced-motion: reduce) {
+  .al-sk-head button,
+  .al-sk-hint,
+  .al-sk-row ul + ul {
+    display: none;
+  }
+  .al-sk .al-sk-row {
+    width: auto;
+    animation: none;
+  }
+  .al-sk-row ul {
+    flex-wrap: wrap;
+    padding: 0 var(--sk-pad);
+  }
+  .al-sk .al-sk-rows .al-sk-row.al-sk-row li {
+    --sk-icon: 20px;
+    gap: 10px;
+    margin: 0 24px 12px 0;
+    font-size: 24px;
+  }
+}
