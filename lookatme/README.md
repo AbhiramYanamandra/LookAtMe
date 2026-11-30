@@ -99,17 +99,15 @@ Timings and easings live in `src/lib/motion.js` and `:root` in `src/app/globals.
 - **Page scrolling:** `SmoothScroll` uses Lenis to ease the actual window scroll position in both directions (`lerp: 0.12`). Touch stays native; keyboard, focus, anchors and navigation cancel leftover wheel momentum. Nested scroll areas remain independent. Enabling reduced motion destroys the scroller and restores native scrolling immediately.
 - Everything respects `prefers-reduced-motion`, including changes while the page is open.
 
-## Background page
+## Background
 
-The menu links to `/background` from every route, including mobile. The homepage's Background section links to it (`More about me`). The page reads profile information, the experience collection, and populated project fields from the same content sources; it is included in the sitemap.
-
-It carries four sections: the portrait and bio, the experience timeline, education, and the engineering fields. `/about` redirects here permanently (308), and `/experience` redirects to the timeline anchor so the parent of `/experience/<slug>` is never a dead end.
+Background is a section of the landing page (`src/components/landing/Background.jsx`) made of collapsible parts: About, Experience and Education. The inner-page menu links to `/#background`. `/background` and `/about` redirect there permanently, and `/experience` redirects to `/#experience`, so the parent of `/experience/<slug>` is never a dead end.
 
 ### Adding a role
 
-Copy the shape of an existing file in `src/content/experience/`. Required frontmatter: `organisation`, `role`, `summary`, `start` (`YYYY-MM`), `end` (`YYYY-MM` or `present`). Optional: `location`, `technologies`, `kind` (`engineering` | `service`), `draft`.
+Copy the shape of an existing file in `src/content/experience/`. Required frontmatter: `organisation`, `role`, `summary`, `start` (`YYYY-MM`), `end` (`YYYY-MM` or `present`). Optional: `location`, `points` (short bullets shown on the landing page), `technologies`, `kind` (`engineering` | `service`), `draft`.
 
-A role gets its own page at `/experience/<slug>` **only if the file has a body**. `hasStory` is derived from that, never declared, so a role with frontmatter alone renders as a dated line, generates no route, and stays out of the sitemap. Add prose later and the page appears by itself.
+A role gets its own page at `/experience/<slug>` **only if the file has a body**. `hasStory` is derived from that, never declared, so a role with frontmatter alone is listed without a write-up link, generates no route, and stays out of the sitemap. Add prose later and the page appears by itself.
 
 ### Updating education
 

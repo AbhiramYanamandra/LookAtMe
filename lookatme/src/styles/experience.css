@@ -1,0 +1,142 @@
+/* Background's Experience and Education parts: a narrow column and a wide one. */
+.al-roles,
+.al-edu {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 64px;
+  align-items: start;
+}
+:is(.al-roles, .al-edu) p {
+  margin: 0;
+}
+:is(.al-roles, .al-edu) .al-lede {
+  font-size: 40px;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+:is(.al-roles, .al-edu) .al-body {
+  font-size: 16px;
+  line-height: 1.6;
+}
+:is(.al-roles, .al-edu) .al-small {
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+:root[data-side="hardware"] :is(.al-roles, .al-edu) .al-body {
+  font-size: 18px;
+}
+
+.al-role-tabs {
+  display: flex;
+  flex-direction: column;
+}
+.al-role-tabs button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.al-role-tabs .al-hd {
+  font-size: 24px;
+  line-height: 1.2;
+}
+.al-role-tabs button:hover,
+.al-role-tabs button:focus-visible {
+  color: var(--fg);
+}
+.al-role-tabs button[aria-pressed="true"] {
+  border-color: var(--accl);
+  color: var(--fg);
+}
+.al-role-stack {
+  display: grid;
+}
+.al-role {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  visibility: hidden;
+}
+.al-role.is-chosen {
+  visibility: visible;
+}
+.al-role-points {
+  margin: 0;
+  list-style: disc;
+  padding-left: 1.2em;
+}
+.al-role-more,
+.al-edu-mark a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.al-role-more {
+  font-size: 14px;
+}
+.al-role-more:hover,
+.al-edu-mark a:hover {
+  color: var(--accl);
+}
+
+.al-edu-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.al-edu .al-edu-mark {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 32px;
+}
+.al-edu-mark > .al-hd {
+  font-size: 96px;
+  line-height: 1;
+  color: var(--accl);
+}
+.al-edu-mark a {
+  display: block;
+  color: var(--dim);
+}
+.al-edu ul {
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.al-edu li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 700px) {
+  .al-roles,
+  .al-edu {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .al-edu li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+  }
+  .al-edu li > :first-child {
+    grid-column: 1 / -1;
+  }
+}

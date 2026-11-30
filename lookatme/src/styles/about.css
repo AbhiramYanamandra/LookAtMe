@@ -193,13 +193,6 @@
   border-radius: 0;
 }
 
-.al-about-more {
-  margin: 0;
-  padding: 24px 72px;
-  text-align: center;
-  color: var(--accl);
-}
-
 @media (max-width: 700px) {
   .al-about {
     grid-template-columns: minmax(0, 1fr);
@@ -220,8 +213,5 @@
   }
   .al-map-photos {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .al-about-more {
-    padding-inline: 20px;
   }
 }

@@ -1,12 +1,18 @@
 import Image from "next/image";
-import Link from "next/link";
 import { profile } from "@/content/profile";
+import { getPublishedExperience, toRoleSummary } from "@/lib/experience";
+import { Education } from "./Education";
+import { Experience } from "./Experience";
 import { Part } from "./Part";
 import { YearMap } from "./YearMap";
 import "@/styles/about.css";
 
 export function Background() {
   const { intro, portrait } = profile;
+  // The most recently started role comes first, and opens with its detail showing.
+  const roles = getPublishedExperience()
+    .map(toRoleSummary)
+    .sort((a, b) => b.start.localeCompare(a.start));
   return (
     <section id="background" aria-label="Background">
       <Part label="About" defaultOpen>
@@ -21,10 +27,12 @@ export function Background() {
           <YearMap />
         </div>
       </Part>
-      {/* Experience and Education still live on /background. */}
-      <p className="al-about-more">
-        <Link href="/background">More about me</Link>
-      </p>
+      <Part id="experience" label="Experience" defaultOpen>
+        <Experience roles={roles} />
+      </Part>
+      <Part label="Education">
+        <Education />
+      </Part>
     </section>
   );
 }

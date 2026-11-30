@@ -76,7 +76,7 @@ No binding aesthetic direction, palette, typeface, or visual reference was given
 
 ## Evidence on Hand
 
-**Work history** — four roles, recorded on `/background`: Lightspeed Photonics (test engineering intern, Jan 2026 – Feb 2026), UNSW Redback Racing (telemetry and firmware, Sep 2023 – Jun 2025), Belgravia Leisure (lifeguard, Sep 2022 – May 2023), Singapore Armed Forces (training clerk, Jan 2020 – Jan 2022).
+**Work history** — four roles, recorded in the landing page's Background section: Lightspeed Photonics (test engineering intern, Jan 2026 – Feb 2026), UNSW Redback Racing (telemetry and firmware, Sep 2023 – Jun 2025), Belgravia Leisure (lifeguard, Sep 2022 – May 2023), Singapore Armed Forces (training clerk, Jan 2020 – Jan 2022).
 
 **The career evidence database** at `Jobplicator_Career_Evidence_Database_v1.0.json` is the source of truth for project and role write-ups. Every one of its 62 evidence items is user-verified and carries a `claim_restriction`; several are explicitly **restricted and must never be used**: the Redback lap-time causality claim, Lightspeed's "+20% accuracy / 5 engineers / production adoption", any cloud/DevOps experience claim, and any smartwatch low-power optimisation claim. Team results must not be presented as sole ownership.
 

@@ -65,7 +65,7 @@ export default async function ExperiencePage({ params }) {
               )}
             </dl>
             <nav className="rp-links" aria-label="Where to go next">
-              <Link href="/background#experience-heading" className="al-cta">Back to experience</Link>
+              <Link href="/#experience" className="al-cta">Back to experience</Link>
               <Link href="/projects" className="al-cta">All projects</Link>
             </nav>
           </header>
