@@ -20,32 +20,8 @@ export const profile = {
   siteDescription:
     "Portfolio of Abhiram Yanamandra. Web applications, hardware, and digital systems — from circuits to interfaces.",
   hero: {
-    identity: "Abhiram Yanamandra / Portfolio",
-    photo: {
-      src: "/images/hero2.jpeg",
-      alt: "Abhiram mid-laugh at night, holding a box of loaded fries and pointing at himself",
-      width: 3648,
-      height: 2736,
-    },
-    // Each role is typed in turn; its project tile comes forward while it shows.
-    roles: [
-      { label: "hardware engineer", slug: "macropad" },
-      { label: "software engineer", slug: "wya" },
-      { label: "embedded engineer", slug: "redback-hud" },
-      { label: "ML engineer", slug: "photonic-correction" },
-    ],
-    staticRoles: "Hardware, software, embedded and ML engineer",
-    // First-load boot sequence, typed on black before the page lights up.
-    intro: {
-      lines: [
-        { kind: "command", text: "booting abhiram.sh" },
-        { kind: "check", text: "hardware" },
-        { kind: "check", text: "software" },
-        { kind: "check", text: "embedded" },
-        { kind: "check", text: "ml" },
-        { kind: "command", text: "hello." },
-      ],
-    },
+    line: "I find problems and work out how to fix them.",
+    study: "Computer Engineering (Hons), UNSW",
   },
   // The period states completion only. WAM is left off: it invites a reader
   // to average a transcript instead of reading the work.
@@ -156,15 +132,6 @@ export const profile = {
   skills: {
     label: "[ Hardware, software and ML ]",
     heading: "Things I build with.",
-  },
-  terminal: {
-    label: "[ Poke around ]",
-    heading: "Ask the terminal.",
-    body: "Hardware, software and what I get up to off the keyboard. Type a command, or tap one below.",
-    greeting: [
-      "Welcome. You found the interactive bit.",
-      "Try projects, skills or interests, or type help for everything.",
-    ],
   },
   footer: {
     invitation: "Let’s build something.",

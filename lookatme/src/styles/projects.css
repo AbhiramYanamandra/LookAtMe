@@ -665,17 +665,6 @@
 
 /* --- Library overview ------------------------------------------------ */
 
-/* Inline, so the arrow stays attached to the last word when the name wraps
-   rather than drifting to the far edge of the row. */
-
-@media (max-width: 700px) {
-
-  /* Nine stacked tiles put the first card 1760px down the page. Two columns
-     without descriptions keeps the overview a glance, which is its job. */
-  
-
-}
-
 .pl-cell {
   min-width: 0;
   display: flex;

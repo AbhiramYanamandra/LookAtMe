@@ -7,14 +7,11 @@ import "@/styles/home.css";
 import "@/styles/projects.css";
 import "@/styles/background.css";
 import "@/styles/motion.css";
-import "@/styles/terminal.css";
-import "@/styles/skills.css";
 import "@/styles/story.css";
 import "@/styles/work.css";
 import "@/styles/wya.css";
 import "@/styles/pages.css";
 import "@/styles/theme.css";
-import { ENTRANCE_STORAGE_KEY } from "@/lib/motion";
 import { SIDE_BG, SIDE_KEY, resolveSide } from "@/lib/side";
 import { getPublishedProjects } from "@/lib/projects";
 import { spectrumOf } from "@/lib/spectrum";
@@ -77,15 +74,8 @@ export const viewport = {
 };
 
 // Runs before any content is painted: marks that JavaScript is available
-// (scroll reveals only hide content once this is set) and, on a first visit
-// in this tab, hides the wordmark so the droplet entrance can reveal it.
-const bootstrap = `
-(function(){
-  var h=document.documentElement;h.classList.add('js');
-  try{
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&location.pathname==='/'&&sessionStorage.getItem('${ENTRANCE_STORAGE_KEY}')!=='done'){h.classList.add('al-entrance-pending','al-intro');}
-  }catch(e){}
-})();`;
+// (scroll reveals only hide content once this is set).
+const bootstrap = `document.documentElement.classList.add('js');`;
 
 // Also before paint, so a page never flashes the wrong side.
 function sideScript() {

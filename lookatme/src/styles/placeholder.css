@@ -1,0 +1,20 @@
+.al-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 50vh;
+  margin: 0 20px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  text-align: center;
+}
+.al-placeholder a {
+  color: var(--accl);
+}
+/* A section that belongs to one side. */
+:root:not([data-side="hardware"]) [data-only="hardware"],
+:root[data-side="hardware"] [data-only="software"] {
+  display: none;
+}
