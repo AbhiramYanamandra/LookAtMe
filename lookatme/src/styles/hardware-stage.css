@@ -1,0 +1,357 @@
+/* Hardware catalogue plates. The software stage keeps .al-work. */
+#work-hardware {
+  position: relative;
+  height: calc(100vh + var(--steps, 3) * var(--step, 760px));
+  height: calc(100dvh + var(--steps, 3) * var(--step, 760px));
+}
+.al-hw-pin {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.al-hw-bar {
+  position: absolute;
+  z-index: 2;
+  top: 104px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 0 48px;
+}
+.al-hw-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.al-hw-jump,
+.al-hw-row {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+}
+.al-hw-jump span,
+.al-hw-id,
+.al-hw-cell span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+.al-hw-jump:hover,
+.al-hw-jump:focus-visible,
+.al-hw-all:hover,
+.al-hw-case:hover,
+.al-hw-row:hover,
+.al-hw-row:focus-visible {
+  color: var(--fg);
+}
+.al-hw-jump[aria-current="true"] {
+  color: var(--accl);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.al-hw-all,
+.al-hw-case {
+  flex: none;
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+}
+.al-hw-all:hover,
+.al-hw-case:hover {
+  color: var(--accl);
+}
+.al-hw-stage {
+  position: absolute;
+  top: 156px;
+  right: 40px;
+  bottom: 20px;
+  left: 40px;
+  display: grid;
+  grid-template-columns: minmax(220px, 4fr) minmax(0, 8fr);
+  column-gap: 24px;
+  min-height: 0;
+}
+.al-hw-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--fg);
+  align-self: start;
+  min-width: 0;
+}
+.al-hw-row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  opacity: 0.55;
+}
+.al-hw-row[aria-current="true"] {
+  color: var(--fg);
+  font-weight: 500;
+  opacity: 1;
+}
+.al-hw-tape {
+  position: absolute;
+  left: -8px;
+  top: 14px;
+  width: 96px;
+  height: 20px;
+  background: rgb(240 166 75 / 0.55);
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+.al-hw-id {
+  position: relative;
+  flex: none;
+  width: 72px;
+}
+.al-hw-name {
+  position: relative;
+}
+.al-hw-leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--dim);
+  transform: translateY(-4px);
+}
+.al-hw-who {
+  position: relative;
+  flex: none;
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 400;
+}
+.al-hw-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(168px, 232px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+  border: 2px solid var(--fg);
+  background: #efeae1;
+  color: #15120e;
+}
+.al-hw-draw {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--fg);
+  background: #efeae1;
+}
+.al-hw-mat {
+  position: absolute;
+  inset: 0;
+  background-color: #e6e1d6;
+  background-image:
+    linear-gradient(#cfc8bb 2px, transparent 2px),
+    linear-gradient(90deg, #cfc8bb 2px, transparent 2px),
+    linear-gradient(#cfc8bb 1px, transparent 1px),
+    linear-gradient(90deg, #cfc8bb 1px, transparent 1px);
+  background-size: 250px 250px, 250px 250px, 50px 50px, 50px 50px;
+  background-position: 23px 23px, 23px 23px, 24px 24px, 24px 24px;
+}
+.al-hw-ruler {
+  position: absolute;
+  box-sizing: border-box;
+  background-color: #efeae1;
+}
+.al-hw-ruler-x {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 24px;
+  border-bottom: 1px solid var(--fg);
+  background-image:
+    repeating-linear-gradient(90deg, var(--fg) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, var(--fg) 0 1px, transparent 1px 25px);
+  background-size: 100% 6px, 100% 10px;
+  background-position: 24px 17px, 24px 13px;
+  background-repeat: no-repeat;
+}
+.al-hw-ruler-y {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  border-right: 1px solid var(--fg);
+  background-image:
+    repeating-linear-gradient(180deg, var(--fg) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(180deg, var(--fg) 0 1px, transparent 1px 25px);
+  background-size: 6px 100%, 10px 100%;
+  background-position: 17px 24px, 13px 24px;
+  background-repeat: no-repeat;
+}
+.al-hw-sheet {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--fg);
+}
+.al-hw-shot,
+.al-hw-pair {
+  position: absolute;
+  inset: 36px 28px 20px 36px;
+}
+.al-hw-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.al-hw-shot figure,
+.al-hw-pair figure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  margin: 0;
+  min-height: 0;
+}
+.al-hw-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.al-hw-img {
+  object-fit: contain;
+}
+.al-hw-pixel {
+  image-rendering: pixelated;
+}
+.al-hw-silk,
+.al-hw-h {
+  margin: 0;
+  color: #6b655c;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.al-hw-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 16px;
+}
+.al-hw-rail-body {
+  flex: 1 1 0;
+  overflow: auto;
+  min-height: 0;
+}
+.al-hw-line,
+.al-hw-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.al-hw-line {
+  margin-bottom: 16px;
+}
+.al-hw-rail-body > div + div {
+  margin-top: 16px;
+}
+.al-hw-rail dl {
+  margin: 8px 0 0;
+}
+.al-hw-part {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.al-hw-part dt,
+.al-hw-part dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.al-hw-part dt {
+  font-weight: 500;
+}
+.al-hw-part dd {
+  color: #6b655c;
+}
+.al-hw-note {
+  margin: 12px 0 0;
+}
+.al-hw-case {
+  color: #15120e;
+  flex: none;
+}
+.al-hw-title {
+  grid-column: 1 / -1;
+  display: flex;
+  min-width: 0;
+  border-top: 2px solid var(--fg);
+}
+.al-hw-cell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-left: 1px solid var(--fg);
+}
+.al-hw-cell:first-child {
+  border-left: 0;
+}
+.al-hw-cell[data-wide] {
+  flex: 2.2;
+}
+.al-hw-cell h3,
+.al-hw-cell span:last-child {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.al-hw-cell h3 {
+  font-family: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 1400px) {
+  .al-hw-bar {
+    padding: 0 28px;
+  }
+  .al-hw-stage {
+    right: 24px;
+    left: 24px;
+  }
+}
+@media (max-height: 820px) {
+  .al-hw-bar {
+    top: 88px;
+  }
+  .al-hw-stage {
+    top: 132px;
+    bottom: 12px;
+  }
+  .al-hw-part {
+    padding: 4px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .al-hw-tape {
+    transform: none;
+  }
+}
