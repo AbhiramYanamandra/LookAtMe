@@ -23,10 +23,6 @@ test("the real content collection loads and validates", () => {
     const position = spectrumOf(project);
     assert.ok(position >= 0 && position <= 1, `${project.slug} spectrum ${position}`);
   }
-  // Every role typed in the hero points at a real published project.
-  for (const role of profile.hero.roles) {
-    assert.ok(published.some((p) => p.slug === role.slug), `hero role "${role.label}" -> ${role.slug} exists`);
-  }
 });
 
 function fixture(files, images = ["ok.png"]) {

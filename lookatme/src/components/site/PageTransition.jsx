@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { EASE_OUT, MOTION, ENTRANCE_STORAGE_KEY, isAnimatedNavigation } from "@/lib/motion";
+import { EASE_OUT, MOTION, isAnimatedNavigation } from "@/lib/motion";
 import { getNavigationType, setNavigationType } from "@/lib/navigation-state";
 
 /**
@@ -67,15 +67,6 @@ export function PageTransition() {
 
     const main = document.querySelector("main");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // A visitor may land on /about first. Prepare their first homepage
-    // entrance before paint just as the document bootstrap does on a reload.
-    if (pathname === "/" && !reduced) {
-      try {
-        if (sessionStorage.getItem(ENTRANCE_STORAGE_KEY) !== "done") {
-          document.documentElement.classList.add("al-entrance-pending");
-        }
-      } catch { /* Leave the readable fallback when storage is unavailable. */ }
-    }
     // RevealObserver (rendered after this component) consumes and resets it.
     const navigation = getNavigationType();
     animation.current?.cancel();

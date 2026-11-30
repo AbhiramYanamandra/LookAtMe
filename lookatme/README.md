@@ -124,15 +124,6 @@ Edit `profile.education` in `src/content/profile.js`.
 
 To check a production build without disturbing an existing dev server, run `NEXT_OUTPUT_DIR=.next-review npm run check`. To preview that build, use the same variable with `npm run start -- --port 3001`.
 
-## Visual review aids
-
-- Append `?entrance=1` to the homepage to replay the droplet entrance, or `?entrance=<ms>` to freeze it at that moment (development builds only).
-
-- Append `?trace=0.3` to the homepage to freeze the wordmark's conducting pulse at that progress (0–1) for an exact screenshot. Development builds only; the pulse is disabled below 900px and under reduced motion.
-
-- Append `?still=1&phase=0.27` to the homepage to pause the carousel at a given phase. Available in `npm run dev`, and in production builds only when built with `CAROUSEL_REVIEW=1`.
-- `node scripts/screenshot.mjs [baseUrl] [outDir]` captures the same viewports/phases as `design/approved-landing-page/screenshots/README.md` (needs Playwright; set `CHROMIUM_PATH` to use a specific Chromium).
-
 ## Deployment notes
 
 - Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://example.com`) so the sitemap and Open Graph URLs are absolute. No domain is configured in this repository; without the variable they fall back to `http://localhost:3000`.
