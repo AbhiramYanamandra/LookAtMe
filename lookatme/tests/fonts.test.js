@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-// Every font goes through the tokens in globals.css (--font-sans, --font-mono, --font-script).
+// Every font goes through the tokens in globals.css (--font-sans, --font-mono, --font-script, --font-serif).
 // Token definitions are custom properties, so they never match `font-family:` or `font:` below.
-const TOKEN = String.raw`var\(--font-(?:sans|mono|script)\)`;
+const TOKEN = String.raw`var\(--font-(?:sans|mono|script|serif)\)`;
 const FAMILY_OK = new RegExp(String.raw`^(?:${TOKEN}|inherit)$`);
 const SHORTHAND_OK = new RegExp(String.raw`^(?:inherit|.*\s${TOKEN})$`);
 const CSS_RULES = [

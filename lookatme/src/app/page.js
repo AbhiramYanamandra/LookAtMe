@@ -23,16 +23,20 @@ export default function HomePage() {
         lines={profile.hero.intro.lines}
         reviewEnabled={process.env.NODE_ENV !== "production" || process.env.CAROUSEL_REVIEW === "1"}
       />
-      <SiteHeader overlay />
+      <SiteHeader landing />
       <ScrollStory />
       <main>
         <Hero projects={projects} />
         <div className="al-below">
-          <StorySection projects={projects} />
+          <div id="praxis">
+            <StorySection projects={projects} />
+          </div>
           <FieldDiscovery fields={populatedFields(projects)} total={projects.length} />
           <TerminalSection projects={projects} roles={roles} />
           <SkillsMarquee label={profile.skills.label} heading={profile.skills.heading} />
-          <Introduction />
+          <div id="background">
+            <Introduction />
+          </div>
         </div>
       </main>
       <div className="al-below">

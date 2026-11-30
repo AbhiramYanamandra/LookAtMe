@@ -12,7 +12,12 @@ import "@/styles/skills.css";
 import "@/styles/story.css";
 import "@/styles/work.css";
 import "@/styles/wya.css";
+import "@/styles/theme.css";
 import { ENTRANCE_STORAGE_KEY } from "@/lib/motion";
+import { SIDE_BG, SIDE_KEY, resolveSide } from "@/lib/side";
+import { getPublishedProjects } from "@/lib/projects";
+import { spectrumOf } from "@/lib/spectrum";
+import { SideSync } from "@/components/site/SideSwitch";
 import { PageTransition } from "@/components/site/PageTransition";
 import { RevealObserver } from "@/components/site/RevealObserver";
 
@@ -39,6 +44,14 @@ const pacifico = localFont({
   display: "swap",
 });
 
+const instrumentSerif = localFont({
+  src: "../fonts/instrument-serif-italic.woff2",
+  variable: "--font-instrument-serif",
+  weight: "400",
+  style: "italic",
+  display: "swap",
+});
+
 export const metadata = {
   // metadataBase resolves relative Open Graph URLs. Set NEXT_PUBLIC_SITE_URL in
   // production; without it Next falls back to localhost (see README).
@@ -57,9 +70,9 @@ export const metadata = {
   },
 };
 
+// color-scheme follows the side, so styles/theme.css sets it.
 export const viewport = {
-  themeColor: "#0c0a09",
-  colorScheme: "dark",
+  themeColor: SIDE_BG.software,
 };
 
 // Runs before any content is painted: marks that JavaScript is available
@@ -73,18 +86,34 @@ const bootstrap = `
   }catch(e){}
 })();`;
 
+// Also before paint, so a page never flashes the wrong side.
+function sideScript() {
+  const hardware = getPublishedProjects().filter((project) => spectrumOf(project) < 0.5).map((project) => project.slug);
+  return `
+(function(){
+  var stored=null;
+  try{stored=localStorage.getItem('${SIDE_KEY}');}catch(e){}
+  var side=(${resolveSide})(stored,location.pathname,${JSON.stringify(hardware)});
+  document.documentElement.dataset.side=side;
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=${JSON.stringify(SIDE_BG)}[side];
+})();`;
+}
+
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} ${instrumentSerif.variable}`}
       // The bootstrap script adds classes before hydration; that is intended.
       suppressHydrationWarning
     >
       <body>
         <script dangerouslySetInnerHTML={{ __html: bootstrap }} />
+        <script dangerouslySetInnerHTML={{ __html: sideScript() }} />
         {children}
+        <SideSync />
         <PageTransition />
         <Suspense fallback={null}>
           <RevealObserver />
