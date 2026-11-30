@@ -17,6 +17,7 @@ import { spectrumOf } from "@/lib/spectrum";
 import { SideSync } from "@/components/site/SideSwitch";
 import { PageTransition } from "@/components/site/PageTransition";
 import { RevealObserver } from "@/components/site/RevealObserver";
+import { CaseStudyRouter } from "@/components/project/CaseStudyOpen";
 import { GlideScroll } from "@/components/site/GlideScroll";
 
 // The approved design uses the bundled Geist, Geist Mono, and Pacifico files
@@ -91,7 +92,7 @@ function sideScript() {
 })();`;
 }
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children, caseStudy }) {
   return (
     <html
       lang="en"
@@ -104,6 +105,8 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: bootstrap }} />
         <script dangerouslySetInnerHTML={{ __html: sideScript() }} />
         {children}
+        {caseStudy}
+        <CaseStudyRouter />
         <SideSync />
         <GlideScroll />
         <PageTransition />

@@ -1,0 +1,40 @@
+/* The case study grows out of the racing-line dot. The amber disc leads. */
+.cs-open {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  color: var(--fg);
+}
+.cs-open-amber,
+.cs-open-page {
+  position: absolute;
+  inset: 0;
+}
+.cs-open-amber {
+  background: var(--acc);
+  pointer-events: none;
+}
+.cs-open-page {
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  color: var(--fg);
+}
+:root[data-side="hardware"] .cs-open-page {
+  background-image:
+    linear-gradient(rgba(21, 18, 14, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 18, 14, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.cs-open button.cs-back {
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-open-amber {
+    display: none;
+  }
+  .cs-open-page {
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
