@@ -1,4 +1,4 @@
-# lookatme — Abhiram Yanamandra's portfolio
+# lookatme
 
 Next.js 15 (App Router, JavaScript) portfolio: a two-sided (software and hardware) landing page, one table of every project, and one MDX case study per project.
 
@@ -24,26 +24,25 @@ Other scripts:
 
 ```
 src/
-  app/                     routes: / , /projects , /projects/[slug] , sitemap, 404
+  app/                     routes: / , /projects , /projects/[slug] , /experience/[slug] , sitemap, 404
   components/
-    site/                  SiteHeader, SiteFooter
-    home/                  Hero, ProjectCarousel (client), HeroObject, Introduction, SelectedWork
-    project/               cards, card visuals, quick facts, case-study MDX components
+    landing/               one component per landing section, including both project stages and the phone deck
+    project/               case-study layout, MDX components and demos
+    site/                  header, footer, side switch, scrolling, transitions, cursor
+    home/                  skill icons
   content/
-    projects/*.mdx         ONE FILE PER PROJECT — the single source of truth
-    experience/*.mdx       ONE FILE PER ROLE — work history
+    projects/*.mdx         ONE FILE PER PROJECT, the single source of truth
+    experience/*.mdx       ONE FILE PER ROLE
     projects/_TEMPLATE.mdx copy this to add a project
-    fields.js              engineering-field taxonomy
-    profile.js             name, links, resume path, homepage copy
-  lib/
-    projects.js            loads + validates content (server only)
-    project-queries.js     project table order
-    site.js                site URL (NEXT_PUBLIC_SITE_URL)
-  styles/                  home.css (approved landing-page styles), projects.css (case studies), project-table.css, background.css
-  fonts/                   bundled Geist, Geist Mono, Pacifico (+ licenses)
-public/images/             project imagery and the portrait
-public/resume.pdf          the resume
-design/approved-landing-page/  (repo root) the approved design package the homepage reproduces
+    fields.js              engineering-field list
+    profile.js             name, links, resume path, page copy
+  lib/                     plain logic with tests: content loading, project order, lap timer, sky, motion
+  styles/                  one file per surface; theme.css has the two sides, phone.css the phone layout
+  fonts/                   bundled fonts and their licences
+public/                    images, videos, the macropad model and resume.pdf
+scripts/                   content validation and asset builders
+tests/                     node --test
+docs/screenshots/          pictures used by the README
 ```
 
 The project table, detail pages, metadata, and the sitemap are all derived from `src/content/projects/`. There is no second list to keep in sync.
@@ -80,7 +79,7 @@ Append to `FIELDS` in `src/content/fields.js` with a stable `id` (never rename i
 
 ### Updating profile information
 
-Edit `src/content/profile.js`: name, email, GitHub, LinkedIn, portrait, introduction copy, hero line and study line, footer. The introduction heading, tagline, and side labels come from there too.
+Edit `src/content/profile.js`: name, email, GitHub, LinkedIn, portrait, introduction copy, hero line and study line, footer. The introduction heading and tagline come from there too.
 
 ### Updating the resume
 
@@ -90,18 +89,18 @@ Replace `public/resume.pdf` (keep the name, or change `profile.resume`).
 
 `npm run check` runs everything. Validation catches duplicate slugs, unknown fields, missing required metadata, invalid dates, missing images, malformed URLs, and duplicate featured ranks, and fails the build.
 
-## Motion system
+## Motion
 
-Timings and easings live in `src/lib/motion.js` and `:root` in `src/app/globals.css`; a regression test keeps their values in sync. Styles are in `src/styles/motion.css`. The current behaviour is documented in `../design/MOTION-UPDATE.md`, which supersedes the earlier motion specification and recordings.
+Timings and easings live in `src/lib/motion.js` and `:root` in `src/app/globals.css`; a test keeps them in step. Styles are in `src/styles/motion.css`.
 
-- **Scroll reveals:** add `data-reveal` to a section, heading, image, or card. Content is visible by default. A 260ms fade and 8px movement plays when it enters from either direction, re-arming only after it fully leaves the extended viewport. Above-the-fold content does not get a second entrance on navigation. New projects inherit card reveals, hover, and grid animation automatically.
-- **Page transition:** `PageTransition` fades the destination's `<main>` in (260ms), without moving the page or header. Query-only changes animate the grid instead. Native anchor scrolling stays smooth; route changes use Next's scroll handling.
-- **Page scrolling:** `SmoothScroll` uses Lenis to ease the actual window scroll position in both directions (`lerp: 0.12`). Touch stays native; keyboard, focus, anchors and navigation cancel leftover wheel momentum. Nested scroll areas remain independent. Enabling reduced motion destroys the scroller and restores native scrolling immediately.
-- Everything respects `prefers-reduced-motion`, including changes while the page is open.
+- **Scroll reveals:** add `data-reveal` to an element. It fades in once when it enters the view and then stays.
+- **Page transition:** the new page's `<main>` fades in. The header stays still.
+- **Page scrolling:** `GlideScroll` uses Lenis to glide, and settles onto a screen marked `data-magnet` when you stop close to it. Values are in `src/lib/magnet.js`.
+- Everything respects `prefers-reduced-motion`.
 
 ## Background
 
-Background is a section of the landing page (`src/components/landing/Background.jsx`) made of collapsible parts: About, Experience and Education. The inner-page menu links to `/#background`. `/background` and `/about` redirect there permanently, and `/experience` redirects to `/#experience`, so the parent of `/experience/<slug>` is never a dead end.
+Background is a section of the landing page (`src/components/landing/Background.jsx`) made of collapsible parts: About, Experience, Education and Off hours. The inner-page menu links to `/#background`. `/background` and `/about` redirect there permanently, and `/experience` redirects to `/#experience`, so the parent of `/experience/<slug>` is never a dead end.
 
 ### Adding a role
 
@@ -117,5 +116,6 @@ To check a production build without disturbing an existing dev server, run `NEXT
 
 ## Deployment notes
 
+- Vercel deploys `main` to production and other branches as previews.
 - Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://example.com`) so the sitemap and Open Graph URLs are absolute. No domain is configured in this repository; without the variable they fall back to `http://localhost:3000`.
 - Image optimisation uses Next's built-in loader; on hosts without it, add `images.unoptimized: true` in `next.config.mjs`.

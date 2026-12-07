@@ -74,3 +74,9 @@
     animation-play-state: paused;
   }
 }
+
+/* Hidden until the owner supplies photos (#64). */
+.al-off-reel .al-off-win,
+.al-off button.al-off-pause {
+  display: none;
+}

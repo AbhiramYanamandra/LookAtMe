@@ -234,7 +234,3 @@ a.al-cta:hover,
     grid-column: 1 / -1;
   }
 }
-
-.al-keep-case {
-  text-transform: none;
-}

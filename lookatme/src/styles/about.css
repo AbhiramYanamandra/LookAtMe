@@ -215,3 +215,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Hidden until the owner supplies photos (#64). */
+.al-map-photos {
+  display: none;
+}

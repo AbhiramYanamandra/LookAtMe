@@ -11,7 +11,7 @@ export function OffHours() {
   const [paused, setPaused] = useState(false);
   return (
     <div className="al-off">
-      <p className="al-off-lede al-hd">What I do away from the desk.</p>
+      <p className="al-off-lede al-hd">What <span className="al-keep-case">I</span> do away from the desk.</p>
       <button
         type="button"
         className="al-off-pause"

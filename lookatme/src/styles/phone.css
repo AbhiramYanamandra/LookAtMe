@@ -293,11 +293,6 @@
     font-size: 32px;
   }
 
-  /* --- Photos still to come, hidden until they exist (#64) ------------ */
-  :root .al-map-photos {
-    display: none;
-  }
-
   /* --- Tap targets of at least 44px ---------------------------------- */
   :root :is(.al-role-more, .al-praxis-title button, .al-map-caption button, .al-index-more a) {
     display: inline-flex;

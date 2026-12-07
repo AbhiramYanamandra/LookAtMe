@@ -23,8 +23,7 @@ export const profile = {
     line: "I find problems and work out how to fix them.",
     study: "Computer Engineering (Hons), UNSW",
   },
-  // The period states completion only. WAM is left off: it invites a reader
-  // to average a transcript instead of reading the work.
+  // The period states completion only.
   education: {
     institution: "UNSW Sydney",
     degree: "Bachelor of Engineering (Honours)",
