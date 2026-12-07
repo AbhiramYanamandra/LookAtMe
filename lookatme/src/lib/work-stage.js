@@ -21,17 +21,64 @@ export function jumpOffset(index, step = WORK_STEP) {
   return index * step + step / 2;
 }
 
-/** Device spring for a progress `q` in 0..1. Settled at 0.5. */
-export function stagePose(q) {
+/**
+ * Device pose for a progress `q` in 0..1. Settled at 0.5.
+ * `phone` starts tilted back and low, stands up, then slides right as the copy
+ * arrives. `x` is in vw, `rise` in vh, `tilt` and `rotate` in degrees.
+ * `last` never leaves: it scrolls away with the page.
+ */
+export function stagePose(q, { kind, last = false } = {}) {
   const clamp = (value) => Math.min(1, Math.max(0, value));
+  const smooth = (t) => t * t * (3 - 2 * t);
   const inK = clamp(q / 0.18);
-  const outK = clamp((q - 0.82) / 0.18);
+  const outK = last ? 0 : clamp((q - 0.82) / 0.18);
   const ease = (t) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
+  const exit = { rotate: outK * 6, y: outK * -60, opacity: 1 - outK * 0.9 };
+  const still = { x: 0, rise: 0, tilt: 0, yaw: 0, split: 1 };
+  if (kind === "phone") {
+    const down = 1 - smooth(clamp(q / 0.3));
+    const slide = smooth(clamp((q - 0.26) / 0.2));
+    return {
+      ...still,
+      ...exit,
+      scale: 1 + 0.35 * down - 0.1 * outK,
+      x: 18 * slide,
+      rise: 34 * down,
+      tilt: 40 * down,
+      copy: slide * (1 - outK),
+    };
+  }
+  // The noisy photo drops in alone, then deals the corrected one out beside it.
+  if (kind === "figure") {
+    const drop = 1 - ease(clamp(q / 0.2));
+    const split = smooth(clamp((q - 0.2) / 0.22));
+    return {
+      ...still,
+      ...exit,
+      scale: 1 + 0.12 * (1 - split) - 0.1 * outK,
+      rotate: -10 * drop + exit.rotate,
+      rise: -60 * drop,
+      split,
+      copy: split * (1 - outK),
+    };
+  }
+  // The window swings in from the right, like a door closing flat.
+  if (kind === "browser") {
+    const away = 1 - smooth(clamp(q / 0.34));
+    return {
+      ...still,
+      ...exit,
+      scale: 1 - 0.35 * away - 0.1 * outK,
+      x: 40 * away,
+      yaw: -65 * away,
+      copy: smooth(clamp((q - 0.2) / 0.18)) * (1 - outK),
+    };
+  }
   return {
+    ...still,
+    ...exit,
     scale: 0.82 + 0.18 * ease(inK) - 0.1 * outK,
-    rotate: (1 - inK) * -8 + outK * 6,
-    y: outK * -60,
-    opacity: 1 - outK * 0.9,
+    rotate: (1 - inK) * -8 + exit.rotate,
     copy: inK * (1 - outK),
   };
 }
