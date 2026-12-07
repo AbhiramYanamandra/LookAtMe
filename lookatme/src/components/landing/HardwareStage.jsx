@@ -51,6 +51,7 @@ export function HardwareStage({ plates, total }) {
   const sectionRef = useRef(null);
   const side = useSide();
   const [index, setIndex] = useState(0);
+  const [phone, setPhone] = useState(false);
   const count = plates.length;
   const plate = plates[index] ?? plates[0];
 
@@ -58,11 +59,15 @@ export function HardwareStage({ plates, total }) {
     const section = sectionRef.current;
     if (!section || count < 1) return undefined;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const narrow = window.matchMedia("(max-width: 700px)");
     let reduce = media.matches;
+    let isPhone = narrow.matches;
+    setPhone(isPhone);
     let frame = 0;
 
     const paint = () => {
       frame = 0;
+      if (isPhone) return;
       const local = -section.getBoundingClientRect().top;
       const progress = stageProgress(local, count, WORK_STEP, reduce);
       setIndex((current) => (current === progress.index ? current : progress.index));
@@ -74,17 +79,24 @@ export function HardwareStage({ plates, total }) {
       reduce = media.matches;
       paint();
     };
+    const onNarrow = () => {
+      isPhone = narrow.matches;
+      setPhone(isPhone);
+      paint();
+    };
 
     paint();
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("scroll", onScroll, { passive: true, capture: true });
     window.addEventListener("resize", onScroll);
     media.addEventListener("change", onReduce);
+    narrow.addEventListener("change", onNarrow);
     return () => {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("scroll", onScroll, { capture: true });
       window.removeEventListener("resize", onScroll);
       media.removeEventListener("change", onReduce);
+      narrow.removeEventListener("change", onNarrow);
       cancelAnimationFrame(frame);
     };
   }, [count, side]);
@@ -92,6 +104,10 @@ export function HardwareStage({ plates, total }) {
   if (!plate) return null;
 
   const jump = (item) => {
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      setIndex(item);
+      return;
+    }
     const section = sectionRef.current;
     if (!section) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -126,7 +142,7 @@ export function HardwareStage({ plates, total }) {
           className="al-work-snap"
           data-magnet=""
           data-project={item.slug}
-          style={{ top: jumpOffset(itemIndex) }}
+          style={{ top: phone ? 0 : jumpOffset(itemIndex) }}
           aria-hidden="true"
         />
       ))}

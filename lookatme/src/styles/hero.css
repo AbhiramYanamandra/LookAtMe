@@ -5,7 +5,7 @@
   flex-direction: column;
   min-height: max(100svh, 560px);
   box-sizing: border-box;
-  padding: 120px 72px 40px;
+  padding: 120px 72px 12px;
   overflow: hidden;
 }
 .al-sky {
@@ -15,6 +15,8 @@
   width: 100%;
   height: 100%;
   cursor: grab;
+  /* Fades out so scrolling never shows a hard edge through the stars. */
+  mask-image: linear-gradient(#000 70%, transparent);
   /* Vertical pans still scroll the page. A sideways drag is the sky's. */
   touch-action: pan-y;
   /* Read by the canvas for its labels. */

@@ -18,7 +18,7 @@ export const profile = {
   },
   siteTitle: "Abhiram Yanamandra — software & hardware engineer",
   siteDescription:
-    "Portfolio of Abhiram Yanamandra. Web applications, hardware, and digital systems — from circuits to interfaces.",
+    "Portfolio of Abhiram Yanamandra. Web applications, hardware, and digital systems, from circuits to interfaces.",
   hero: {
     line: "I find problems and work out how to fix them.",
     study: "Computer Engineering (Hons), UNSW",

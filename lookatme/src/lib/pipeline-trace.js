@@ -70,9 +70,9 @@ export const SCENARIOS = [
   {
     id: "tampered",
     label: "Tampered tag",
-    summary: "Same record, tag 0x9. The mismatch is caught — one cycle too late.",
+    summary: "Same record, tag 0x9. The mismatch is caught, one cycle too late.",
     cycles: build(TAMPERED, { tagIn: 9, start: 1, writes: true }),
-    check: "Tag 0x9 ≠ decoded 0xB, so sig_flush goes high. But the flush clears IF/ID, which is empty — WRITE is already in MEM, and the vote is added anyway.",
+    check: "Tag 0x9 ≠ decoded 0xB, so sig_flush goes high. But the flush clears IF/ID, which is empty. WRITE is already in MEM, and the vote is added anyway.",
   },
   {
     id: "fixed",

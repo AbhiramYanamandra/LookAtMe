@@ -11,6 +11,7 @@ import "@/styles/work.css";
 import "@/styles/wya.css";
 import "@/styles/pages.css";
 import "@/styles/theme.css";
+import "@/styles/phone.css";
 import { SIDE_BG, SIDE_KEY, resolveSide } from "@/lib/side";
 import { getPublishedProjects } from "@/lib/projects";
 import { spectrumOf } from "@/lib/spectrum";

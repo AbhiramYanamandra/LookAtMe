@@ -30,8 +30,27 @@ test("the device is leaving at the end of a stretch and arriving at the start", 
   near(stagePose(1), { scale: 0.9, rotate: 6, y: -60, opacity: 0.1, copy: 0 });
 });
 
+test("the phone stands up from a tilt, then slides aside as the copy arrives", () => {
+  const phone = { kind: "phone" };
+  near(stagePose(0, phone), { scale: 1.35, x: 0, rise: 34, tilt: 40, opacity: 1, copy: 0 });
+  near(stagePose(0.26, phone), { x: 0, copy: 0 });
+  near(stagePose(0.5, phone), { scale: 1, x: 18, rise: 0, tilt: 0, rotate: 0, y: 0, opacity: 1, copy: 1 });
+  near(stagePose(1, phone), { scale: 0.9, rotate: 6, y: -60, opacity: 0.1, copy: 0 });
+});
+
+test("the last project stays settled to the end of its stretch", () => {
+  near(stagePose(1, { last: true }), { scale: 1, rotate: 0, y: 0, opacity: 1, copy: 1 });
+});
+
 test("reduced motion stays settled while the project still changes with scroll", () => {
   assert.deepEqual(stageProgress(0, 3, WORK_STEP, true), { index: 0, q: 0.5 });
   assert.deepEqual(stageProgress(WORK_STEP + 12, 3, WORK_STEP, true), { index: 1, q: 0.5 });
   assert.deepEqual(stageProgress(span, 3, WORK_STEP, true), { index: 2, q: 0.5 });
+});
+
+test("the thesis pair starts stacked and the window starts turned away", () => {
+  near(stagePose(0, { kind: "figure" }), { split: 0, copy: 0 });
+  near(stagePose(0.5, { kind: "figure" }), { split: 1, scale: 1, rise: 0, rotate: 0, copy: 1 });
+  near(stagePose(0, { kind: "browser" }), { x: 40, yaw: -65, copy: 0 });
+  near(stagePose(0.5, { kind: "browser" }), { x: 0, yaw: 0, scale: 1, copy: 1 });
 });

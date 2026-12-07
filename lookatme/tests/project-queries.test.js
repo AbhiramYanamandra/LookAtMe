@@ -46,13 +46,14 @@ test("featured selection uses its own rank, independent of library order", () =>
   assert.deepEqual(featuredProjects(projects).map((p) => p.slug), ["a", "b"]);
 });
 
-test("the table leads with the side's featured three, then runs along the spectrum from its end", () => {
+test("the table leads with the side's featured three, then only the rest of that side", () => {
   const list = [...FEATURED.software, ...FEATURED.hardware].map((slug) => make({ slug, spectrum: 0.5 }));
-  list.push(make({ slug: "soft", spectrum: 0.9 }), make({ slug: "hard", spectrum: 0.1 }));
-  for (const side of ["software", "hardware"]) {
-    const { lead, rest } = tableOrder(list, side);
-    assert.deepEqual(lead.map((p) => p.slug), FEATURED[side]);
-    assert.equal(lead.length + rest.length, list.length);
-    assert.equal(rest[0].slug, side === "software" ? "soft" : "hard");
-  }
+  list.push(make({ slug: "soft", spectrum: 0.9 }), make({ slug: "hard", spectrum: 0.1 }), make({ slug: "mid", spectrum: 0.5 }));
+  const software = tableOrder(list, "software");
+  const hardware = tableOrder(list, "hardware");
+  assert.deepEqual(software.lead.map((p) => p.slug), FEATURED.software);
+  assert.deepEqual(software.rest.map((p) => p.slug), ["soft", "mid"]);
+  assert.deepEqual(hardware.lead.map((p) => p.slug), FEATURED.hardware);
+  assert.deepEqual(hardware.rest.map((p) => p.slug), ["hard"]);
+  assert.equal(software.lead.length + software.rest.length + hardware.lead.length + hardware.rest.length, list.length);
 });

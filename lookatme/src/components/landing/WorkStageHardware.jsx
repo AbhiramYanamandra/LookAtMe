@@ -1,9 +1,11 @@
+import Image from "next/image";
 import { models } from "@/content/models";
 import { formatProjectDate } from "@/lib/format";
 import { HOG_IMAGES, INTERVAL, VERSIONS } from "@/lib/hog-data";
 import { FEATURED, tableOrder } from "@/lib/project-queries";
 import { getPublishedProjects } from "@/lib/projects";
 import { HardwareStage } from "./HardwareStage";
+import { PhoneDeck } from "./PhoneDeck";
 
 const FINAL = VERSIONS.find((version) => version.v === "v10");
 const SAMPLE = HOG_IMAGES[0];
@@ -123,5 +125,26 @@ export function WorkStageHardware() {
     ];
   });
 
-  return <HardwareStage plates={plates} total={projects.length} />;
+  const cards = plates.map((plate) => ({
+    slug: plate.slug,
+    name: plate.name,
+    line: plate.line,
+    credit: plate.credit,
+    note: plate.note,
+    visual: plate.shots.map((shot) =>
+      plate.shots.length > 1 ? (
+        <div key={shot.src} className="al-deck-pair">
+          <Image src={shot.src} alt={shot.alt} fill sizes="50vw" className="al-hw-pixel" />
+        </div>
+      ) : (
+        <Image key={shot.src} src={shot.src} alt={shot.alt} fill sizes="100vw" />
+      ),
+    ),
+  }));
+  return (
+    <>
+      <HardwareStage plates={plates} total={ranked.length} />
+      <PhoneDeck side="hardware" cards={cards} />
+    </>
+  );
 }

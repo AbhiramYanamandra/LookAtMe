@@ -68,7 +68,7 @@ Put files under `public/images/` and reference them by site-relative path. Dimen
 
 ### Changing the project table
 
-Each side leads with the three slugs in `FEATURED` (`src/lib/project-queries.js`); the rest follow by `spectrum`, starting from that side's end. A row shows `index.name`, `index.line` and `index.credit`, which default to `title`, `summary` and `team`. Keep `line` short so the open table fits one screen. `order` sets the default project order, used by the sitemap (lower = earlier).
+Each side leads with the three slugs in `FEATURED` (`src/lib/project-queries.js`); the rest of that side follow by `spectrum`, starting from that side's end. A featured project stays on its side. Every other project is hardware below 0.5 and software from 0.5 up. A row shows `index.name`, `index.line` and `index.credit`, which default to `title`, `summary` and `team`. Keep `line` short so the open table fits one screen. `order` sets the default project order, used by the sitemap (lower = earlier).
 
 ### Publishing a draft
 

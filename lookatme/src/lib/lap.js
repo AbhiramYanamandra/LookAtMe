@@ -12,7 +12,7 @@ const WAVE_X = 36;
 const WAVE_AMP = 14;
 const WAVE_PERIOD = 720;
 const WAVE_STEP = 24;
-const SPINE_END = 200;
+const SPINE_END = 24;
 
 export const EMPTY_LAP = {
   times: { praxis: null, background: null, contact: null },
@@ -72,8 +72,17 @@ function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
-export function spineProgress(scrollY, viewport, spineTop, spineH) {
-  return clamp((scrollY + viewport / 2 - spineTop) / spineH, 0, 1);
+/**
+ * 0..1 along the line. The dot rides mid-window, then over the last window of
+ * scroll runs ahead so it reaches the end of the line as the page ends.
+ */
+export function spineProgress(scrollY, viewport, spineTop, spineH, maxScroll) {
+  let along = scrollY + viewport / 2 - spineTop;
+  if (maxScroll > 0) {
+    const short = Math.max(0, spineTop + spineH - viewport / 2 - maxScroll);
+    along += short * clamp((scrollY - maxScroll + viewport) / viewport, 0, 1);
+  }
+  return clamp(along / spineH, 0, 1);
 }
 
 /** The sector whose top the middle of the window has reached. */
@@ -84,8 +93,8 @@ export function activeSector(mid, tops) {
   return null;
 }
 
-export function lapReached(active, scrollY, viewport, scrollHeight) {
-  return active === "contact" && scrollY + viewport >= scrollHeight - 4;
+export function lapReached(active, scrollY, viewport, scrollHeight, slack = 4) {
+  return active === "contact" && scrollY + viewport >= scrollHeight - slack;
 }
 
 /** 0..1 along the page from Praxis to the end. Null when the page is too short to time. */

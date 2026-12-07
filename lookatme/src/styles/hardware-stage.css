@@ -338,6 +338,37 @@
     left: 24px;
   }
 }
+@media (max-width: 700px) {
+  #work-hardware {
+    height: auto;
+  }
+  .al-hw-pin {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 108px 20px 48px;
+  }
+  .al-hw-bar {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+  }
+  .al-hw-rows {
+    display: none;
+  }
+  .al-hw-stage {
+    position: static;
+    display: block;
+  }
+  .al-hw-plate {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 320px;
+  }
+}
 @media (max-height: 820px) {
   .al-hw-bar {
     top: 88px;

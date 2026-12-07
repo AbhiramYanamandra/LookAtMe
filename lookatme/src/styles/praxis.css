@@ -69,6 +69,10 @@
   line-height: 1.4;
   color: var(--accl);
 }
+/* Whole sentences, so they keep their capitals on both sides. */
+.al-praxis :is(.al-praxis-line, .al-praxis-more) {
+  text-transform: none;
+}
 .al-praxis-line {
   font-size: 53px;
   line-height: 1.15;
@@ -128,5 +132,13 @@
   }
   .al-praxis-more {
     font-size: 22px;
+  }
+}
+
+/* As tall as its content on desktop, so the work stage follows closely. */
+@media (min-width: 701px) {
+  .al-praxis {
+    min-height: 0;
+    padding-block: 120px 48px;
   }
 }
