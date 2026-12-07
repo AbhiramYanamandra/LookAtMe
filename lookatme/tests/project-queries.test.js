@@ -1,15 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  FEATURED,
   featuredProjects,
-  filterByField,
-  filterByRange,
-  libraryHref,
   populatedFields,
-  relatedProjects,
-  resolveField,
-  resolveSort,
   sortProjects,
+  tableOrder,
 } from "../src/lib/project-queries.js";
 
 const make = (overrides) => ({
@@ -30,35 +26,8 @@ const projects = [
   make({ slug: "d", title: "Delta", order: 4, date: "2024", fields: [] }),
 ];
 
-test("unknown query values fall back to safe defaults", () => {
-  assert.equal(resolveSort("bogus"), "recommended");
-  assert.equal(resolveSort(undefined), "recommended");
-  assert.equal(resolveSort("newest"), "newest");
-  assert.equal(resolveField("bogus"), "all");
-  assert.equal(resolveField(["hardware"]), "all");
-  assert.equal(resolveField("hardware"), "hardware");
-});
-
-test("recommended sort follows library order", () => {
+test("projects sort by library order", () => {
   assert.deepEqual(sortProjects(projects).map((p) => p.slug), ["a", "b", "c", "d"]);
-});
-
-test("newest and oldest sort by explicit date; undated projects come last", () => {
-  assert.deepEqual(sortProjects(projects, "newest").map((p) => p.slug), ["a", "b", "d", "c"]);
-  assert.deepEqual(sortProjects(projects, "oldest").map((p) => p.slug), ["d", "b", "a", "c"]);
-});
-
-test("title sort is alphabetical and does not mutate the input", () => {
-  const input = [...projects];
-  assert.deepEqual(sortProjects(input, "title").map((p) => p.title), ["Alpha", "Beta", "Delta", "Gamma"]);
-  assert.deepEqual(input, projects);
-});
-
-test("field filter matches any assigned field", () => {
-  assert.deepEqual(filterByField(projects, "hardware").map((p) => p.slug), ["a", "c"]);
-  assert.deepEqual(filterByField(projects, "embedded").map((p) => p.slug), ["c"]);
-  assert.equal(filterByField(projects, "all").length, 4);
-  assert.equal(filterByField(projects, "nope").length, 4);
 });
 
 test("only populated fields are offered, with counts", () => {
@@ -77,35 +46,14 @@ test("featured selection uses its own rank, independent of library order", () =>
   assert.deepEqual(featuredProjects(projects).map((p) => p.slug), ["a", "b"]);
 });
 
-test("related projects prefer shared fields and never include the project itself", () => {
-  const related = relatedProjects(projects[1], projects, 2);
-  assert.deepEqual(related.map((p) => p.slug), ["c", "b"]);
-});
-
-test("library URLs omit defaults and encode state", () => {
-  assert.equal(libraryHref(), "/projects");
-  assert.equal(libraryHref({ field: "all", sort: "recommended" }), "/projects");
-  assert.equal(libraryHref({ field: "hardware" }), "/projects?field=hardware");
-  assert.equal(libraryHref({ field: "hardware", sort: "newest" }), "/projects?field=hardware&sort=newest");
-  assert.equal(libraryHref({ field: "bogus", sort: "bogus" }), "/projects");
-});
-
-test("libraryHref carries a range and drops the full axis", () => {
-  assert.equal(libraryHref({ range: { from: 10, to: 45 } }), "/projects?range=10-45");
-  assert.equal(libraryHref({ field: "hardware", range: { from: 0, to: 35 } }), "/projects?field=hardware&range=0-35");
-  assert.equal(libraryHref({ range: { from: 0, to: 100 } }), "/projects");
-  assert.equal(libraryHref({ range: null }), "/projects");
-});
-
-test("filterByRange keeps projects in the range and combines with a field filter", () => {
-  const projects = [
-    make({ slug: "a", fields: ["hardware"], spectrum: 0.1 }),
-    make({ slug: "b", fields: ["fpga"], spectrum: 0.3 }),
-    make({ slug: "c", fields: ["frontend"], spectrum: 0.95 }),
-    make({ slug: "d", fields: ["hardware"], spectrum: 0.5 }),
-  ];
-  const range = { from: 0, to: 35 };
-  assert.deepEqual(filterByRange(projects, range).map((p) => p.slug), ["a", "b"]);
-  assert.deepEqual(filterByRange(filterByField(projects, "hardware"), range).map((p) => p.slug), ["a"]);
-  assert.equal(filterByRange(projects, null).length, 4);
+test("the table leads with the side's featured three, then only the rest of that side", () => {
+  const list = [...FEATURED.software, ...FEATURED.hardware].map((slug) => make({ slug, spectrum: 0.5 }));
+  list.push(make({ slug: "soft", spectrum: 0.9 }), make({ slug: "hard", spectrum: 0.1 }), make({ slug: "mid", spectrum: 0.5 }));
+  const software = tableOrder(list, "software");
+  const hardware = tableOrder(list, "hardware");
+  assert.deepEqual(software.lead.map((p) => p.slug), FEATURED.software);
+  assert.deepEqual(software.rest.map((p) => p.slug), ["soft", "mid"]);
+  assert.deepEqual(hardware.lead.map((p) => p.slug), FEATURED.hardware);
+  assert.deepEqual(hardware.rest.map((p) => p.slug), ["hard"]);
+  assert.equal(software.lead.length + software.rest.length + hardware.lead.length + hardware.rest.length, list.length);
 });

@@ -1,6 +1,9 @@
 ---
 title: Presto
 summary: A browser-based presentation builder for creating and sharing slide decks. Ideas, slide by slide.
+index:
+  line: A presentation builder that runs in the browser.
+  credit: Course project
 badge: Web application
 fields: [frontend]
 technologies: [React, TypeScript, Vite, React Router, Chakra UI, Cypress, Vercel]
@@ -13,9 +16,6 @@ role: Solo build
 team: Course project (COMP6080)
 order: 9
 spectrum: 0.97
-links:
-  - label: Live demo
-    url: https://presto-frontend-deploy-mauve.vercel.app
 card:
   visual: screenshot
   action: Explore Presto
@@ -24,7 +24,7 @@ draft: false
 
 ## Overview
 
-Presto is a presentation builder that runs in the browser, inspired by Slides.com. It lets a signed-in user create slide decks, edit them slide by slide, and share the result — without installing desktop software.
+Presto is a presentation builder that runs in the browser, inspired by Slides.com. It lets a signed-in user create slide decks, edit them slide by slide, and share the result without installing desktop software.
 
 ## What the screenshot shows
 
@@ -34,7 +34,7 @@ The dashboard above is an actual screenshot of the application: a signed-in sess
 
 Presto is a **React and TypeScript single-page application**, built with Vite and routed with React Router. The frontend talks to a REST API for authentication and for persisting presentation state, so a deck survives a session rather than living in browser memory.
 
-Inside the editor: rich slide elements, **drag and resize** interactions for positioning them, slide reordering, configurable backgrounds, and a preview mode — the working set of a lightweight presentation tool rather than a static viewer.
+Inside the editor: rich slide elements, **drag and resize** interactions for positioning them, slide reordering, configurable backgrounds, and a preview mode. That is the working set of a lightweight presentation tool rather than a static viewer.
 
 ## Revision history
 
@@ -42,4 +42,4 @@ The feature worth calling out is **timestamped revision history**. Snapshots are
 
 ## Testing and deployment
 
-Key user journeys are covered by **Cypress end-to-end suites** — authentication, the presentation lifecycle, editor actions, error paths, and restoring a revision. The completed frontend is deployed to **Vercel**.
+Key user journeys are covered by **Cypress end-to-end suites**, which cover authentication, the presentation lifecycle, editor actions, error paths, and restoring a revision. The completed frontend is deployed to **Vercel**.

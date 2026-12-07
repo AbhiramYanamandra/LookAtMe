@@ -31,7 +31,9 @@ function load() {
   });
 }
 
-export function ThesisFigure({ compact = false }) {
+export function ThesisFigure({ compact = false, wipe, onWipe }) {
+  // `wipe` (0-100, how much is still noisy) overlays the pair behind a draggable divider.
+  const stage = wipe !== undefined;
   const [sigma, setSigma] = useState(DEFAULT_SIGMA);
   const [ready, setReady] = useState(false);
   const [stats, setStats] = useState(null);
@@ -142,30 +144,47 @@ export function ThesisFigure({ compact = false }) {
 
   return (
     <div ref={root} className="al-nm" data-compact={compact ? "" : undefined} data-ready={ready ? "" : undefined}>
-      <div className="al-nm-row">
+      {stage && <p className="al-nm-headline">Chips that multiply with light are fast, but noisy. This corrects the maths.</p>}
+      <div className="al-nm-row" style={stage ? { "--wipe": `${wipe}%` } : undefined}>
         {!compact && panel(0, "Input", "x")}
         {!compact && <span className="al-nm-arrow" aria-hidden="true">→</span>}
-        {panel(1, "Noisy multiplier", "Wx + noise")}
+        {panel(1, stage ? "Without correction" : "Noisy multiplier", stage ? "the chip's raw result" : "Wx + noise")}
         <span className="al-nm-arrow" aria-hidden="true">→</span>
-        {panel(2, "Corrected", "95.5% less error")}
-      </div>
-
-      {!compact && (
-        <>
-          <label className="al-nm-slider">
-            <span>noise σ = {sigma}</span>
+        {panel(2, stage ? "With correction" : "Corrected", "95.5% less error")}
+        {stage && (
+          <>
             <input
               type="range"
+              className="al-nm-wipe"
               min="0"
-              max="30"
-              value={sigma}
-              onChange={(event) => {
-                touched.current = true;
-                setSigma(Number(event.target.value));
-              }}
-              aria-label="Noise level"
+              max="100"
+              value={wipe}
+              onChange={(event) => onWipe(Number(event.target.value))}
+              aria-label="Compare without and with correction"
             />
-          </label>
+            <span className="al-nm-divider" aria-hidden="true">↔</span>
+          </>
+        )}
+      </div>
+
+      {(!compact || stage) && (
+        <label className="al-nm-slider">
+          <span>noise σ = {sigma}</span>
+          <input
+            type="range"
+            min="0"
+            max="30"
+            value={sigma}
+            onChange={(event) => {
+              touched.current = true;
+              setSigma(Number(event.target.value));
+            }}
+            aria-label="Noise level"
+          />
+        </label>
+      )}
+      {!compact && (
+        <>
           <p className="al-nm-readout" aria-live="polite">
             mean error <b>{stats ? stats.noisy.toFixed(2) : "–"}%</b> noisy
             <i>→</i>

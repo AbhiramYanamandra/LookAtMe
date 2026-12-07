@@ -83,6 +83,12 @@ export function Gallery({ children }) {
   return <div className="cs-gallery">{children}</div>;
 }
 
+/** Headings are lowercased on the software side; the word "I" stays a capital. */
+const keepI = (children) =>
+  typeof children === "string"
+    ? children.split(/\b(I)\b/).map((part, i) => (i % 2 ? <span key={i} className="al-keep-case">I</span> : part))
+    : children;
+
 // Headings, images, and diagrams reveal on scroll; paragraphs stay readable.
 const components = {
   Figure,
@@ -107,8 +113,8 @@ const components = {
   AccessMatrix,
   EventThemeStrip,
   DepositFees,
-  h2: (props) => <h2 data-reveal {...props} />,
-  h3: (props) => <h3 data-reveal {...props} />,
+  h2: ({ children, ...props }) => <h2 data-reveal {...props}>{keepI(children)}</h2>,
+  h3: ({ children, ...props }) => <h3 data-reveal {...props}>{keepI(children)}</h3>,
 };
 
 const development = process.env.NODE_ENV !== "production";

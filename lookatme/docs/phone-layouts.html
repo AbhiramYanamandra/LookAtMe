@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone layouts, for approval</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #111;
+    color: #e6e4df;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  header.page { max-width: 1100px; margin: 0 auto; padding: 48px 28px 12px; }
+  h1 { font-weight: 400; font-size: 42px; letter-spacing: -0.03em; margin: 0 0 12px; }
+  header.page p { max-width: 62ch; color: #b7b3ab; margin: 0 0 10px; }
+  ol { max-width: 68ch; color: #d9d5cc; }
+  section { max-width: 1100px; margin: 0 auto; padding: 28px; }
+  h2 { font-weight: 400; font-size: 28px; margin: 0 0 6px; }
+  .note { color: #b7b3ab; margin: 0 0 18px; max-width: 68ch; }
+  .pair { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { margin-top: 8px; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: #9a958c; }
+  .phone {
+    width: 390px; height: 780px; overflow: hidden;
+    border: 1px solid #3a3a3a; border-radius: 28px; position: relative;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .sw { background: #0a0b0c; color: #e6e4df; }
+  .hw {
+    background: #e9e4da; color: #15120e;
+    background-image:
+      linear-gradient(rgba(21, 18, 14, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(21, 18, 14, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .nav {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin: 14px 14px 0; padding: 6px;
+    border: 1px solid #2c3033; border-radius: 999px;
+    background: rgba(20, 22, 24, 0.92);
+  }
+  .hw .nav { border-color: #cfc8bb; border-radius: 2px; background: rgba(233, 228, 218, 0.92); }
+  .mark { padding: 6px 10px; font-style: italic; }
+  .chip { border: 0; border-radius: 999px; padding: 6px 10px; background: transparent; color: inherit; font: inherit; font-size: 13px; }
+  .hw .chip { border-radius: 2px; }
+  .sw .chip.on { background: #f0a64b; color: #15120e; }
+  .hw .chip.on { background: #15120e; color: #e9e4da; }
+  .links { display: flex; gap: 2px; }
+  .links span { font-size: 13px; padding: 6px 8px; color: #8d9196; }
+  .hw .links span { color: #6b655c; }
+  .links .here { color: inherit; box-shadow: inset 0 -2px #f0a64b; }
+  .hw .links .here { box-shadow: inset 0 -2px #b8741f; }
+  .hero { padding: 54px 22px 0; }
+  .sw h3 { margin: 0; font-weight: 300; font-size: 46px; letter-spacing: -0.07em; text-transform: lowercase; line-height: 0.95; }
+  .hw h3 { margin: 0; font-weight: 400; font-size: 40px; letter-spacing: -0.035em; line-height: 1; }
+  .hw h3 em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+  .line { margin: 14px 0 0; font-size: 16px; max-width: 22ch; }
+  .study { margin-top: 28px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #8d9196; }
+  .hw .study { color: #6b655c; }
+  .block { margin: 22px 16px 0; padding-top: 14px; border-top: 1px solid #24282b; }
+  .hw .block { border-top-color: #cfc8bb; }
+  .kicker { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #f0a64b; }
+  .hw .kicker { color: #b8741f; }
+  .sw .block h4, .sw .facts h3, .sw .body h4 {
+    font-weight: 300; letter-spacing: -0.06em; text-transform: lowercase;
+  }
+  .sw .block h4 { margin: 6px 0 8px; font-size: 28px; }
+  .hw .block h4 { margin: 6px 0 8px; font-weight: 400; font-size: 26px; letter-spacing: -0.03em; }
+  .names { display: flex; gap: 6px; }
+  .names span { flex: 1; text-align: center; font-size: 13px; padding: 8px 4px; border: 1px solid #24282b; border-radius: 999px; }
+  .hw .names span { border-color: #cfc8bb; border-radius: 2px; }
+  .sw .names .on { background: #f0a64b; color: #15120e; border-color: #f0a64b; }
+  .hw .names .on { background: #15120e; color: #e9e4da; border-color: #15120e; }
+  .device {
+    margin-top: 12px; height: 150px; border-radius: 18px;
+    background: #141618; border: 1px solid #24282b;
+    display: grid; place-items: center; color: #8d9196; font-size: 13px;
+  }
+  .hw .device { background: #e2dccf; border-color: #cfc8bb; color: #6b655c; border-radius: 2px; }
+  .row { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 2px 10px; padding: 12px 0; border-top: 1px solid #24282b; font-size: 14px; }
+  .hw .row { border-top-color: #cfc8bb; }
+  .dot { width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #f0a64b; }
+  .hw .dot { background: #b8741f; }
+  .kind { grid-column: 2; color: #8d9196; font-size: 12px; }
+  .say { grid-column: 2; font-size: 13px; }
+  .hw .kind { color: #6b655c; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 15px; }
+  .facts { padding: 22px 18px 0; }
+  .facts h3 { margin: 0; font-size: 40px; letter-spacing: -0.05em; }
+  .hw .facts h3 { font-weight: 400; letter-spacing: -0.03em; text-transform: none; }
+  .meta { display: grid; grid-template-columns: 72px 1fr; gap: 6px 10px; margin: 16px 0 0; font-size: 13px; }
+  .meta dt { color: #8d9196; }
+  .hw .meta dt { color: #6b655c; }
+  .close { margin: 16px 0 0; border: 1px solid #2c3033; background: transparent; color: inherit; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13px; }
+  .hw .close { border-color: #cfc8bb; border-radius: 2px; }
+  .body { margin: 18px 18px 0; font-size: 15px; line-height: 1.5; }
+  .sw .body h4 { font-size: 22px; margin-bottom: 0; }
+  .hw .body h4 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 24px; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Phone layouts</h1>
+  <p>Boards for the landing page, the projects page and a case study. Each frame is 390px wide. Software is on the left, hardware on the right. Desktop stays as it is built.</p>
+  <p>Proposed decisions, for approval:</p>
+  <ol>
+    <li>The landing nav keeps the mark, the side switch and the page links. Sector times stay hidden, which the site already does under 700px. The links wrap onto the pill instead of being cut off.</li>
+    <li>The work stage is not pinned on a phone. One project shows, and its three names are buttons under the heading. There is no drag-to-tilt.</li>
+    <li>The project index becomes stacked rows. The kind of work sits under the sentence, not in its own column.</li>
+    <li>A case study stacks. Facts first, then the write-up. Close stays with the facts.</li>
+    <li>Off hours drops from four columns to two. A pause control replaces hover, because a phone has no pointer rest.</li>
+    <li>The racing line stays, inset from the screen edge so it does not sit under the thumb. No custom cursor.</li>
+  </ol>
+</header>
+
+<section>
+  <h2>Landing</h2>
+  <p class="note">First screen, then the work stage, then the index. Background, skills and contact follow the same stacking rule and are not drawn again here.</p>
+  <div class="pair">
+    <figure>
+      <div class="phone sw">
+        <div class="nav">
+          <span class="mark">ay.</span>
+          <button class="chip on" type="button">Software</button>
+          <button class="chip" type="button">Hardware</button>
+          <span class="links"><span class="here">Work</span><span>About</span><span>Contact</span></span>
+        </div>
+        <div class="hero">
+          <h3>abhiram<br>yanamandra</h3>
+          <p class="line">I find problems and work out how to fix them.</p>
+          <p class="study">Computer Engineering (Hons), UNSW</p>
+        </div>
+        <div class="block">
+          <p class="kicker">Work</p>
+          <h4>three projects</h4>
+          <div class="names"><span class="on">wya</span><span>photonic</span><span>presto</span></div>
+          <div class="device">phone frame</div>
+        </div>
+        <div class="block">
+          <div class="row"><i class="dot"></i><span>wya</span><span class="kind">An RSVP app where answering yes or maybe opens the event chat.</span></div>
+          <div class="row"><i class="dot"></i><span>Photonic computing</span><span class="kind">Six ways to correct errors in noisy photonic matrix maths.</span></div>
+        </div>
+      </div>
+      <figcaption>Software</figcaption>
+    </figure>
+    <figure>
+      <div class="phone hw">
+        <div class="nav">
+          <span class="mark">ay.</span>
+          <button class="chip" type="button">Software</button>
+          <button class="chip on" type="button">Hardware</button>
+          <span class="links"><span class="here">Work</span><span>About</span><span>Contact</span></span>
+        </div>
+        <div class="hero">
+          <h3>Abhiram<br><em>Yanamandra</em></h3>
+          <p class="line">I find problems and work out how to fix them.</p>
+          <p class="study">Computer Engineering (Hons), UNSW</p>
+        </div>
+        <div class="block">
+          <p class="kicker">Work</p>
+          <h4>Three projects</h4>
+          <div class="names"><span class="on">Macropad</span><span>Display</span><span>HOG</span></div>
+          <div class="device">plate</div>
+        </div>
+        <div class="block">
+          <div class="row"><i class="dot"></i><span>Macropad</span><span class="kind">Nine keys, an RP2040 and a small screen, from board to case.</span></div>
+          <div class="row"><i class="dot"></i><span>Driver display</span><span class="kind">STM32 firmware and a TouchGFX screen for a Formula SAE car.</span></div>
+        </div>
+      </div>
+      <figcaption>Hardware</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <p class="note">The same index as the landing page, open, with the current side's three featured projects first. No filters.</p>
+  <div class="pair">
+    <figure>
+      <div class="phone sw">
+        <div class="nav">
+          <span class="mark">ay.</span>
+          <button class="chip on" type="button">Software</button>
+          <button class="chip" type="button">Hardware</button>
+          <span class="links"><span>Work</span><span class="here">Projects</span><span>About</span></span>
+        </div>
+        <div class="facts">
+          <p class="kicker">Index</p>
+          <h3>all projects</h3>
+        </div>
+        <div class="block">
+          <div class="row"><i class="dot"></i><span>wya</span><span class="say">An RSVP app where answering yes or maybe opens the event chat.</span><span class="kind">Product build</span></div>
+          <div class="row"><i class="dot"></i><span>Photonic computing</span><span class="say">Six ways to correct errors in noisy photonic matrix maths.</span><span class="kind">Honours thesis</span></div>
+          <div class="row"><i class="dot"></i><span>Presto</span><span class="say">A presentation builder that runs in the browser.</span><span class="kind">Web application</span></div>
+          <div class="row"><i class="dot"></i><span>Petspot</span><span class="say">An ER model for a pet marketplace, normalised to 3NF.</span><span class="kind">Data modelling</span></div>
+        </div>
+      </div>
+      <figcaption>Software</figcaption>
+    </figure>
+    <figure>
+      <div class="phone hw">
+        <div class="nav">
+          <span class="mark">ay.</span>
+          <button class="chip" type="button">Software</button>
+          <button class="chip on" type="button">Hardware</button>
+          <span class="links"><span>Work</span><span class="here">Projects</span><span>About</span></span>
+        </div>
+        <div class="facts">
+          <p class="kicker">Index</p>
+          <h3>All projects</h3>
+        </div>
+        <div class="block">
+          <div class="row"><i class="dot"></i><span>Macropad</span><span class="say">Nine keys, an RP2040 and a small screen, from board to case.</span><span class="kind">Hardware engineering</span></div>
+          <div class="row"><i class="dot"></i><span>Driver display</span><span class="say">STM32 firmware and a TouchGFX screen for a Formula SAE car.</span><span class="kind">Embedded firmware</span></div>
+          <div class="row"><i class="dot"></i><span>HOG accelerator</span><span class="say">A fixed-point HOG descriptor moved onto an FPGA with Vitis HLS.</span><span class="kind">FPGA / HLS</span></div>
+          <div class="row"><i class="dot"></i><span>Smartwatch</span><span class="say">Watch features on an STM32 board with an LCD, buzzer and stepper motor.</span><span class="kind">Embedded firmware</span></div>
+        </div>
+      </div>
+      <figcaption>Hardware</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Case study</h2>
+  <p class="note">Opened from the amber dot, or by a direct link. On a phone the circle still grows, then this stack is what is left. Escape and the close button return to the same row.</p>
+  <div class="pair">
+    <figure>
+      <div class="phone sw">
+        <div class="nav">
+          <span class="mark">ay.</span>
+          <button class="chip on" type="button">Software</button>
+          <button class="chip" type="button">Hardware</button>
+        </div>
+        <div class="facts">
+          <p class="kicker">(Project)</p>
+          <h3>wya</h3>
+          <p class="line">An RSVP app where answering yes or maybe opens the event chat.</p>
+          <dl class="meta">
+            <dt>Role</dt><dd>App, database and security</dd>
+            <dt>Team</dt><dd>Two-person project</dd>
+            <dt>Built with</dt><dd>Expo, React Native, TypeScript, Supabase</dd>
+          </dl>
+          <button class="close" type="button">Close</button>
+        </div>
+        <div class="body">
+          <h4>overview</h4>
+          <p>Hosts over-prepare for guests who flake. wya makes an RSVP mean something.</p>
+        </div>
+      </div>
+      <figcaption>Software</figcaption>
+    </figure>
+    <figure>
+      <div class="phone hw">
+        <div class="nav">
+          <span class="mark">ay.</span>
+          <button class="chip" type="button">Software</button>
+          <button class="chip on" type="button">Hardware</button>
+        </div>
+        <div class="facts">
+          <p class="kicker">(Project)</p>
+          <h3>Macropad</h3>
+          <p class="line">A custom nine-key macropad with per-key RGB and programmable layers.</p>
+          <dl class="meta">
+            <dt>Role</dt><dd>Personal project</dd>
+            <dt>Built with</dt><dd>XIAO RP2040, KiCad, CircuitPython</dd>
+          </dl>
+          <button class="close" type="button">Close</button>
+        </div>
+        <div class="body">
+          <h4>Overview</h4>
+          <p>A custom-built nine-key macropad. A 3×3 grid of mechanical switches with per-key RGB and programmable layers.</p>
+        </div>
+      </div>
+      <figcaption>Hardware</figcaption>
+    </figure>
+  </div>
+</section>
+</body>
+</html>

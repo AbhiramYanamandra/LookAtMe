@@ -31,18 +31,3 @@ export function formatProjectDate(date) {
   const monthName = MONTHS[Number(month) - 1];
   return day ? `${Number(day)} ${monthName} ${year}` : `${monthName} ${year}`;
 }
-
-/** Inclusive month count for a role: Jan 2025 — Feb 2026 is 14 months. */
-export function roleMonths({ start, end, ongoing }, now = new Date()) {
-  const [sy, sm] = start.split("-").map(Number);
-  const [ey, em] = ongoing ? [now.getFullYear(), now.getMonth() + 1] : end.split("-").map(Number);
-  return (ey - sy) * 12 + (em - sm) + 1;
-}
-
-/** `1 yr 2 mo`, `8 mo`, `2 yr` — the length of a role as a measurement. */
-export function formatRoleDuration(role) {
-  const months = roleMonths(role);
-  const years = Math.floor(months / 12);
-  const rest = months % 12;
-  return [years ? `${years} yr` : null, rest ? `${rest} mo` : null].filter(Boolean).join(" ");
-}

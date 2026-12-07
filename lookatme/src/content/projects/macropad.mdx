@@ -1,6 +1,9 @@
 ---
 title: 3×3 Macropad
-summary: A custom nine-key macropad with per-key RGB and programmable layers.
+summary: A custom nine-key macropad with programmable layers.
+index:
+  line: Nine keys, an RP2040 and a small screen, from board to case.
+  credit: Personal project
 badge: Hardware engineering
 fields: [hardware]
 technologies: [XIAO RP2040, KiCad, CircuitPython, KMK, SSD1306, I2C, Fusion 360]
@@ -23,7 +26,7 @@ draft: false
 
 ## Overview
 
-A custom-built nine-key macropad: a 3×3 grid of mechanical switches with per-key RGB lighting and programmable layers, so each key can do different things depending on the active layer.
+A custom-built nine-key macropad: a 3×3 grid of mechanical switches with programmable layers, so each key can do different things depending on the active layer.
 
 ## What the model shows
 
@@ -33,7 +36,7 @@ The model at the top of this page is built from the board's own **KiCad STEP exp
 
 The PCB is designed in **KiCad** around a **Seeed XIAO RP2040**, carrying nine mechanical switches and nine diodes in a 3×3 matrix, plus an **SSD1306 OLED** on I²C and a rotary encoder.
 
-It was taken all the way through to a manufacturable package — **Gerbers, drill files, bill of materials, position data and production ZIPs** — rather than stopping at a schematic that works in simulation.
+It was taken all the way through to a manufacturable package of **Gerbers, drill files, bill of materials, position data and production ZIPs**, rather than stopping at a schematic that works in simulation.
 
 ## Firmware
 
@@ -50,5 +53,5 @@ The case has 2 mm walls and a top plate 5 mm above the board, the standard MX pl
 Five macropads were built and tested by friends, who gave positive feedback on using them.
 
 <Note>
-  An earlier prototype of this board used an ESP32-S3; the final design is the XIAO RP2040 described above. Per-key RGB appears in the summary but is not covered by the build record this page draws on.
+  An earlier prototype of this board used an ESP32-S3; the final design is the XIAO RP2040 described above.
 </Note>

@@ -89,6 +89,7 @@ function normaliseRole(file, raw, body) {
     end: ongoing ? null : typeof raw.end === "string" ? raw.end : "",
     ongoing,
     kind,
+    points: normaliseStringList(raw.points, problems, `${where}: points`),
     technologies: normaliseStringList(raw.technologies, problems, `${where}: technologies`),
     // Derived, never declared: a role links to a write-up only when one exists.
     hasStory: trimmedBody.length > 0,

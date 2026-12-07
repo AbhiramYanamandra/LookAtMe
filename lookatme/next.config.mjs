@@ -8,12 +8,12 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // The page outgrew "about" once it carried work history; keep the old
-      // URL working for anything already pointing at it.
-      { source: "/about", destination: "/background", permanent: true },
+      // Background is a section of the landing page; its old addresses land on it.
+      { source: "/background", destination: "/#background", permanent: true },
+      { source: "/about", destination: "/#background", permanent: true },
       // `/experience/<slug>` pages exist, so a visitor trimming the URL back
       // lands somewhere real instead of a 404.
-      { source: "/experience", destination: "/background#experience-heading", permanent: false },
+      { source: "/experience", destination: "/#experience", permanent: false },
       // Removed projects: old links land on the library.
       ...["folder-sorter", "code-generator", "number-guessing-game", "tic-tac-toe", "typemonke"].map((slug) => ({
         source: `/projects/${slug}`,

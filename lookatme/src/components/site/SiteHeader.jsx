@@ -1,23 +1,42 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { profile } from "@/content/profile";
+import { SideSwitch } from "@/components/site/SideSwitch";
+import { EMPTY_LAP, LAP_SECTORS, formatLap, getEmptyLap, getLap, subscribeLap } from "@/lib/lap";
+import { glideTo } from "@/components/site/GlideScroll";
+
+const SECTOR_COPY = {
+  praxis: ["S1", "Praxis"],
+  background: ["S2", "Background"],
+  contact: ["S3", "Contact"],
+};
+
+export const SECTORS = LAP_SECTORS.map((id) => {
+  const [code, label] = SECTOR_COPY[id];
+  return { id, code, label };
+});
 
 /**
- * Pill navigation: the ay. mark and the page links sit in one centered pill.
+ * Pill navigation: the ay. mark, the side switch and the links sit in one
+ * centered pill.
  *
- * `overlay` floats it over the hero. Elsewhere the pill stays at the top of
- * the page in normal flow.
+ * `landing` fixes it to the window and links the three sectors of the landing
+ * page. RacingLine publishes each sector's lap time and which one is active.
+ * Elsewhere it links the pages, untimed, in normal flow.
  *
- * On phones the links fold into a Menu button that opens a full-screen menu.
- * There the bar stays pinned to the top, slides away while you scroll down
- * and comes back as soon as you scroll up.
+ * On a phone the sector times hide and the links wrap inside the pill.
+ * The bar stays pinned, slides away while you scroll down, and comes back
+ * as soon as you scroll up.
  */
-export function SiteHeader({ overlay = false }) {
+export function SiteHeader({ landing = false }) {
   const pathname = usePathname();
+  const lap = useSyncExternalStore(subscribeLap, getLap, getEmptyLap);
+  const times = landing ? lap.times : EMPTY_LAP.times;
+  const active = landing ? lap.active : null;
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -25,8 +44,8 @@ export function SiteHeader({ overlay = false }) {
   const menu = useRef(null);
 
   const links = [
-    { href: "/projects", label: "Work", current: pathname.startsWith("/projects") },
-    { href: "/background", label: "Background", current: pathname === "/background" || pathname.startsWith("/experience") },
+    { href: "/projects", label: "Projects", current: pathname.startsWith("/projects") },
+    { href: "/#background", label: "Background", current: pathname.startsWith("/experience") },
   ];
 
   // Hide on the way down, show on the way up. Only the phone CSS acts on it.
@@ -92,26 +111,48 @@ export function SiteHeader({ overlay = false }) {
     button.current?.focus();
   };
 
+  const goHome = (event) => {
+    setOpen(false);
+    if (pathname !== "/") return;
+    event.preventDefault();
+    glideTo(0);
+  };
+
   return (
     <>
       <header
-        className={`al-header${overlay ? "" : " al-header--static"}`}
+        className={`al-header${landing ? " al-header--landing" : " al-header--static"}`}
         data-hidden={hidden && !open ? "" : undefined}
         data-scrolled={scrolled ? "" : undefined}
       >
         <nav className="al-pill" aria-label="Main navigation">
-          <Link href="/" className="al-pill-logo" aria-label={`${profile.name} — home`}>
+          <Link href="/" className="al-pill-logo" aria-label={`${profile.name} — home`} onClick={goHome}>
             ay<span>.</span>
           </Link>
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={link.current ? "page" : undefined}>
-              {link.label}
-            </Link>
-          ))}
-          <a href={profile.resume} target="_blank" rel="noopener noreferrer">
-            Resume
-          </a>
-          <a href={`mailto:${profile.email}`}>Let’s talk</a>
+          <SideSwitch />
+          {landing ? (
+            SECTORS.map((sector) => (
+              <a key={sector.id} href={`#${sector.id}`} className="al-sector" aria-current={active === sector.id ? "true" : undefined}>
+                <span className="al-sector-label">
+                  <span>{sector.code}</span>
+                  <span>{sector.label}</span>
+                </span>
+                <span className="al-sector-time" data-run={times[sector.id] != null ? "" : undefined}>{formatLap(times[sector.id])}</span>
+              </a>
+            ))
+          ) : (
+            <>
+              {links.map((link) => (
+                <Link key={link.href} href={link.href} aria-current={link.current ? "page" : undefined}>
+                  {link.label}
+                </Link>
+              ))}
+              <a href={profile.resume} target="_blank" rel="noopener noreferrer">
+                Résumé
+              </a>
+              <a href="#contact">Contact</a>
+            </>
+          )}
           <button ref={button} type="button" className="al-menu-button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(true)}>
             Menu
             <Menu aria-hidden="true" />
@@ -123,7 +164,7 @@ export function SiteHeader({ overlay = false }) {
           element inside a moved one would move with it. */}
       <div ref={menu} id="site-menu" className="al-menu" role="dialog" aria-modal="true" aria-label="Menu" data-open={open ? "" : undefined} inert={!open}>
         <div className="al-menu-top">
-          <Link href="/" className="al-pill-logo" aria-label={`${profile.name} — home`} onClick={() => setOpen(false)}>
+          <Link href="/" className="al-pill-logo" aria-label={`${profile.name} — home`} onClick={goHome}>
             ay<span>.</span>
           </Link>
           <button type="button" className="al-menu-button" onClick={close}>
@@ -132,17 +173,22 @@ export function SiteHeader({ overlay = false }) {
           </button>
         </div>
         <nav className="al-menu-links" aria-label="Main navigation">
+          {landing && (
+            <a href="#praxis" onClick={() => setOpen(false)}>
+              Praxis
+            </a>
+          )}
           {links.map((link) => (
             <Link key={link.href} href={link.href} aria-current={link.current ? "page" : undefined} onClick={() => setOpen(false)}>
               {link.label}
             </Link>
           ))}
           <a href={profile.resume} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-            Resume
+            Résumé
             <ArrowUpRight aria-hidden="true" />
           </a>
-          <a href={`mailto:${profile.email}`} onClick={() => setOpen(false)}>
-            Let’s talk
+          <a href="#contact" onClick={() => setOpen(false)}>
+            Contact
             <ArrowUpRight aria-hidden="true" />
           </a>
         </nav>

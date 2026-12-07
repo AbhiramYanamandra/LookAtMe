@@ -1,0 +1,211 @@
+/* ==================================================================
+   The two sides. <html data-side> picks one; software is the default.
+   New work uses --bg, --fg, --dim, --line, --panel, --ph, --ph2, --acc
+   (fills), --accl (amber text and lines), --on (text on amber).
+   ================================================================== */
+:root,
+:is(.cs-figure, .cs-cover) {
+  --bg: #0a0b0c;
+  --fg: #e6e4df;
+  --dim: #8d9196;
+  --line: #24282b;
+  --panel: #141618;
+  --ph: #1b1e20;
+  --ph2: #2a2e31;
+  --acc: #f0a64b;
+  --accl: #f0a64b;
+  --on: #15120e;
+  --nav-bg: rgba(20, 22, 24, 0.9);
+  --nav-line: #2c3033;
+  --nav-radius: 999px;
+  --heading-tracking: -0.07em;
+  --heading-case: lowercase;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+}
+:root[data-side="hardware"] {
+  --bg: #e9e4da;
+  --fg: #15120e;
+  --dim: #6b655c;
+  --line: #cfc8bb;
+  --panel: #e2dccf;
+  --ph: #ddd6c9;
+  --ph2: #c8c0b1;
+  --accl: #b8741f;
+  --nav-bg: rgba(233, 228, 218, 0.92);
+  --nav-line: #cfc8bb;
+  --nav-radius: 2px;
+  --heading-tracking: -0.035em;
+  --heading-case: none;
+  color-scheme: light;
+
+  /* The older stylesheets' tokens, so pages not yet rebuilt read on paper. */
+  --al-black: var(--bg);
+  --al-near-black: var(--bg);
+  --al-blue: var(--accl);
+  --al-blue-soft: var(--accl);
+  --al-blue-hover: var(--fg);
+  --al-muted: var(--dim);
+  --al-surface: var(--panel);
+  --al-surface-raised: var(--panel);
+  --al-border: var(--line);
+  --al-border-soft: var(--line);
+  --al-separator: var(--line);
+  --al-text-card: var(--fg);
+  --al-text-intro: var(--fg);
+  --al-text-muted: var(--dim);
+  --al-text-faint: var(--dim);
+  --al-cream: var(--fg);
+  --al-glow-wordmark: none;
+  --al-glow-logo: none;
+  --al-glow-card: none;
+}
+:root {
+  --al-black: var(--bg);
+  --al-near-black: var(--bg);
+}
+
+/* A block that belongs to one side. The landing stages use this. */
+:root:not([data-side="hardware"]) [data-only="hardware"],
+:root[data-side="hardware"] [data-only="software"] {
+  display: none;
+}
+html,
+body {
+  background-color: var(--bg);
+}
+body {
+  color: var(--fg);
+}
+/* The 48px drawing grid of the hardware side. */
+:root[data-side="hardware"] body {
+  background-image:
+    linear-gradient(rgba(21, 18, 14, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 18, 14, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* --- Type --------------------------------------------------------- */
+.al-hd {
+  font-weight: 300;
+  letter-spacing: var(--heading-tracking);
+  text-transform: var(--heading-case);
+}
+.al-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* --- Side switch and its wipe ------------------------------------- */
+.al-sides {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  border-left: 1px solid var(--nav-line);
+}
+.al-sides button {
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: var(--nav-radius);
+  background: transparent;
+  color: var(--fg);
+  font-size: 14px;
+  transition: background-color 0.3s, color 0.3s;
+}
+/* Keyed on <html> so the pressed side is right before hydration. */
+:root:not([data-side="hardware"]) .al-sides [data-value="software"] {
+  background: var(--acc);
+  color: var(--on);
+}
+:root[data-side="hardware"] .al-sides [data-value="hardware"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+/* The pill clips its corners, so the ring sits inside the button. */
+.al-pill :focus-visible {
+  outline: 2px solid var(--accl);
+  outline-offset: -3px;
+}
+:root:not([data-side="hardware"]) .al-sides [data-value="software"]:focus-visible {
+  outline-color: var(--on);
+}
+.al-wipe {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* --- Landing navigation: three sectors ---------------------------- */
+.al-header--landing {
+  position: fixed;
+}
+.al-pill .al-sector {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 2px;
+  min-width: 112px;
+  padding: 8px 16px;
+  box-shadow: inset 0 -2px transparent;
+}
+.al-sector-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--dim);
+}
+:root:not([data-side="hardware"]) .al-sector-label span:last-child::before {
+  content: "(" / "";
+}
+:root:not([data-side="hardware"]) .al-sector-label span:last-child::after {
+  content: ")" / "";
+}
+.al-sector-time {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+:root[data-side="hardware"] .al-sector-time {
+  font-size: 14px;
+  font-weight: 400;
+}
+.al-pill .al-sector[aria-current="true"] {
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+  box-shadow: inset 0 -2px var(--acc);
+}
+.al-sector[aria-current="true"] .al-sector-label {
+  color: var(--fg);
+}
+.al-sector[aria-current="true"] .al-sector-time {
+  color: var(--accl);
+}
+
+@media (max-width: 700px) {
+  .al-pill .al-sector {
+    min-width: 0;
+    padding: 8px 12px;
+  }
+  .al-sector-time {
+    display: none;
+  }
+  .al-sides button {
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+  .al-header--landing {
+    position: fixed;
+  }
+}
+
+/* The word "I" stays capital inside lowercase headings. */
+.al-keep-case {
+  text-transform: none;
+}

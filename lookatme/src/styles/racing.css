@@ -1,0 +1,48 @@
+/* The lap, drawn over the page and under the navigation. */
+.al-racing {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 72px;
+  height: 0;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .al-racing {
+    left: 16px;
+  }
+}
+.al-racing svg {
+  position: absolute;
+  left: 0;
+  overflow: hidden;
+}
+.al-racing path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+:root[data-side="hardware"] .al-racing path {
+  stroke-width: 1;
+}
+.al-racing-lit path {
+  stroke: var(--accl);
+}
+.al-racing-dot {
+  position: absolute;
+  z-index: 3;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 18px 4px rgba(240, 166, 75, 0.55);
+}
+:root[data-side="hardware"] .al-racing-dot {
+  box-shadow: none;
+}
+/* A sector that has a time is ink; the active one stays amber via theme.css. */
+.al-sector-time[data-run] {
+  color: var(--fg);
+}

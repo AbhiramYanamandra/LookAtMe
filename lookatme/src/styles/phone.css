@@ -1,0 +1,325 @@
+/* The phone layout. Everything visible here is inside max-width: 700px, so
+   desktop is untouched. `:root` outranks the component sheets, which can load
+   after this one. */
+
+/* Phone-only elements stay out of the desktop page. */
+:root .al-deck,
+:root .al-roles .al-role-inline {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  /* --- Navigation: one row, links behind Menu ----------------------- */
+  :root .al-pill {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  :root .al-pill > a:not(.al-pill-logo) {
+    display: none;
+  }
+  :root .al-pill .al-menu-button,
+  :root .al-menu .al-menu-button {
+    display: inline-flex;
+  }
+
+  :root .al-pill .al-pill-logo {
+    border-left: 0;
+  }
+
+  :root .al-racing {
+    display: none;
+  }
+
+  :root main p:not(.al-hd),
+  :root .cs-open-page p:not(.al-hd),
+  :root main .al-praxis-more,
+  :root main .al-role-points li {
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* --- Featured projects: the deck replaces both desktop stages ----- */
+  :root #work-software,
+  :root #work-hardware {
+    display: none;
+  }
+  :root:not([data-side="hardware"]) .al-deck[data-only="software"],
+  :root[data-side="hardware"] .al-deck[data-only="hardware"] {
+    display: block;
+    height: calc(100svh + (var(--cards) - 1) * 70svh);
+  }
+  .al-deck-pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-block: 84px 8px; /* top: clear of the navigation when it comes back */
+    overflow: clip;
+  }
+  .al-deck-title {
+    margin: 0;
+    padding-inline: 20px;
+    font-size: 34px;
+    line-height: 1.1;
+  }
+  .al-deck-cards {
+    display: grid;
+    overflow: clip;
+  }
+  .al-deck-card {
+    grid-area: 1 / 1;
+    min-width: 0;
+    padding-inline: 20px;
+    background: var(--bg);
+  }
+  .al-deck-visual {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    height: min(380px, 42svh);
+    margin-bottom: 14px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--panel);
+  }
+  :root[data-side="hardware"] .al-deck-visual {
+    border-radius: 0;
+    background: #1a110a; /* the macropad render's own backdrop */
+  }
+  .al-deck-visual > img,
+  .al-deck-visual > video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .al-deck-pair {
+    position: relative;
+    flex: 1;
+  }
+  .al-deck-pair img {
+    object-fit: contain;
+  }
+  .al-deck-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 4px 12px;
+    color: var(--fg);
+  }
+  .al-deck-copy h3 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.15;
+  }
+  .al-deck-copy > span {
+    color: var(--accl);
+  }
+  .al-deck-copy p {
+    grid-column: 1 / -1;
+    margin: 0;
+    line-height: 1.5;
+  }
+  :root .al-deck .al-deck-credit,
+  .al-deck-count {
+    margin: 4px 0 0;
+    color: var(--dim);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .al-deck-count {
+    padding-inline: 20px;
+  }
+
+  /* wya without the drawn handset: flat screen, full width. */
+  :root .al-deck .al-phone {
+    width: 100%;
+    height: 100%;
+  }
+  :root .al-deck :is(.al-phone-key, .al-phone-island, .al-phone-bar, .al-phone-glow) {
+    display: none;
+  }
+  :root .al-deck .al-phone-bezel {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  :root .al-deck .al-phone-screen {
+    border-radius: 0;
+  }
+  :root .al-deck .al-phone-body {
+    gap: 8px;
+    padding: 12px;
+  }
+  :root .al-deck .al-phone-card {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    background: var(--wya);
+  }
+  :root .al-deck .al-phone-script {
+    top: 50%;
+    translate: 0 -50%;
+  }
+  :root .al-deck .al-phone-badge {
+    top: 10px;
+  }
+  :root .al-deck .al-phone-chat {
+    padding: 8px 12px;
+    text-align: left;
+  }
+  :root .al-deck .al-phone-answers {
+    padding-bottom: 12px;
+  }
+  :root .al-deck .al-phone-answers button {
+    height: 44px;
+  }
+
+  /* The thesis pair, filling the frame. */
+  :root .al-deck .al-nm {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  :root .al-deck .al-nm-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    height: 100%;
+  }
+  :root .al-deck .al-nm-arrow {
+    display: none;
+  }
+  :root .al-deck .al-nm-panel {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+  }
+  :root .al-deck .al-nm-panel canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+  }
+  :root .al-deck .al-nm-panel figcaption {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    margin: 0;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgb(0 0 0 / 0.72);
+    color: #fff;
+    font-size: 12px;
+  }
+  :root .al-deck .al-nm-panel figcaption span {
+    display: none;
+  }
+
+  /* --- All projects: plain rows, no box ------------------------------ */
+  :root .al-index .al-index-table,
+  :root[data-side="hardware"] .al-index .al-index-table {
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  :root .al-index a.al-index-row {
+    min-height: 64px;
+    padding-inline: 0;
+  }
+  :root .al-index:has(> details[open]) {
+    min-height: 0;
+  }
+  :root .al-index > details[open] {
+    padding-block: 32px 16px;
+  }
+
+  /* --- Roles: the detail opens under the role tapped ----------------- */
+  :root .al-role-stack {
+    display: none;
+  }
+  :root .al-roles .al-role-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 0 24px;
+    visibility: visible;
+  }
+  :root .al-role-tabs button {
+    position: relative;
+    padding-right: 28px;
+  }
+  :root .al-role-tabs button::after {
+    content: "+" / "";
+    position: absolute;
+    top: 18px;
+    right: 0;
+    color: var(--accl);
+    font-size: 20px;
+  }
+  :root .al-role-tabs button[aria-pressed="true"]::after {
+    content: "−" / "";
+  }
+
+  /* --- Contact: links first, lap after, no graph --------------------- */
+  :root .al-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 0;
+    padding: 64px 20px 0;
+  }
+  :root .al-contact-head {
+    display: contents;
+  }
+  :root .al-contact-trace {
+    display: none;
+  }
+  :root .al-contact-links {
+    order: 1;
+    margin-top: 0;
+  }
+  :root .al-contact-lap {
+    order: 2;
+    align-items: flex-start;
+    text-align: left;
+  }
+  :root .al-contact-total {
+    font-size: 32px;
+  }
+
+  /* --- Tap targets of at least 44px ---------------------------------- */
+  :root :is(.al-role-more, .al-praxis-title button, .al-map-caption button, .al-index-more a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Without motion the cards stack and nothing pins. */
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  :root:not([data-side="hardware"]) .al-deck[data-only="software"],
+  :root[data-side="hardware"] .al-deck[data-only="hardware"] {
+    height: auto;
+  }
+  .al-deck-pin {
+    position: static;
+    height: auto;
+    padding-top: 64px;
+  }
+  .al-deck-cards {
+    gap: 40px;
+  }
+  .al-deck-card {
+    grid-area: auto;
+  }
+  .al-deck-count {
+    display: none;
+  }
+}

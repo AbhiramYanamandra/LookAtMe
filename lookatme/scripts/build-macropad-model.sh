@@ -1,8 +1,9 @@
 #!/bin/sh
 # Rebuilds public/models/macropad.glb from the KiCad STEP export plus the
 # parts and colours KiCad's export drops, plus the enclosure from
-# macropad-enclosure.mjs. Library paths are from the author's machine.
-L="/Users/ysabhiram/Desktop/Personal_Projects/KiCAD/scottokeebs-main/Extras/ScottoKicad/3dmodels"
+# macropad-enclosure.mjs. Set KICAD_3D_LIB to the
+# ScottoKicad/3dmodels folder first.
+L="${KICAD_3D_LIB:?Set KICAD_3D_LIB to the ScottoKicad/3dmodels folder}"
 node scripts/convert-step.mjs Macropad-mk2.step public/models/macropad.glb \
   --palette "MX_PCB=$L/ScottoKeebs_MX.3dshapes/MX_PCB.step" \
   --palette "Diode_DO-35=$L/ScottoKeebs_Components.3dshapes/Diode_DO-35.step" \
