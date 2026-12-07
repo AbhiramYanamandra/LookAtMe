@@ -17,7 +17,7 @@ const ANSWERS = [
   ["no", "Can’t go", "Can’t go"],
 ];
 
-function WyaPhone() {
+export function WyaPhone() {
   const [answer, setAnswer] = useState(null);
   const going = BASE_GOING + (answer === "yes" ? 1 : 0);
   const maybe = BASE_MAYBE + (answer === "maybe" ? 1 : 0);

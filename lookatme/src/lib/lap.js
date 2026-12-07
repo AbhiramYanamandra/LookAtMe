@@ -93,8 +93,8 @@ export function activeSector(mid, tops) {
   return null;
 }
 
-export function lapReached(active, scrollY, viewport, scrollHeight) {
-  return active === "contact" && scrollY + viewport >= scrollHeight - 4;
+export function lapReached(active, scrollY, viewport, scrollHeight, slack = 4) {
+  return active === "contact" && scrollY + viewport >= scrollHeight - slack;
 }
 
 /** 0..1 along the page from Praxis to the end. Null when the page is too short to time. */

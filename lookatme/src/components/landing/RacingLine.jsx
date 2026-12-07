@@ -114,7 +114,9 @@ export function RacingLine() {
         const sampled = sampleBins(bins, lastB, pos, speed);
         bins = sampled.bins;
         lastB = sampled.lastB;
-        if (lapReached(active, geo.y, geo.viewport, geo.scrollHeight)) {
+        // A phone browser's toolbar can keep the page a little short of its end.
+        const slack = window.matchMedia("(max-width: 700px)").matches ? 120 : 4;
+        if (lapReached(active, geo.y, geo.viewport, geo.scrollHeight, slack)) {
           finished = true;
           remember(times, bins);
         }

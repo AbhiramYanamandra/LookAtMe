@@ -50,7 +50,7 @@
   flex-direction: column;
   gap: 20px;
 }
-/* Words fade out before they reach the racing line (x 22-50, 16px further in on phones). */
+/* Words fade out before they reach the racing line (x 22-50). */
 @media (prefers-reduced-motion: no-preference) {
   .al-sk-rows {
     --sk-clear: 54px;
@@ -58,8 +58,9 @@
   }
 }
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  /* No racing line on phones, so both edges fade the same. */
   .al-sk-rows {
-    --sk-clear: 68px;
+    mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   }
 }
 .al-sk-row {

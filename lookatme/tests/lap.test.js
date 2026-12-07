@@ -48,6 +48,8 @@ test("the lap ends only at the bottom of Contact", () => {
   assert.equal(lapReached("contact", 100, 800, 900), true);
   assert.equal(lapReached("contact", 0, 800, 2000), false);
   assert.equal(lapReached("praxis", 1200, 800, 2000), false);
+  assert.equal(lapReached("contact", 1100, 800, 2000), false);
+  assert.equal(lapReached("contact", 1100, 800, 2000, 120), true);
 });
 
 test("leaving a slow bin does not overwrite it", () => {

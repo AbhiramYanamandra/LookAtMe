@@ -1,13 +1,31 @@
+import Image from "next/image";
+import { ThesisFigure } from "@/components/project/ThesisFigure";
 import { fieldLabel } from "@/content/fields";
 import { FEATURED, tableOrder } from "@/lib/project-queries";
 import { getPublishedProjects } from "@/lib/projects";
-import { SoftwareStage } from "./SoftwareStage";
+import { PhoneDeck } from "./PhoneDeck";
+import { SoftwareStage, WyaPhone } from "./SoftwareStage";
 
 const KIND = {
   wya: "phone",
   "photonic-correction": "figure",
   presto: "browser",
 };
+
+/** The picture on a phone card. */
+function visual(item) {
+  if (item.kind === "phone") return <WyaPhone />;
+  if (item.kind === "figure") return <ThesisFigure compact />;
+  if (item.walkthrough) {
+    return (
+      <video poster={`${item.walkthrough}.jpg`} aria-label={`Recording of ${item.name}`} preload="none" controls loop muted playsInline>
+        <source src={`${item.walkthrough}.webm`} type="video/webm" />
+        <source src={`${item.walkthrough}.mp4`} type="video/mp4" />
+      </video>
+    );
+  }
+  return item.cover ? <Image src={item.cover.src} alt={item.cover.alt} fill sizes="100vw" /> : null;
+}
 
 /** Buttons beside a visual: a time in the recording (seconds), or which side of the comparison to show. */
 const STEPS = {
@@ -47,5 +65,18 @@ export function WorkStageSoftware() {
   });
 
   const { lead, rest } = tableOrder(projects, "software");
-  return <SoftwareStage projects={featured} total={lead.length + rest.length} />;
+  const cards = featured.map((item) => ({
+    slug: item.slug,
+    name: item.name,
+    line: item.line,
+    credit: item.credit,
+    note: item.disclosure,
+    visual: visual(item),
+  }));
+  return (
+    <>
+      <SoftwareStage projects={featured} total={lead.length + rest.length} />
+      <PhoneDeck side="software" cards={cards} />
+    </>
+  );
 }
