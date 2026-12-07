@@ -889,7 +889,8 @@
   left: 50%;
   top: 54%;
   opacity: var(--fade, 1);
-  transform: translate(-50%, -50%) scale(calc(var(--scale, 1) * var(--fit))) rotate(var(--rot, 0deg)) translateY(var(--dy, 0px));
+  transform: translate(calc(-50% + var(--dx, 0vw)), calc(-50% + var(--rise, 0vh))) perspective(1200px) rotateX(var(--tilt, 0deg)) rotateY(var(--yaw, 0deg))
+    scale(calc(var(--scale, 1) * var(--fit))) rotate(var(--rot, 0deg)) translateY(var(--dy, 0px));
   will-change: transform;
 }
 .al-work-device[data-on] {
@@ -1158,14 +1159,15 @@
 }
 
 @media (max-width: 1400px) {
+  /* 72px on the left keeps the text clear of the racing line. */
   .al-work-bar {
-    padding: 0 40px;
+    padding: 0 40px 0 72px;
   }
   .al-work-copy {
     width: min(280px, 26vw);
   }
   .al-work-copy[data-place="left"] {
-    left: 40px;
+    left: 72px;
   }
   .al-work-copy[data-place="right"] {
     right: 40px;
@@ -1209,6 +1211,9 @@
     max-width: 100%;
     transform: none;
   }
+  .al-work-device .al-phone {
+    margin-inline: auto;
+  }
   .al-work-copy,
   .al-work-copy[data-place="left"],
   .al-work-copy[data-place="right"] {
@@ -1224,4 +1229,165 @@
   .al-work-device {
     transition: none;
   }
+}
+
+/* The app fills the screen beside the copy: as wide as the window's height or width allows. */
+@media (min-width: 701px) {
+  .al-work-device:has(video) {
+    --fit: 1;
+    --w: min(calc((100vh - 270px) * 1.6), calc(100vw - 520px), 1100px);
+    left: calc(100% - 48px - var(--w) / 2);
+    top: 57%;
+  }
+  .al-work-browser:has(video) {
+    width: var(--w);
+  }
+  .al-work-browser video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+}
+/* The thesis as one large photo: drag the divider between without and with correction. */
+@media (min-width: 701px) {
+  .al-work-device:has(.al-work-figure) {
+    --fit: 1;
+    --w: min(calc((100vh - 340px) * 1.6), calc(100vw - 440px), 1100px);
+    left: calc(88px + var(--w) / 2);
+    top: 57%;
+  }
+  .al-work-figure .al-nm {
+    width: var(--w);
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .al-work-figure .al-nm-headline {
+    margin: 0;
+    font-size: clamp(18px, 1.7vw, 26px);
+    line-height: 1.25;
+    text-wrap: balance;
+    opacity: var(--split, 1);
+  }
+  /* --split 0: wholly noisy as it drops in. 1: the divider has swept to where it was left. */
+  .al-work-figure .al-nm[data-compact] .al-nm-row {
+    --p: calc(100% - (100% - var(--wipe)) * var(--split, 1));
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.7);
+  }
+  .al-work-figure .al-nm-arrow {
+    display: none;
+  }
+  .al-work-figure .al-nm-panel {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+  .al-work-figure .al-nm-panel:first-of-type {
+    z-index: 1;
+    clip-path: inset(0 calc(100% - var(--p)) 0 0);
+  }
+  .al-work-figure .al-nm-panel canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+  }
+  .al-work-figure .al-nm-panel figcaption {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgb(0 0 0 / 0.72);
+    color: #fff;
+    font-size: 13px;
+  }
+  .al-work-figure .al-nm-panel:first-of-type figcaption {
+    right: auto;
+    left: 14px;
+  }
+  .al-work-figure .al-nm-wipe {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .al-work-figure .al-nm-divider {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: var(--p);
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--acc);
+    color: var(--on);
+  }
+  .al-work-figure .al-nm-divider::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 21px;
+    width: 2px;
+    height: 200vh;
+    background: var(--acc);
+  }
+  .al-work-figure .al-nm-wipe:focus-visible + .al-nm-divider {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+}
+/* The copy column is narrower here, so the app window can be wider. */
+@media (min-width: 701px) and (max-width: 1400px) {
+  .al-work-device:has(video) {
+    --w: min(calc((100vh - 270px) * 1.6), calc(100vw - 420px));
+  }
+}
+.al-work-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.al-work-steps button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--dim);
+  font-size: 14px;
+  cursor: pointer;
+}
+.al-work-steps button[aria-pressed="true"] {
+  border-color: var(--acc);
+  background: var(--acc);
+  color: var(--on);
+}
+@media (min-width: 701px) {
+  /* Drag to change the noise; it arrives with the second print. */
+  .al-work-figure .al-nm-slider {
+    width: min(360px, 100%);
+    margin: 12px auto 0;
+    text-align: center;
+    opacity: var(--split, 1);
+  }
+}
+
+.al-work-figure .al-nm-slider span {
+  text-transform: none;
 }
