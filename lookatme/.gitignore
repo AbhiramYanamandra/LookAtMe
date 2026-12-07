@@ -60,3 +60,5 @@ next-env.d.ts
 
 # Source media too large for git; web versions live in public/images/redback
 /design/redback-source/
+
+__pycache__/
