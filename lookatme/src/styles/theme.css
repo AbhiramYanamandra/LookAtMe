@@ -204,3 +204,8 @@ body {
     position: fixed;
   }
 }
+
+/* The word "I" stays capital inside lowercase headings. */
+.al-keep-case {
+  text-transform: none;
+}
