@@ -20,8 +20,8 @@ test("the sky over Sydney", () => {
 });
 
 test("a glint swells and then rests", () => {
-  assert.ok(glint(1.25, 0, 11) > 0.99);
-  assert.equal(glint(3, 0, 11), 0);
+  assert.ok(glint(2.5, 0, 20) > 0.99);
+  assert.equal(glint(6, 0, 20), 0);
 });
 
 test("a low star glints more often than one overhead", () => {

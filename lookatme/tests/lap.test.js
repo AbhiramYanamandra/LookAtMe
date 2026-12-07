@@ -91,3 +91,10 @@ test("a saved lap is bins and a total, without sector splits", () => {
   assert.equal(readLap({ bins, total: 0 }), null);
   assert.deepEqual(readLap({ bins, total: 1520, splits: [1, 2, 3] }), { bins, total: 1520 });
 });
+
+test("the dot reaches the end of the line when the page does", () => {
+  const [viewport, top, height, maxScroll] = [800, 800, 5000, 5200];
+  assert.equal(spineProgress(maxScroll, viewport, top, height, maxScroll), 1);
+  // Away from the end it still rides the middle of the window.
+  assert.equal(spineProgress(2000, viewport, top, height, maxScroll), (2000 + 400 - top) / height);
+});

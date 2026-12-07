@@ -76,16 +76,16 @@ export function RacingLine() {
     };
 
     const draw = () => {
-      const { viewport, top, height, y } = geometry();
+      const { viewport, top, height, y, scrollHeight } = geometry();
       if (height !== pathH) {
         pathH = height;
         pathD = racingPath(height);
       }
-      const along = spineProgress(y, viewport, top, height) * height;
+      const along = spineProgress(y, viewport, top, height, scrollHeight - viewport) * height;
       const nextKey = top + "|" + height + "|" + along.toFixed(1);
       if (nextKey === drawn) return;
       drawn = nextKey;
-      setSpine({ top, height, lit: Math.max(1, along), d: pathD, x: waveX(along), y: top + along });
+      setSpine({ top, height, along, lit: Math.max(1, along), d: pathD, x: waveX(along), y: top + along });
     };
 
     const place = () => {
@@ -156,7 +156,8 @@ export function RacingLine() {
       <svg className="al-racing-lit" width="72" height={spine.lit} viewBox={`0 0 72 ${spine.lit}`} style={{ top: spine.top }}>
         <path d={spine.d} />
       </svg>
-      <span className="al-racing-dot" style={{ left: spine.x, top: spine.y }} />
+      {/* No dot before the lap starts: it would peek over the bottom of the first screen. */}
+      {spine.along > 0 && <span className="al-racing-dot" style={{ left: spine.x, top: spine.y }} />}
     </div>
   );
 }

@@ -81,9 +81,11 @@ export function placeSky(width, height, t) {
   return points;
 }
 
-/** One star's glint: it waits, then swells and fades over 2.5s. */
+const GLINT_S = 5;
+
+/** One star's glint: it waits, then swells and fades over 5s. */
 export function glint(t, seed, every) {
-  const u = ((t + seed * 7) % every) / 2.5;
+  const u = ((t + seed * 7) % every) / GLINT_S;
   return u < 1 ? Math.sin(u * Math.PI) ** 2 : 0;
 }
 
@@ -91,7 +93,7 @@ export function glint(t, seed, every) {
 export function twinkle(t, alt, x, y) {
   const low = 1 - alt / 90;
   const seed = (x * 0.37 + y * 0.73) % 6.283;
-  return glint(t, seed, 11 - low * 5 + (seed % 3));
+  return glint(t, seed, 28 - low * 8 + (seed % 4));
 }
 
 const clock = new Intl.DateTimeFormat("en-AU", {
