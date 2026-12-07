@@ -95,9 +95,9 @@ export function ClapDetector() {
       </div>
       <p className="cd-summary">
         <b>{count("hit")}</b> of 4 claps · <b>{count("false")}</b> false trigger{count("false") === 1 ? "" : "s"} · <b>{count("miss")}</b> missed
-        {count("false") > 0 && " — talking and music start flipping the lights"}
-        {count("false") === 0 && count("miss") > 0 && (count("miss") === 1 ? " — the quietest clap no longer clears the line" : " — the quieter claps no longer clear the line")}
-        {count("false") === 0 && count("miss") === 0 && " — every clap clears the line, nothing else does"}
+        {count("false") > 0 && ". Talking and music start flipping the lights"}
+        {count("false") === 0 && count("miss") > 0 && (count("miss") === 1 ? ". The quietest clap no longer clears the line" : ". The quieter claps no longer clear the line")}
+        {count("false") === 0 && count("miss") === 0 && ". Every clap clears the line, nothing else does"}
       </p>
       <figcaption className="cs-figcaption">
         <span>
