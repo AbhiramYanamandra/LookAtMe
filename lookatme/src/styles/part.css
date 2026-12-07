@@ -91,3 +91,10 @@
     padding-block: 64px 32px;
   }
 }
+
+@media (min-width: 701px) {
+  .al-part:has(> details[open]) {
+    min-height: 0;
+    padding-block: 48px 8px;
+  }
+}
