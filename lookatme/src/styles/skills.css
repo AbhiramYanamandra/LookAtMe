@@ -5,7 +5,6 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-  min-height: 380px;
   padding: 32px 0;
   overflow: hidden;
   font-weight: 300;
@@ -50,6 +49,18 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+/* Words fade out before they reach the racing line (x 22-50, 16px further in on phones). */
+@media (prefers-reduced-motion: no-preference) {
+  .al-sk-rows {
+    --sk-clear: 54px;
+    mask-image: linear-gradient(to right, transparent var(--sk-clear), #000 calc(var(--sk-clear) + 56px), #000 calc(100% - 64px), transparent);
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .al-sk-rows {
+    --sk-clear: 68px;
+  }
 }
 .al-sk-row {
   display: flex;

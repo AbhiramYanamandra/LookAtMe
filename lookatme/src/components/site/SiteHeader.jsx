@@ -7,6 +7,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { profile } from "@/content/profile";
 import { SideSwitch } from "@/components/site/SideSwitch";
 import { EMPTY_LAP, LAP_SECTORS, formatLap, getEmptyLap, getLap, subscribeLap } from "@/lib/lap";
+import { glideTo } from "@/components/site/GlideScroll";
 
 const SECTOR_COPY = {
   praxis: ["S1", "Praxis"],
@@ -110,6 +111,13 @@ export function SiteHeader({ landing = false }) {
     button.current?.focus();
   };
 
+  const goHome = (event) => {
+    setOpen(false);
+    if (pathname !== "/") return;
+    event.preventDefault();
+    glideTo(0);
+  };
+
   return (
     <>
       <header
@@ -118,7 +126,7 @@ export function SiteHeader({ landing = false }) {
         data-scrolled={scrolled ? "" : undefined}
       >
         <nav className="al-pill" aria-label="Main navigation">
-          <Link href="/" className="al-pill-logo" aria-label={`${profile.name} — home`}>
+          <Link href="/" className="al-pill-logo" aria-label={`${profile.name} — home`} onClick={goHome}>
             ay<span>.</span>
           </Link>
           <SideSwitch />
@@ -156,7 +164,7 @@ export function SiteHeader({ landing = false }) {
           element inside a moved one would move with it. */}
       <div ref={menu} id="site-menu" className="al-menu" role="dialog" aria-modal="true" aria-label="Menu" data-open={open ? "" : undefined} inert={!open}>
         <div className="al-menu-top">
-          <Link href="/" className="al-pill-logo" aria-label={`${profile.name} — home`} onClick={() => setOpen(false)}>
+          <Link href="/" className="al-pill-logo" aria-label={`${profile.name} — home`} onClick={goHome}>
             ay<span>.</span>
           </Link>
           <button type="button" className="al-menu-button" onClick={close}>
