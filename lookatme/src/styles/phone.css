@@ -48,6 +48,9 @@
     display: block;
     height: calc(100svh + (var(--cards) - 1) * 70svh);
   }
+  :root:not([data-side="hardware"]) .al-deck[data-only="software"] {
+    height: calc(100svh + (var(--cards) - 1) * 35svh);
+  }
   .al-deck-pin {
     position: sticky;
     top: 0;
